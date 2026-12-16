@@ -103,7 +103,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <button class="chip grade" data-grade="4">4年</button>
 <button class="chip grade" data-grade="5">5年</button>
 <button class="chip grade" data-grade="6">6年</button>
-<span class="grade-now" id="gradeNow">今は3年を見ているよ</span>
+<span class="grade-now" id="gradeNow">3年生 閲覧中</span>
 </div>
 
 <nav class="sitetabs" role="tablist" aria-label="サイトのカテゴリ">
@@ -402,7 +402,7 @@ $('#clearReflection').onclick=()=>{$('#reflectionText').value='';$('#copyStatus'
 
 function openTab(id){if(!document.getElementById(id))id='reflection';$$('.panel').forEach(p=>p.classList.toggle('show',p.id===id));$$('.sitetab').forEach(b=>{const on=b.dataset.open===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});history.replaceState(null,'','#'+id);}
 $$('[data-open]').forEach(b=>b.onclick=()=>openTab(b.dataset.open));
-function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`今は${g}年を見ているよ`;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
+function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`${g}年生 閲覧中`;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
  const rg=$('#reflectionGrade');if(rg)rg.value=g;
  $$('#planTabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.plan===g));
  renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
