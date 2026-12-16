@@ -401,7 +401,7 @@ function updateVocabCategory(){const wrap=$('#vocabCategoryWrap');if(!wrap)retur
  const flag=$('#flagCard');if(flag)flag.hidden=!(grade==='3'||grade==='4');const oc=$('#orderCard');if(oc)oc.hidden=!(grade==='5'||grade==='6');renderReflectionRubric();};
 $('#clearReflection').onclick=()=>{$('#reflectionText').value='';$('#copyStatus').textContent='';};
 
-function openTab(id){if(!document.getElementById(id))id='reflection';$$('.panel').forEach(p=>p.classList.toggle('show',p.id===id));$$('.sitetab').forEach(b=>{const on=b.dataset.open===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});history.replaceState(null,'','#'+id);}
+function openTab(id,updateHash=true){if(!document.getElementById(id))id='reflection';$$('.panel').forEach(p=>p.classList.toggle('show',p.id===id));$$('.sitetab').forEach(b=>{const on=b.dataset.open===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});if(updateHash)history.replaceState(null,'','#'+id);}
 $$('[data-open]').forEach(b=>b.onclick=()=>openTab(b.dataset.open));
 function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`${g}年生 閲覧中`;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
  const rg=$('#reflectionGrade');if(rg)rg.value=g;
@@ -578,8 +578,10 @@ $('#newFlag').onclick=()=>{const data=window.FLAG_QUIZ||[];if(!data.length)retur
  $('#flagChoices').appendChild(b);});};
 
 setGrade('3');
-openTab(window.__initialTab||'reflection');
+openTab(window.__initialTab||'reflection',false);
+window.scrollTo(0,0);
 requestAnimationFrame(()=>window.scrollTo(0,0));
+window.addEventListener('load',()=>window.scrollTo(0,0));
 // 案内キャラのメッセージ（10秒ごとに変わる）
 const speechMessages=['Hello! 今日はなににチャレンジする？','まちがえても大丈夫。言ってみることが一番の力だよ！','今日の英語、ひとつ覚えたら大成功！','聞いて、言って、楽しもう。英語は友達だよ！','分からなくてもOK。ヒントを見ながら進もう！','Your English is growing every day!','小さな「できた！」を集めていこう！','英語をより分かりやすくするサイトだよ！',
 '“If you can dream it, you can do it.” 夢を見ることができれば、実現できるよ。— Walt Disney（ウォルト・ディズニー）',
