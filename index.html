@@ -464,13 +464,22 @@ $('#quizResult').innerHTML=`<div class="box"><h3>結果：${score} / ${quiz.leng
 const r=$('#retryMissed');if(r)r.onclick=()=>startQuiz(shuffle(missed));}};
 
 let matchSel=null,matchDone=0;
-function newMatch(){matchSel=null;matchDone=0;$('#matchStatus').textContent='';const pairs=shuffle(wordPool()).slice(0,6);const cards=shuffle(pairs.flatMap((w,i)=>[{t:w[0],id:i},{t:w[1],id:i}]));
-$('#match').innerHTML='';cards.forEach(c=>{const b=document.createElement('button');b.textContent=c.t;b.onclick=()=>{if(b.classList.contains('done'))return;
-if(!matchSel){matchSel={b,id:c.id};b.classList.add('sel');return;}
-if(matchSel.b===b)return;
-if(matchSel.id===c.id){matchSel.b.classList.add('done');b.classList.add('done');matchDone++;$('#matchStatus').textContent=matchDone===6?'全部そろった！ Great!':`${matchDone} / 6 ペア`;}
-else{$('#matchStatus').textContent='ちがうペアだよ。もう一度！';}
-matchSel.b.classList.remove('sel');matchSel=null;};$('#match').appendChild(b);});}
+function newMatch(){matchSel=null;matchDone=0;$('#matchStatus').textContent='左の日本語と、右の英語のペアを選んでね。';
+ const pairs=shuffle(wordPool()).slice(0,6);
+ const left=shuffle(pairs.map((w,i)=>({t:w[1],id:i}))),right=shuffle(pairs.map((w,i)=>({t:w[0],id:i})));
+ const wrap=$('#match');wrap.innerHTML='';wrap.style.display='grid';wrap.style.gridTemplateColumns='1fr 1fr';wrap.style.gap='10px';
+ const colL=document.createElement('div'),colR=document.createElement('div');
+ [colL,colR].forEach(c=>{c.style.display='grid';c.style.gap='8px';});
+ function addCard(col,c){const b=document.createElement('button');b.textContent=c.t;
+  b.onclick=()=>{if(b.classList.contains('done'))return;
+   if(!matchSel){matchSel={b,id:c.id};b.classList.add('sel');return;}
+   if(matchSel.b===b)return;
+   if(matchSel.id===c.id){matchSel.b.classList.add('done');b.classList.add('done');matchDone++;$('#matchStatus').textContent=matchDone===6?'全部そろった！ Great!':`${matchDone} / 6 ペア`;}
+   else{$('#matchStatus').textContent='ちがうペアだよ。もう一度！';}
+   matchSel.b.classList.remove('sel');matchSel=null;};
+  col.appendChild(b);}
+ left.forEach(c=>addCard(colL,c));right.forEach(c=>addCard(colR,c));
+ wrap.appendChild(colL);wrap.appendChild(colR);}
 $('#newMatch').onclick=newMatch;
 const world=[['アイスランドで、クリスマス前に13人やってくるのは？',['The Yule Lads','Santa Claus','The Easter Bunny'],0],['メキシコのLas Posadasは、主に何月？',['8月','12月','3月'],1],['フィリピンの星形ランタンは？',['Parol','Lantern fish','Star cake'],0],['ドイツのChristmas Marketでよく見られるのは？',['海の家','屋台と飾り','砂漠'],1],['ブータンの国技として知られるのは？',['弓道','野球','サッカー'],0]];
 $('#newWorld').onclick=()=>{const q=world[Math.floor(Math.random()*world.length)];$('#worldQ').textContent=q[0];$('#worldFeedback').textContent='';$('#worldChoices').innerHTML='';
