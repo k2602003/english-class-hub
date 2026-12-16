@@ -631,20 +631,35 @@ let quizStartedAt=0,quizKind='',quizCategory='';
 function renderStats(){const el=$('#statsText');if(!el)return;
  const mins=Math.floor(ehStats.seconds/60),secs=ehStats.seconds%60;
  el.textContent=`今までの記録：${ehStats.tests}回・${ehStats.questions}問・正解${ehStats.correct}問・${Object.keys(ehStats.days).length}日・${mins}分${secs}秒`;}
+function ehQueueStudy(rec){
+ const q=ehStore.get('eh_pending_study',[]);
+ q.push(rec);ehStore.set('eh_pending_study',q.slice(-200));
+}
 function ehSendStudy(rec){
  const id=ehStore.get('eh_identity',{});
- if(!window.REFLECTION_ENDPOINT||!reflectionKey||!id.school||!id.number)return;
+ if(!window.REFLECTION_ENDPOINT||!reflectionKey||!id.school||!id.number){ehQueueStudy(rec);return;}
  fetch(window.REFLECTION_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},
-  body:JSON.stringify({action:'study',key:reflectionKey,school:id.school,grade:+id.grade||+grade,number:parseInt(String(id.number).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)),10),...rec})}).catch(()=>{});
+  body:JSON.stringify({action:'study',key:reflectionKey,school:id.school,grade:+id.grade||+grade,number:parseInt(String(id.number).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)),10),...rec})})
+  .catch(()=>ehQueueStudy(rec));
+}
+function ehFlushStudy(){
+ const q=ehStore.get('eh_pending_study',[]);
+ if(!q.length)return;
+ const id=ehStore.get('eh_identity',{});
+ if(!window.REFLECTION_ENDPOINT||!reflectionKey||!id.school||!id.number)return;
+ ehStore.set('eh_pending_study',[]);
+ q.forEach(rec=>ehSendStudy(rec));
 }
 function ehFinishQuiz(){
  const seconds=Math.max(1,Math.round((Date.now()-quizStartedAt)/1000));
  ehStats.tests++;ehStats.questions+=quiz.length;ehStats.correct+=score;ehStats.seconds+=seconds;
  ehStats.days[ehToday()]=1;ehStore.set('eh_stats',ehStats);renderStats();
  ehSendStudy({kind:quizKind,category:quizCategory,questions:quiz.length,correct:score,points:quizPoints,seconds});
+ ehFlushStudy();
 }
 setGrade(['3','4','5','6'].includes(ehSaved.grade)?ehSaved.grade:'3');
-renderPoints();renderSpeed();renderStats();if(ehSaved.school&&ehSaved.number)queueHistory();
+renderPoints();renderSpeed();renderStats();ehFlushStudy();if(ehSaved.school&&ehSaved.number)queueHistory();
+['schoolSelect','attendanceNumber'].forEach(id=>$('#'+id).addEventListener('change',()=>{saveIdentity();ehFlushStudy();}));
 openTab(window.__initialTab||'reflection',false);
 window.scrollTo(0,0);
 requestAnimationFrame(()=>window.scrollTo(0,0));
