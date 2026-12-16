@@ -191,7 +191,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <button class="mode" data-mode="listen">聞いて選ぶ</button>
 <button class="mode" data-mode="spell">スペルを書く</button>
 </div>
-<div class="box" id="pointsBox" style="margin:12px 0"><b id="pointsText"></b><span id="levelText" style="margin-left:10px"></span><p class="rate-note" style="margin:6px 0 0">正解で3ポイント、まちがえても1ポイント。同じ単語は1日に1回だけポイントになるよ。</p></div>
+<div class="box" id="pointsBox" style="margin:12px 0"><b id="pointsText"></b><span id="levelText" style="margin-left:10px"></span><p class="rate-note" id="statsText" style="margin:6px 0 0"></p><p class="rate-note" style="margin:6px 0 0">正解で3ポイント、まちがえても1ポイント。同じ単語は1日に1回だけポイントになるよ。</p></div>
 <div class="actions"><button class="primary" id="startQuiz">テストを始める（10問）</button><button class="secondary" id="startReview" hidden>にがて単語テスト</button></div>
 <div class="actions" style="align-items:center"><span style="font-weight:800">聞く速さ：</span><button class="chip speedchip" data-rate="0.65">ゆっくり</button><button class="chip speedchip" data-rate="0.85">ふつう</button><button class="chip speedchip" data-rate="1">はやい</button></div>
 <div id="quizArea" hidden>
@@ -484,8 +484,8 @@ function saveIdentity(){ehStore.set('eh_identity',{school:$('#schoolSelect').val
 $$('#modes .mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$('#modes .mode').forEach(x=>x.classList.toggle('active',x===b));});
 function speak(text){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=ehRate;speechSynthesis.speak(u);}
 $('#startQuiz').onclick=()=>startQuiz(shuffle(wordPool()).slice(0,10));
-$('#startReview').onclick=()=>{const ws=Object.entries(ehProgress.wrong).map(([en,v])=>[en,v.ja]);if(ws.length)startQuiz(shuffle(ws).slice(0,10));};
-function startQuiz(list){quiz=list;qi=0;score=0;missed=[];quizPoints=0;$('#quizResult').innerHTML='';$('#quizArea').hidden=false;showQ();}
+$('#startReview').onclick=()=>{const ws=Object.entries(ehProgress.wrong).map(([en,v])=>[en,v.ja]);if(ws.length){startQuiz(shuffle(ws).slice(0,10));quizKind='にがて単語テスト';quizCategory='にがて単語';}};
+function startQuiz(list){quiz=list;qi=0;score=0;missed=[];quizPoints=0;quizStartedAt=Date.now();quizKind=({ 'jp-en':'日本語→英語','en-jp':'英語→日本語','listen':'聞いて選ぶ','spell':'スペルを書く'}[mode]||mode);const cs=$('#vocabCategory');quizCategory=cs&&cs.value!=='all'&&cs.selectedOptions[0]?cs.selectedOptions[0].textContent:'全部';$('#quizResult').innerHTML='';$('#quizArea').hidden=false;showQ();}
 function showQ(){answered=false;current=quiz[qi];$('#quizProgress').textContent=`${qi+1} / ${quiz.length}問`;$('#quizScore').textContent=`正解 ${score}`;
 $('#feedback').textContent='';$('#nextQuiz').hidden=true;$('#spellInput').value='';
 const q=$('#question'),ch=$('#choices');ch.innerHTML='';
@@ -502,7 +502,7 @@ $('#quizScore').textContent=`正解 ${score}`;$('#nextQuiz').hidden=false;$('#ne
 $('#speakBtn').onclick=()=>current&&speak(current[0]);
 $('#spellCheck').onclick=()=>judge($('#spellInput').value.trim().toLowerCase()===current[0],null,current[0]);
 $('#spellInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#spellCheck').click();});
-$('#nextQuiz').onclick=()=>{qi++;if(qi<quiz.length)showQ();else{$('#quizArea').hidden=true;
+$('#nextQuiz').onclick=()=>{qi++;if(qi<quiz.length)showQ();else{ehFinishQuiz();$('#quizArea').hidden=true;
 $('#quizResult').innerHTML=`<div class="box"><h3>結果：${score} / ${quiz.length}</h3><p><b>+${quizPoints}ポイント</b>　合計 ${ehProgress.points}ポイント／レベル ${ehLevel(ehProgress.points).lv}「${ehLevel(ehProgress.points).title}」</p><p>${missed.length?'まちがえた単語：'+missed.map(w=>`${w[0]}（${w[1]}）`).join('、'):'全部正解！ Excellent!'}</p>${missed.length?'<button class="primary" id="retryMissed">まちがえた単語だけ再挑戦</button>':''}</div>`;
 const r=$('#retryMissed');if(r)r.onclick=()=>startQuiz(shuffle(missed));}};
 
@@ -624,8 +624,27 @@ $('#newFlag').onclick=()=>{const data=window.FLAG_QUIZ||[];if(!data.length)retur
 const ehSaved=ehStore.get('eh_identity',{});
 if(ehSaved.school)$('#schoolSelect').value=ehSaved.school;
 if(ehSaved.number)$('#attendanceNumber').value=ehSaved.number;
+
+// 学習記録（端末の合計表示＋先生のスプレッドシートへ1テスト1行）
+let ehStats=ehStore.get('eh_stats',{tests:0,questions:0,correct:0,seconds:0,days:{}});
+let quizStartedAt=0,quizKind='',quizCategory='';
+function renderStats(){const el=$('#statsText');if(!el)return;
+ const mins=Math.floor(ehStats.seconds/60),secs=ehStats.seconds%60;
+ el.textContent=`今までの記録：${ehStats.tests}回・${ehStats.questions}問・正解${ehStats.correct}問・${Object.keys(ehStats.days).length}日・${mins}分${secs}秒`;}
+function ehSendStudy(rec){
+ const id=ehStore.get('eh_identity',{});
+ if(!window.REFLECTION_ENDPOINT||!reflectionKey||!id.school||!id.number)return;
+ fetch(window.REFLECTION_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},
+  body:JSON.stringify({action:'study',key:reflectionKey,school:id.school,grade:+id.grade||+grade,number:parseInt(String(id.number).replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)),10),...rec})}).catch(()=>{});
+}
+function ehFinishQuiz(){
+ const seconds=Math.max(1,Math.round((Date.now()-quizStartedAt)/1000));
+ ehStats.tests++;ehStats.questions+=quiz.length;ehStats.correct+=score;ehStats.seconds+=seconds;
+ ehStats.days[ehToday()]=1;ehStore.set('eh_stats',ehStats);renderStats();
+ ehSendStudy({kind:quizKind,category:quizCategory,questions:quiz.length,correct:score,points:quizPoints,seconds});
+}
 setGrade(['3','4','5','6'].includes(ehSaved.grade)?ehSaved.grade:'3');
-renderPoints();renderSpeed();if(ehSaved.school&&ehSaved.number)queueHistory();
+renderPoints();renderSpeed();renderStats();if(ehSaved.school&&ehSaved.number)queueHistory();
 openTab(window.__initialTab||'reflection',false);
 window.scrollTo(0,0);
 requestAnimationFrame(()=>window.scrollTo(0,0));
