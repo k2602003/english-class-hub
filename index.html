@@ -235,18 +235,6 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 </div>
 <div class="grid2" style="margin-top:14px">
 <div class="box">
-<h3 style="margin-top:0;color:var(--navy)">Kahoot・Blooket用クイズ自動作成（先生用）</h3>
-<p class="lead">今選んでいる学年・カテゴリの単語から、インポート用CSVを自動で作るよ。Kahoot / Blooket の「スプレッドシートからインポート」で読み込んでね。</p>
-<label for="exportCount">問題数</label>
-<select id="exportCount"><option>10</option><option selected>20</option><option>30</option></select>
-<div class="actions">
-<button class="primary" id="exportKahoot">Kahoot用CSV</button>
-<button class="secondary" id="exportBlooket">Blooket用CSV</button>
-<span class="status" id="exportStatus"></span>
-</div>
-<p class="rate-note">問題は「日本語→英語の4択」。単語テストタブでカテゴリを変えると、作る範囲も変わるよ。</p>
-</div>
-<div class="box">
 <h3 style="margin-top:0;color:var(--navy)">旧サイト English Base Maniwa</h3>
 <p class="lead">内容はこのサイトへ引っ越し中だよ。今後はこの英語学習サイトを中心に使うよ。</p>
 <div class="actions"><a class="primary" style="display:inline-block;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800" href="https://sites.google.com/maniwa.gse.okayama-c.ed.jp/english-base-maniwa/home%E3%83%9B%E3%83%BC%E3%83%A0" target="_blank" rel="noopener">English Base Maniwaを開く</a></div>
@@ -409,7 +397,7 @@ $$('[data-open]').forEach(b=>b.onclick=()=>openTab(b.dataset.open));
 function setGrade(g){grade=g;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
  const rg=$('#reflectionGrade');if(rg)rg.value=g;
  $$('#planTabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.plan===g));
- renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();}
+ renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';}
 $$('.grade').forEach(b=>b.onclick=()=>setGrade(b.dataset.grade));
 $$('[data-insert]').forEach(b=>b.onclick=()=>{$('#reflectionText').value+=b.dataset.insert;$('#reflectionText').focus();});
 function currentUnit(){const units=(window.UNIT_PLAN&&window.UNIT_PLAN[grade])||[];return units[+($('#unitSelect').value||0)]||units[0];}
@@ -601,20 +589,6 @@ function loadAnnualPlan(){
  script.src=`${window.REFLECTION_ENDPOINT}?action=plan&key=${encodeURIComponent(reflectionKey)}&callback=${cb}`;
  script.onerror=()=>delete window[cb];document.body.appendChild(script);}
 loadAnnualPlan();
-// Kahoot / Blooket インポート用CSV自動作成
-function csvCell(v){return '"'+String(v).replace(/"/g,'""')+'"';}
-function downloadCsv(name,rows){const blob=new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
-function makeQuizRows(){const pool=wordPool(),n=Math.min(+$('#exportCount').value,pool.length);
- return shuffle(pool).slice(0,n).map(w=>{const wrong=shuffle(pool.filter(x=>x[0]!==w[0])).slice(0,3).map(x=>x[0]);
-  const answers=shuffle([w[0],...wrong]);return{q:`「${w[1]}」を英語で言うと？`,answers,correct:answers.indexOf(w[0])+1};});}
-$('#exportKahoot').onclick=()=>{const rows=[['Question','Answer 1','Answer 2','Answer 3','Answer 4','Time limit (sec)','Correct answer(s)'],
- ...makeQuizRows().map(r=>[r.q,...r.answers,20,r.correct])];
- downloadCsv(`kahoot-grade${grade}.csv`,rows);$('#exportStatus').textContent='Kahoot用CSVを作ったよ。';};
-$('#exportBlooket').onclick=()=>{const rows=[['Question','Answer 1','Answer 2','Answer 3','Answer 4','Time Limit (sec)','Correct Answer(s)'],
- ...makeQuizRows().map(r=>[r.q,...r.answers,20,r.correct])];
- downloadCsv(`blooket-grade${grade}.csv`,rows);$('#exportStatus').textContent='Blooket用CSVを作ったよ。';};
-
 // すらすら英語ノートお手伝い
 const noteParts=['I am ','I like ','I want to ','I can ','I went to ','My favorite is ','This is ','We have ','We can ','He is ','She is ','It was ','because ','and ','but ','very ','. '];
 $('#noteChips').innerHTML=noteParts.map(t=>`<button data-note="${t}">${t.trim()||'.'}</button>`).join('');
