@@ -630,16 +630,16 @@ openTab(window.__initialTab||'reflection',false);
 window.scrollTo(0,0);
 requestAnimationFrame(()=>window.scrollTo(0,0));
 window.addEventListener('load',()=>window.scrollTo(0,0));
-// 案内キャラのメッセージ（10秒ごとに変わる）
-const speechMessages=['Hello! 今日はなににチャレンジする？','まちがえても大丈夫。言ってみることが一番の力だよ！','今日の英語、ひとつ覚えたら大成功！','聞いて、言って、楽しもう。英語は友達だよ！','分からなくてもOK。ヒントを見ながら進もう！','Your English is growing every day!','小さな「できた！」を集めていこう！','英語をより分かりやすくするサイトだよ！',
-'“If you can dream it, you can do it.” 夢を見ることができれば、実現できるよ。— Walt Disney（ウォルト・ディズニー）',
-'“Nothing is impossible. The word itself says I’m possible!” 不可能なんてないよ。— Audrey Hepburn（オードリー・ヘップバーン）',
-'“Imagination is more important than knowledge.” 想像する力は、知識より大切だよ。— Albert Einstein（アインシュタイン）',
-'“Alone we can do so little; together we can do so much.” 一人では少しでも、みんなとならたくさんできるよ。— Helen Keller（ヘレン・ケラー）',
-'“One child, one teacher, one book and one pen can change the world.” 一人の子どもと先生と本とペンが、世界を変えられるよ。— Malala Yousafzai（マララ・ユスフザイ）',
-'“All our dreams can come true, if we have the courage to pursue them.” 夢は、追いかける勇気があればかなうよ。— Walt Disney（ウォルト・ディズニー）'];
+// 案内キャラのメッセージ（20秒ごとに変わる）
+const speechMessages=['Hello! 今日はなににチャレンジする？','まちがえても大丈夫。言ってみることが一番の力だよ！','今日の英語、ひとつ覚えたら大成功！','聞いて、言って、楽しもう。英語は友達だよ！','分からなくてもOK。ヒントを見ながら進もう！','Your English is growing every day! あなたの英語は毎日伸びている。','小さな「できた！」を集めていこう！','英語をより分かりやすくするサイトだよ！',
+'“If you can dream it, you can do it.” 夢を見ることができれば、実現できる。— Walt Disney（ウォルト・ディズニー）',
+'“Nothing is impossible. The word itself says I’m possible!” 不可能なことはない。— Audrey Hepburn（オードリー・ヘップバーン）',
+'“Imagination is more important than knowledge.” 想像する力は、知識より大切だ。— Albert Einstein（アインシュタイン）',
+'“Alone we can do so little; together we can do so much.” 一人では少しでも、みんなとならたくさんできる。— Helen Keller（ヘレン・ケラー）',
+'“One child, one teacher, one book and one pen can change the world.” 一人の子どもと先生と本とペンが、世界を変えられる。— Malala Yousafzai（マララ・ユスフザイ）',
+'“All our dreams can come true, if we have the courage to pursue them.” 夢は、追いかける勇気があればかなう。— Walt Disney（ウォルト・ディズニー）'];
 let speechIdx=0;const speechEl=$('#speechMessage');
-setInterval(()=>{speechEl.style.opacity=0;setTimeout(()=>{speechIdx=(speechIdx+1)%speechMessages.length;speechEl.textContent=speechMessages[speechIdx];speechEl.style.opacity=1;},400);},10000);
+setInterval(()=>{speechEl.style.opacity=0;setTimeout(()=>{speechIdx=(speechIdx+1)%speechMessages.length;speechEl.textContent=speechMessages[speechIdx];speechEl.style.opacity=1;},400);},20000);
 
 // 年間計画ライブ取得: Apps Script経由で先生のスプレッドシート最新版を読む。
 // 取得できたら5・6年のめあてを差し替え、できなければ同梱データのまま。
