@@ -9,6 +9,13 @@
 :root{--navy:#17365d;--green:#2e9e6b;--mint:#dff5e9;--cream:#fff8e8;--orange:#ff9f43;--pink:#ff6b9d;--blue:#3b82f6;--purple:#8b5cf6;--ink:#203040;--muted:#66788a;--card:#fff;--line:#e5edf3}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#eaf7ff,#fff8e8);color:var(--ink)}
 a{color:var(--navy)}button{font:inherit;cursor:pointer}
+
+/* 背景デコレーション: 国旗とアルファベットを元気に散らす */
+body{background:linear-gradient(180deg,#bfe6ff 0%,#eaf7ff 34%,#fff3d6 78%,#ffe9f2 100%)}
+.bg-decor{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg-decor .bg-letter{position:absolute;font-weight:900;line-height:1;user-select:none}
+.bg-decor .bg-flag{position:absolute;border-radius:6px;border:2px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(23,54,93,.20);opacity:.62;user-select:none}
+.wrap{position:relative;z-index:1}
 .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
 .hero{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.86);border:2px solid #fff;border-radius:28px;padding:22px;box-shadow:0 16px 40px rgba(23,54,93,.12)}
 .hero img{width:190px;height:190px;object-fit:cover;border-radius:24px;background:#fff}
@@ -86,6 +93,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 </style>
 </head>
 <body>
+<div class="bg-decor" id="bgDecor" aria-hidden="true"></div>
 <div class="wrap">
 <header class="hero">
 <img id="guideImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="案内キャラの小さいティラノサウルス">
@@ -779,6 +787,41 @@ $('#newOrder').onclick=()=>{if(!orderDeck.length)orderDeck=shuffle(orderSentence
   try{await navigator.clipboard.writeText(msg);st.textContent='コピーしたよ。先生に貼って送ってね。';}
   catch(e){st.textContent=msg;}
  };
+})();
+</script>
+
+<script>
+// 背景に国旗とアルファベットを散らす（表示だけ・操作のじゃまをしない）
+(function(){
+  const layer=document.getElementById('bgDecor'); if(!layer) return;
+  let seed=20261216; const rnd=()=>{seed=(seed*1103515245+12345)%2147483648; return seed/2147483648;};
+  const flags=['us','gb','ca','au','nz','jp','kr','cn','in','br','mx','de','fr','it','es','eg','ke','th','vn','ph','id','tr','se','nl'];
+  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'.split('');
+  const words=['Hello!','Wow!','Great!','ABC',"Let's go!",'Good job!'];
+  const colors=['#2f7fe0','#2e9e6b','#ff8a2a','#ff5c93','#7c5cff','#e05252'];
+  const small=window.innerWidth<640;
+  const cols=small?4:7, rows=small?7:6;
+  let fi=0, li=0, wi=0;
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    const x=(c+0.12+rnd()*0.6)/cols*100, y=(r+0.1+rnd()*0.6)/rows*100;
+    const kind=rnd();
+    if(kind<0.42){
+      const img=document.createElement('img');
+      img.src='https://flagcdn.com/w80/'+flags[fi++%flags.length]+'.png';
+      img.alt=''; img.className='bg-flag'; img.loading='lazy';
+      const w=34+rnd()*30;
+      img.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'px;transform:rotate('+(-16+rnd()*32)+'deg)';
+      layer.appendChild(img);
+    }else{
+      const s=document.createElement('span');
+      const isWord=rnd()<0.16;
+      s.textContent=isWord?words[wi++%words.length]:letters[li++%letters.length];
+      s.className='bg-letter';
+      const size=isWord?17+rnd()*10:30+rnd()*38;
+      s.style.cssText='left:'+x+'%;top:'+y+'%;font-size:'+size+'px;color:'+colors[Math.floor(rnd()*colors.length)]+';opacity:'+(0.30+rnd()*0.22)+';transform:rotate('+(-18+rnd()*36)+'deg)';
+      layer.appendChild(s);
+    }
+  }
 })();
 </script>
 </body>
