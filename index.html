@@ -207,6 +207,24 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <div class="actions" style="justify-content:center"><button class="primary" id="nextQuiz" hidden>次へ</button></div>
 </div>
 <div id="quizResult"></div>
+<div class="box" id="sentBox" style="margin-top:16px;display:none">
+<h3 style="margin-top:0;color:var(--navy)">文の問題（5・6年）</h3>
+<p class="lead">文を聞いたり読んだりして答える問題だよ。各10問。</p>
+<div class="actions">
+<button class="primary" data-sent="listen">聞いて選ぶ（文）</button>
+<button class="primary" data-sent="cloze">文の穴埋め</button>
+<button class="primary" data-sent="talk">会話の続きを選ぶ</button>
+</div>
+<div id="sentArea" hidden>
+<div class="quizhead"><span id="sentProgress"></span><span id="sentScore"></span></div>
+<div class="question" id="sentQ" style="font-size:22px"></div>
+<div class="actions" style="justify-content:center"><button class="secondary" id="sentSpeak">音声を聞く</button></div>
+<div class="choices" id="sentChoices" style="grid-template-columns:1fr"></div>
+<div class="feedback" id="sentFeedback"></div>
+<div class="actions" style="justify-content:center"><button class="primary" id="sentNext" hidden>次へ</button></div>
+</div>
+<div id="sentResult"></div>
+</div>
 <div class="box" id="keirinBox" style="margin-top:16px;display:none">
 <h3 style="margin-top:0;color:var(--navy)">教科書の単語練習（外部サイト）</h3>
 <p class="lead">BLUE SKYの単語を、音を聞きながら練習できるよ。</p>
@@ -416,7 +434,7 @@ $$('[data-open]').forEach(b=>b.onclick=()=>openTab(b.dataset.open));
 function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`${g}年生 閲覧中`;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
  const rg=$('#reflectionGrade');if(rg)rg.value=g;
  $$('#planTabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.plan===g));
- renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
+ renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const sb=$('#sentBox');if(sb)sb.style.display=(g==='5'||g==='6')?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
 $$('.grade').forEach(b=>b.onclick=()=>{setGrade(b.dataset.grade);saveIdentity();});
 (function(){const bar=document.querySelector('.gradebar'),badge=$('#gradeNow');if(!bar||!badge||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>{badge.classList.toggle('floating',es[0].boundingClientRect.bottom<=0);},{threshold:[0,1]}).observe(bar);})();
 $$('[data-insert]').forEach(b=>b.onclick=()=>{$('#reflectionText').value+=b.dataset.insert;$('#reflectionText').focus();});
@@ -802,6 +820,123 @@ $('#newOrder').onclick=()=>{if(!orderDeck.length)orderDeck=shuffle(orderSentence
     if(orderPicked.length===orderTarget.length){$('#orderStatus').textContent='Great! '+orderTarget.join(' ');speak(orderTarget.join(' '));}}
    else{$('#orderStatus').textContent='おしい！ 文の最初から考えてみよう。';}};
   $('#orderWords').appendChild(b);});};
+
+
+// 文の問題（5・6年）：聞いて選ぶ（文）／文の穴埋め／会話の続きを選ぶ
+const sentListen=[
+ ['I want to go to Kyoto.','京都へ行きたいです。'],
+ ['She is good at playing the piano.','彼女はピアノが得意です。'],
+ ['My favorite subject is science.','好きな教科は理科です。'],
+ ['We have a big park in our town.','私たちの町には大きな公園があります。'],
+ ['He can run very fast.','彼はとても速く走れます。'],
+ ['I went to the sea last summer.','去年の夏、海へ行きました。'],
+ ['This is my friend, Yuki.','こちらは友達のゆきです。'],
+ ['I usually get up at six thirty.','いつも6時30分に起きます。'],
+ ['The library is next to the gym.','図書館は体育館のとなりです。'],
+ ['I want to be a doctor.','医者になりたいです。'],
+ ['We enjoyed the school trip.','修学旅行を楽しみました。'],
+ ['She likes dogs very much.','彼女は犬が大好きです。'],
+ ['I study English on Mondays.','月曜日に英語を勉強します。'],
+ ['It was sunny yesterday.','昨日は晴れでした。'],
+ ['My birthday is in October.','誕生日は10月です。'],
+ ['I can see Mt. Fuji from here.','ここから富士山が見えます。'],
+ ['We need more trees in our town.','町にもっと木が必要です。'],
+ ['He plays soccer after school.','彼は放課後にサッカーをします。'],
+ ['I ate sushi for lunch.','昼ごはんにすしを食べました。'],
+ ['This book is very interesting.','この本はとても面白いです。'],
+ ['She wants a new bike.','彼女は新しい自転車がほしいです。'],
+ ['We go to school by bus.','バスで学校へ行きます。'],
+ ['I helped my mother yesterday.','昨日、母を手伝いました。'],
+ ['The concert starts at two.','コンサートは2時に始まります。']];
+const sentCloze=[
+ ['I ___ to go to Kyoto.','want',['want','wants','went','watch'],'京都へ行きたいです。'],
+ ['She ___ good at swimming.','is',['is','are','am','be'],'彼女は泳ぐのが得意です。'],
+ ['My favorite subject ___ math.','is',['is','are','am','do'],'好きな教科は算数です。'],
+ ['He can ___ very fast.','run',['run','runs','ran','running'],'彼はとても速く走れます。'],
+ ['I went ___ the sea last summer.','to',['to','at','in','on'],'去年の夏、海へ行きました。'],
+ ['We ___ a big park in our town.','have',['have','has','is','are'],'町に大きな公園があります。'],
+ ['What time do you ___ up?','get',['get','gets','got','getting'],'何時に起きますか。'],
+ ['I study English ___ Mondays.','on',['on','in','at','to'],'月曜日に英語を勉強します。'],
+ ['She ___ dogs very much.','likes',['likes','like','liking','liked'],'彼女は犬が大好きです。'],
+ ['It ___ sunny yesterday.','was',['was','is','are','be'],'昨日は晴れでした。'],
+ ['My birthday is ___ October.','in',['in','on','at','to'],'誕生日は10月です。'],
+ ['I want to ___ a teacher.','be',['be','is','are','am'],'先生になりたいです。'],
+ ['The library is next ___ the gym.','to',['to','at','in','for'],'図書館は体育館のとなりです。'],
+ ['We ___ the school trip.','enjoyed',['enjoyed','enjoy','enjoys','enjoying'],'修学旅行を楽しみました。'],
+ ['He plays soccer ___ school.','after',['after','before school','under','between'],'彼は放課後にサッカーをします。'],
+ ['I ___ sushi for lunch.','ate',['ate','eat','eats','eating'],'昼ごはんにすしを食べました。'],
+ ['This book is very ___.','interesting',['interesting','interest','interested in','interests'],'この本はとても面白いです。'],
+ ['We go to school ___ bus.','by',['by','on','in','with'],'バスで学校へ行きます。'],
+ ['How ___ your summer vacation?','was',['was','were','is are','do'],'夏休みはどうでしたか。'],
+ ['I can ___ the piano.','play',['play','plays','played','playing'],'ピアノを弾けます。'],
+ ['She wants a ___ bike.','new',['new','news','newly','newer than'],'彼女は新しい自転車がほしいです。'],
+ ['We need ___ trees in our town.','more',['more','many tree','much tree','most tree'],'町にもっと木が必要です。'],
+ ['I helped my mother ___.','yesterday',['yesterday','tomorrow','next week','every day now'],'昨日、母を手伝いました。'],
+ ['The concert starts ___ two.','at',['at','in','on','to'],'コンサートは2時に始まります。']];
+const sentTalk=[
+ ['What subject do you like?','I like science.','It is sunny today.','I am ten years old.','Yes, I can.'],
+ ['Can you swim?','Yes, I can. I swim every Sunday.','I like apples.','It is next to the gym.','My birthday is in May.'],
+ ['Where do you want to go?','I want to go to Kyoto.','I get up at six.','She is my friend.','It was fun.'],
+ ['How was your summer vacation?','It was great! I went to the sea.','I want a new bike.','Yes, please.','At seven thirty.'],
+ ['What time do you get up?','I get up at six thirty.','I like music.','No, I don\'t.','It is a dog.'],
+ ['Do you like dogs?','Yes, I do. They are cute.','I can run fast.','In October.','By bus.'],
+ ['When is your birthday?','My birthday is in October.','I am fine, thank you.','It is very interesting.','She likes cats.'],
+ ['What do you want to be?','I want to be a teacher.','I ate sushi.','Yes, I can.','Next to the park.'],
+ ['Where is the library?','It is next to the gym.','I like English.','At two o\'clock.','It was sunny.'],
+ ['What did you do yesterday?','I helped my mother.','I want to go to Tokyo.','Yes, please.','I am twelve.'],
+ ['How do you go to school?','I go to school by bus.','I like science.','It is my book.','In the morning.'],
+ ['What is your favorite food?','My favorite food is sushi.','I can play the piano.','Yes, I do.','At school.'],
+ ['Are you good at soccer?','Yes, I am. I practice every day.','I went to the sea.','It is in May.','By bike.'],
+ ['What day is it today?','It is Monday.','I like dogs.','Yes, I can.','At six thirty.'],
+ ['How many people are in your family?','There are four people.','I am fine.','It is sunny.','I want a cake.'],
+ ['What do you do after school?','I play soccer with my friends.','My birthday is in June.','Yes, please.','It is next to the station.'],
+ ['Do you have a pet?','Yes, I have a dog.','I get up at seven.','It was great.','I like math.'],
+ ['What color do you like?','I like blue.','I can swim.','At two.','She is good at music.'],
+ ['Where are you from?','I am from Okayama.','I ate rice.','Yes, I do.','It is very big.'],
+ ['What season do you like?','I like spring. The flowers are beautiful.','I want to be a doctor.','By bus.','At school.'],
+ ['Can you play the piano?','No, I can\'t. But I can play the recorder.','I like apples.','In October.','It is Monday.'],
+ ['What do you want for your birthday?','I want a new bike.','I went to Kyoto.','Yes, I am.','Next to the gym.'],
+ ['How is the weather today?','It is sunny and warm.','I like science.','At seven.','I have a dog.'],
+ ['What did you eat for lunch?','I ate rice and fish.','I want to go to the sea.','Yes, I can.','In May.']];
+let sentQuiz=[],sentQi=0,sentScore=0,sentAnswered=false,sentKind='',sentStartedAt=0,sentPoints=0;
+function ehAwardSentence(key,ok){
+ const k=ehToday()+'|sent|'+key;
+ if(!ehProgress.scored[k]){ehProgress.scored[k]=1;const gain=ok?3:1;ehProgress.points+=gain;sentPoints+=gain;}
+ ehStore.set('eh_progress',ehProgress);renderPoints();}
+function startSent(kind){
+ sentKind=kind;sentQi=0;sentScore=0;sentPoints=0;sentStartedAt=Date.now();
+ if(kind==='listen')sentQuiz=shuffle(sentListen).slice(0,10).map(x=>({q:'🔊 聞いて、意味を選ぼう',speak:x[0],answer:x[1],choices:shuffle([x[1],...shuffle(sentListen.filter(y=>y!==x)).slice(0,3).map(y=>y[1])]),key:'L:'+x[0]}));
+ if(kind==='cloze')sentQuiz=shuffle(sentCloze).slice(0,10).map(x=>({q:x[0]+'　（'+x[3]+'）',speak:x[0].replace('___',x[1]),answer:x[1],choices:shuffle(x[2]),key:'C:'+x[0]}));
+ if(kind==='talk')sentQuiz=shuffle(sentTalk).slice(0,10).map(x=>({q:'A: '+x[0]+'\nB: ？',speak:x[0],answer:x[1],choices:shuffle(x.slice(1)),key:'T:'+x[0]}));
+ $('#sentResult').innerHTML='';$('#sentArea').hidden=false;showSent();}
+function showSent(){sentAnswered=false;const cur=sentQuiz[sentQi];
+ $('#sentProgress').textContent=`${sentQi+1} / ${sentQuiz.length}問`;
+ $('#sentScore').textContent=`正解 ${sentScore}`;
+ $('#sentQ').textContent=cur.q;$('#sentQ').style.whiteSpace='pre-line';
+ $('#sentFeedback').textContent='';$('#sentNext').hidden=true;
+ const ch=$('#sentChoices');ch.innerHTML='';
+ cur.choices.forEach(x=>{const b=document.createElement('button');b.className='choice';b.textContent=x;
+  b.onclick=()=>{if(sentAnswered)return;sentAnswered=true;const ok=x===cur.answer;
+   ehAwardSentence(cur.key,ok);
+   if(ok){sentScore++;$('#sentFeedback').textContent='Great! 正解だよ。';b.classList.add('correct');}
+   else{$('#sentFeedback').textContent=`おしい！ 正解は「${cur.answer}」だよ。`;b.classList.add('wrong');}
+   if(sentKind!=='listen')speak(cur.speak);
+   $('#sentScore').textContent=`正解 ${sentScore}`;
+   $('#sentNext').hidden=false;$('#sentNext').textContent=sentQi===sentQuiz.length-1?'結果を見る':'次へ';};
+  ch.appendChild(b);});
+ if(sentKind==='listen')setTimeout(()=>speak(cur.speak),250);}
+$('#sentSpeak').onclick=()=>sentQuiz[sentQi]&&speak(sentQuiz[sentQi].speak);
+$$('#sentBox [data-sent]').forEach(b=>b.onclick=()=>startSent(b.dataset.sent));
+$('#sentNext').onclick=()=>{sentQi++;
+ if(sentQi<sentQuiz.length){showSent();return;}
+ $('#sentArea').hidden=true;
+ const seconds=Math.max(1,Math.round((Date.now()-sentStartedAt)/1000));
+ ehStats.tests++;ehStats.questions+=sentQuiz.length;ehStats.correct+=sentScore;ehStats.seconds+=seconds;
+ ehStats.days[ehToday()]=1;ehStore.set('eh_stats',ehStats);renderStats();
+ const kindName={listen:'聞いて選ぶ（文）',cloze:'文の穴埋め',talk:'会話の続きを選ぶ'}[sentKind];
+ ehSendStudy({kind:kindName,category:'文の問題',questions:sentQuiz.length,correct:sentScore,points:sentPoints,seconds});
+ ehFlushStudy();
+ $('#sentResult').innerHTML=`<div class="box"><h3>結果：${sentScore} / ${sentQuiz.length}</h3><p><b>+${sentPoints}ポイント</b>　合計 ${ehProgress.points}ポイント／レベル ${ehLevel(ehProgress.points).lv}「${ehLevel(ehProgress.points).title}」</p></div>`;};
 
 // Canvaスライド埋め込み
 (function(){const decks=window.CANVA_DECKS||[];const sel=$('#deckSelect');if(!sel||!decks.length)return;
