@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英語学習サイト</title>
+<style>
+:root{--navy:#17365d;--green:#2e9e6b;--mint:#dff5e9;--cream:#fff8e8;--orange:#ff9f43;--pink:#ff6b9d;--blue:#3b82f6;--purple:#8b5cf6;--ink:#203040;--muted:#66788a;--card:#fff;--line:#e5edf3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#eaf7ff,#fff8e8);color:var(--ink)}
+a{color:var(--navy)}button{font:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+.hero{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:center;background:rgba(255,255,255,.86);border:2px solid #fff;border-radius:28px;padding:22px;box-shadow:0 16px 40px rgba(23,54,93,.12)}
+.hero img{width:190px;height:190px;object-fit:cover;border-radius:24px;background:#fff}
+.eyebrow{font-weight:800;color:var(--green);letter-spacing:.08em}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.05;margin:6px 0;color:var(--navy)}
+.hero p{font-size:18px;line-height:1.7;margin:8px 0}.speech{background:var(--mint);border-radius:18px;padding:12px 16px;font-weight:700}
+.gradebar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.gradebar span{align-self:center;font-weight:800}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 18px;font-weight:800}.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.biggrid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:14px 0 24px}
+.bigbtn{border:0;border-radius:26px;padding:28px 24px;text-align:left;color:#fff;min-height:150px;box-shadow:0 12px 26px rgba(23,54,93,.16);transition:.15s}.bigbtn:hover{transform:translateY(-3px)}
+.bigbtn.num{font-size:15px;font-weight:900;opacity:.9}.bigbtn.ttl{display:block;font-size:34px;font-weight:900;margin:6px 0}.bigbtn.sub{font-size:16px;line-height:1.5;opacity:.95}
+.b1{background:linear-gradient(135deg,#ff6b9d,#ff9f43)}.b2{background:linear-gradient(135deg,#2e9e6b,#38b2ac)}.b3{background:linear-gradient(135deg,#3b82f6,#8b5cf6)}.b4{background:linear-gradient(135deg,#17365d,#2f6f9f)}
+.panel{display:none;background:var(--card);border-radius:26px;padding:24px;box-shadow:0 14px 34px rgba(23,54,93,.10);border:1px solid var(--line)}
+.panel.show{display:block}.panel h2{font-size:32px;margin:0 0 8px;color:var(--navy)}.lead{color:var(--muted);line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{background:#f7fbff;border:1px solid var(--line);border-radius:20px;padding:18px}
+label{font-weight:800;display:block;margin:14px 0 8px}select,textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:14px;padding:13px;font:inherit;background:#fff}textarea{min-height:110px;line-height:1.6}
+.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.rate button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 4px;font-weight:900;font-size:22px}.rate button.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+.rate-note{font-size:14px;color:var(--muted);line-height:1.6}
+.starters{display:flex;flex-wrap:wrap;gap:8px}.starters button{border:1px solid #cfe3d6;background:var(--mint);border-radius:999px;padding:8px 12px;font-weight:700}
+.primary{background:var(--navy);color:#fff;border:0;border-radius:16px;padding:14px 22px;font-weight:900}.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:16px;padding:12px 20px;font-weight:900}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.status{font-weight:800;color:var(--green)}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.mode{border:2px solid var(--line);background:#fff;border-radius:18px;padding:16px;font-weight:900}.mode.active{border-color:var(--green);background:var(--mint)}
+.quizhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:900;color:var(--muted)}
+.question{font-size:clamp(30px,6vw,52px);font-weight:900;text-align:center;margin:28px 0;color:var(--navy)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.choice{border:2px solid var(--line);background:#fff;border-radius:18px;padding:18px;font-size:22px;font-weight:900}.choice.correct{background:#dcfce7;border-color:var(--green)}.choice.wrong{background:#fee2e2;border-color:#ef4444}
+.feedback{text-align:center;font-size:22px;font-weight:900;min-height:34px;margin:16px}
+.gamegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gamecard{border:1px solid var(--line);border-radius:20px;padding:18px;background:#fbfdff}.gamecard h3{margin-top:0;color:var(--navy)}
+.topic{font-size:26px;font-weight:900;line-height:1.45}.timer{font-size:52px;font-weight:900;text-align:center;color:var(--navy)}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px}.match button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;font-weight:800}.match button.sel{border-color:var(--blue);background:#dbeafe}.match button.done{opacity:.35}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid var(--line);padding:12px;text-align:left;line-height:1.55}th{background:#eef6ff;color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.note{background:#fff7e6;border:1px solid #ffe1a8;border-radius:16px;padding:14px;line-height:1.7}
+
+.worldbook-btn{width:100%;border:0;border-radius:24px;padding:22px 24px;margin:-8px 0 24px;text-align:left;color:#fff;background:linear-gradient(135deg,#0f766e,#2563eb 55%,#7c3aed);box-shadow:0 12px 26px rgba(23,54,93,.16)}
+.worldbook-btn .ttl{display:block;font-size:30px;font-weight:900;margin:4px 0}.worldbook-btn .sub{opacity:.95;line-height:1.5}
+.booktools{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin:16px 0}.booktools label{margin-top:0}
+.months{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}.months button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:900}.months button.active{background:var(--green);border-color:var(--green);color:#fff}
+.worldmap{position:relative;min-height:330px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#bfe6ff,#e0f2fe);border:1px solid #bae6fd;margin:14px 0}
+.continent{position:absolute;background:#bbf7d0;border:2px solid #86efac;border-radius:45% 55% 50% 50%}
+.c-na{left:5%;top:16%;width:25%;height:34%}.c-sa{left:24%;top:54%;width:14%;height:34%}.c-eu{left:44%;top:14%;width:17%;height:24%}.c-af{left:46%;top:40%;width:18%;height:38%}.c-as{left:61%;top:15%;width:27%;height:38%}.c-oc{left:79%;top:63%;width:16%;height:22%}
+.maplabel{position:absolute;font-weight:900;color:#166534;font-size:13px;opacity:.75}
+.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;background:#f97316;color:#fff;border-radius:999px;min-width:30px;height:30px;padding:2px 7px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:2}
+.pin:hover,.pin.active{background:#dc2626;transform:translate(-50%,-50%) scale(1.15)}
+.eventgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.eventcard{border:1px solid var(--line);border-radius:20px;padding:18px;background:#fbfdff}.eventcard h3{margin:8px 0 4px;color:var(--navy);font-size:23px}.eventmeta{font-weight:900;color:var(--green)}.eventcard p{line-height:1.65}.sentence{background:var(--mint);border-radius:14px;padding:10px 12px;font-weight:800}.words{color:var(--muted);font-weight:700}
+.thisweek{background:#fff7e6;border:2px solid #fed7aa;border-radius:20px;padding:16px;margin:14px 0}.thisweek h3{margin:0 0 8px;color:#9a3412}
+@media(max-width:760px){.booktools,.eventgrid{grid-template-columns:1fr}.worldmap{min-height:260px}}
+
+.sitetabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px 0 0;margin:6px 0 18px;background:linear-gradient(180deg,rgba(234,247,255,.97),rgba(234,247,255,.88));backdrop-filter:blur(8px)}
+.sitetab{border:2px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;background:rgba(255,255,255,.78);padding:16px 10px 14px;text-align:center;color:var(--muted);font-weight:900;transition:.15s}
+.sitetab .icon{display:block;font-size:26px;line-height:1.1}.sitetab .ttl{display:block;font-size:18px;margin:5px 0 2px;color:var(--navy)}.sitetab .sub{display:block;font-size:12px;line-height:1.35}
+.sitetab:hover{transform:translateY(-2px);background:#fff}.sitetab.active{background:#fff;color:var(--navy);box-shadow:0 -8px 22px rgba(23,54,93,.10);border-color:#fff}
+.sitetab.active[data-open="reflection"]{box-shadow:inset 0 6px 0 #ff6b9d,0 -8px 22px rgba(23,54,93,.10)}
+.sitetab.active[data-open="vocab"]{box-shadow:inset 0 6px 0 #2e9e6b,0 -8px 22px rgba(23,54,93,.10)}
+.sitetab.active[data-open="games"]{box-shadow:inset 0 6px 0 #3b82f6,0 -8px 22px rgba(23,54,93,.10)}
+.sitetab.active[data-open="worldbook"]{box-shadow:inset 0 6px 0 #0f766e,0 -8px 22px rgba(23,54,93,.10)}
+.sitetab.active[data-open="plan"]{box-shadow:inset 0 6px 0 #17365d,0 -8px 22px rgba(23,54,93,.10)}
+@media(max-width:760px){.sitetabs{display:flex;overflow-x:auto;padding-bottom:2px}.sitetab{min-width:132px}.sitetab .ttl{font-size:16px}}
+
+.identity{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0}.identity label{margin-top:0}
+.historylist{display:grid;gap:10px;max-height:560px;overflow:auto;padding-right:4px}.historyitem{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px}.historyitem .meta{font-weight:900;color:var(--green);font-size:14px}.historyitem p{line-height:1.6;margin:7px 0;white-space:pre-wrap}.stars{color:#f59e0b;letter-spacing:2px}
+@media(max-width:760px){.identity{grid-template-columns:1fr}}
+.evalbadge{display:inline-block;border-radius:999px;padding:2px 10px;font-weight:900;color:#fff;background:#8b5cf6}.evalcomment{background:#f5f3ff;border-radius:12px;padding:9px 11px;line-height:1.6;margin:7px 0}.evalwait{color:var(--muted);font-size:14px}
+
+.unitrow{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin:14px 0}.unitrow label{margin-top:0}
+.goalbox{background:linear-gradient(135deg,#fff7e6,#ffeef6);border:2px solid #fed7aa;border-radius:20px;padding:16px 18px;margin:12px 0}.goalbox .goal-label{font-weight:900;color:#9a3412}.goalbox .goal-text{font-size:22px;font-weight:900;line-height:1.55;color:var(--navy);margin-top:4px}
+.percentrow{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:start;margin:14px 0}
+.percentbox{background:#f7fbff;border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center}
+.percentnum{font-size:44px;font-weight:900;color:var(--navy);line-height:1.1}.percentnum small{font-size:20px}
+input[type=range]{width:100%;accent-color:var(--orange);height:34px}
+.percentface{font-size:30px}.percentlabel{font-weight:800;color:var(--muted);line-height:1.5}
+.rubricgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.rubriccard{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fbfdff}.rubriccard h4{margin:0 0 6px;color:var(--navy)}
+.examplegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.examplecard{background:#fffbeb;border:1px solid #fde68a;border-radius:18px;padding:14px;line-height:1.65}
+@media(max-width:760px){.unitrow,.percentrow,.rubricgrid,.examplegrid{grid-template-columns:1fr}}
+footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
+@media(max-width:760px){.hero{grid-template-columns:110px 1fr;padding:16px}.hero img{width:110px;height:110px}.biggrid,.grid2,.gamegrid{grid-template-columns:1fr}.modes{grid-template-columns:1fr 1fr}.choices{grid-template-columns:1fr}.bigbtn{min-height:128px}.bigbtn.ttl{font-size:29px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<img id="guideImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="案内キャラの小さいティラノサウルス">
+<div>
+<div class="eyebrow">English class</div>
+<h1>英語学習サイト</h1>
+<p>英語はみんなの未来をきりひらく！</p>
+<div class="speech" id="speechMessage" style="transition:opacity .4s">Hello! 今日はなににチャレンジする？</div>
+</div>
+</header>
+
+<div class="gradebar" aria-label="学年を選ぶ">
+<span>学年：</span>
+<button class="chip grade active" data-grade="3">3年</button>
+<button class="chip grade" data-grade="4">4年</button>
+<button class="chip grade" data-grade="5">5年</button>
+<button class="chip grade" data-grade="6">6年</button>
+</div>
+
+<nav class="sitetabs" role="tablist" aria-label="サイトのカテゴリ">
+<button class="sitetab active" role="tab" aria-selected="true" data-open="reflection"><span class="icon">✏️</span><span class="ttl">① ふりかえり</span><span class="sub">めあて・自己評価</span></button>
+<button class="sitetab" role="tab" aria-selected="false" data-open="vocab"><span class="icon">🔤</span><span class="ttl">② 単語テスト</span><span class="sub">聞く・見る・書く</span></button>
+<button class="sitetab" role="tab" aria-selected="false" data-open="games"><span class="icon">🎲</span><span class="ttl">③ ゲーム</span><span class="sub">マッチング・クイズ</span></button>
+<button class="sitetab" role="tab" aria-selected="false" data-open="worldbook"><span class="icon">🌍</span><span class="ttl">④ 世界の行事図鑑</span><span class="sub">地図・国名・月・今週</span></button>
+<button class="sitetab" role="tab" aria-selected="false" data-open="plan"><span class="icon">🗓️</span><span class="ttl">⑤ 年間計画</span><span class="sub">Can-do・ルーブリック</span></button>
+</nav>
+<section id="reflection" class="panel show">
+<h2>① ふりかえり</h2>
+<p class="lead">学校・学年・出席番号と、今日のUnit・何時間目かを選んでね。今日のめあてが自動で出るよ。名前は入力しないでね。</p>
+<div class="identity">
+<div><label for="schoolSelect">学校名</label><select id="schoolSelect"><option value="">選んでね</option><option>河内小</option><option>落合小</option><option>木山小</option><option>天津小</option></select></div>
+<div><label for="reflectionGrade">学年</label><select id="reflectionGrade"><option value="3">3年</option><option value="4">4年</option><option value="5">5年</option><option value="6">6年</option></select></div>
+<div><label for="attendanceNumber">出席番号</label><input type="text" id="attendanceNumber" inputmode="numeric" autocomplete="off" placeholder="例：12"></div>
+</div>
+<div class="unitrow">
+<div><label for="unitSelect">Unit</label><select id="unitSelect"></select></div>
+<div><label for="lessonSelect">単元の何時間目？</label><select id="lessonSelect"></select></div>
+</div>
+<div class="goalbox"><div class="goal-label">今日のめあて</div><div class="goal-text" id="goalText"></div></div>
+<div class="percentrow">
+<div class="percentbox">
+<label for="understanding">理解度</label>
+<div class="percentface" id="percentFace">🙂</div>
+<div class="percentnum"><span id="percentValue">70</span><small>%</small></div>
+<input type="range" id="understanding" min="0" max="100" step="10" value="70">
+<div class="percentlabel" id="percentLabel">だいたい分かった</div>
+<p class="rate-note">0〜100%を10%ごとに選んでね。正解はないよ。今の自分の感じでOK。</p>
+</div>
+<div class="box">
+<label>書き出しのヒント（押すと入るよ）</label>
+<div class="starters">
+<button data-insert="今日分かったことは、">今日分かったことは、</button>
+<button data-insert="言えるようになった英語は、">言えるようになった英語は、</button>
+<button data-insert="伝えるために工夫したことは、">伝えるために工夫したことは、</button>
+<button data-insert="難しかったことは、">難しかったことは、</button>
+<button data-insert="友達の発表を聞いて、">友達の発表を聞いて、</button>
+<button data-insert="次にやってみたいことは、">次にやってみたいことは、</button>
+</div>
+<label for="reflectionText">今日のふりかえり</label>
+<textarea id="reflectionText" style="min-height:150px" placeholder="分かったこと、工夫したこと、次にやってみたいことを書こう。英語を1文入れてもいいよ。"></textarea>
+<div class="actions">
+<button class="primary" id="submitReflection">先生へ送る</button>
+<button class="secondary" id="copyReflection">コピーする</button>
+<button class="secondary" id="clearReflection">消す</button>
+<span class="status" id="copyStatus"></span>
+</div>
+</div>
+</div>
+<h3 style="color:var(--navy)">ふりかえりのルーブリック</h3>
+<div class="rubricgrid" id="reflectionRubric">
+<div class="rubriccard"><h4>S めざす姿</h4><p>分かったこと・工夫したこと・次にやりたいことが、具体的に書けている。理由や気持ちもある。</p></div>
+<div class="rubriccard"><h4>A できる姿</h4><p>分かったことや頑張ったことが書けている。次は「どう工夫したか」「何が難しかったか」を足そう。</p></div>
+<div class="rubriccard"><h4>B もう少し</h4><p>短くても大丈夫。まずは「楽しかった」「言えた」など、今日のことを1つ書いてみよう。</p></div>
+</div>
+<p class="rate-note">見るのは「知識・技能への気づき」「コミュニケーションの工夫」「主体的な態度」と文字数だよ。</p>
+<h3 style="color:var(--navy)">ほかのクラスの良いふりかえり例</h3>
+<div class="examplegrid" id="goodExamples"></div>
+<div class="box" style="margin-top:16px">
+<h3 style="margin-top:0;color:var(--navy)">前回までのふりかえり</h3>
+<p class="lead" id="historyStatus">学校・学年・出席番号を入れると、ここに出るよ。</p>
+<div class="historylist" id="historyList"></div>
+</div>
+</section>
+
+<section id="vocab" class="panel">
+<h2>② 単語テスト</h2>
+<p class="lead">学年を選んでから、テストのしかたを選んでね。3年はアルファベット・色・形・数、4年は大文字と小文字・天気・文房具・教室名、5・6年は教科書BLUE SKYの単語リストから出るよ。結果はこの端末の中だけに表示されます。</p>
+<div id="vocabCategoryWrap" hidden><label for="vocabCategory">カテゴリ</label><select id="vocabCategory"></select><p class="rate-note" id="vocabCount"></p></div>
+<div class="modes" id="modes">
+<button class="mode active" data-mode="jp-en">日本語 → 英語</button>
+<button class="mode" data-mode="en-jp">英語 → 日本語</button>
+<button class="mode" data-mode="listen">聞いて選ぶ</button>
+<button class="mode" data-mode="spell">スペルを書く</button>
+</div>
+<div class="actions"><button class="primary" id="startQuiz">テストを始める（10問）</button></div>
+<div id="quizArea" hidden>
+<div class="quizhead"><span id="quizProgress"></span><span id="quizScore"></span></div>
+<div class="question" id="question"></div>
+<div class="actions" style="justify-content:center"><button class="secondary" id="speakBtn">音声を聞く</button></div>
+<div class="choices" id="choices"></div>
+<div id="spellArea" hidden>
+<input type="text" id="spellInput" autocomplete="off" placeholder="英語で入力">
+<div class="actions"><button class="primary" id="spellCheck">答える</button></div>
+</div>
+<div class="feedback" id="feedback"></div>
+<div class="actions" style="justify-content:center"><button class="primary" id="nextQuiz" hidden>次へ</button></div>
+</div>
+<div id="quizResult"></div>
+</section>
+
+<section id="games" class="panel">
+<h2>③ 授業でつかうゲームなど</h2>
+<p class="lead">授業でそのまま使えるゲームだよ。</p>
+<details class="box" style="margin-bottom:14px">
+<summary style="font-weight:900;color:var(--navy);font-size:20px;cursor:pointer">なぜ、英語をべんきょうするの？</summary>
+<p class="lead">英語が分かると、世界の人と話したり、世界のことを知ったりできるよ。まちがえても大丈夫。大切なのは、楽しんで人とつながろうとすること。英語で、きみの世界はもっとひろがるよ。</p>
+</details>
+
+<div class="gamegrid">
+<div class="gamecard">
+<h3>単語マッチング</h3>
+<p>英語と日本語のペアをそろえよう。</p>
+<div class="match" id="match"></div>
+<div class="actions"><button class="primary" id="newMatch">新しいゲーム</button></div>
+<p class="status" id="matchStatus"></p>
+</div>
+<div class="gamecard">
+<h3>世界の行事クイズ</h3>
+<p class="topic" id="worldQ">世界の行事について考えてみよう。</p>
+<div class="choices" id="worldChoices" style="grid-template-columns:1fr"></div>
+<div class="feedback" id="worldFeedback"></div>
+<div class="actions"><button class="primary" id="newWorld">クイズを出す</button></div>
+</div>
+<div class="gamecard" id="flagCard">
+<h3>国旗と国名クイズ（3・4年）</h3>
+<p class="topic" id="flagQ" style="font-size:64px;text-align:center">🌍</p>
+<div class="choices" id="flagChoices" style="grid-template-columns:1fr"></div>
+<div class="feedback" id="flagFeedback"></div>
+<div class="actions"><button class="primary" id="newFlag">クイズを出す</button></div>
+</div>
+<div class="gamecard" id="orderCard">
+<h3>文の並べ替え（5・6年）</h3>
+<p>単語を順番に押して、正しい文を作ろう。</p>
+<p class="topic" id="orderHint"></p>
+<div class="match" id="orderWords" style="grid-template-columns:repeat(3,1fr)"></div>
+<p class="status" id="orderStatus"></p>
+<div class="actions"><button class="primary" id="newOrder">新しい文</button></div>
+</div>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="box">
+<h3 style="margin-top:0;color:var(--navy)">Kahoot・Blooket用クイズ自動作成（先生用）</h3>
+<p class="lead">今選んでいる学年・カテゴリの単語から、インポート用CSVを自動で作るよ。Kahoot / Blooket の「スプレッドシートからインポート」で読み込んでね。</p>
+<label for="exportCount">問題数</label>
+<select id="exportCount"><option>10</option><option selected>20</option><option>30</option></select>
+<div class="actions">
+<button class="primary" id="exportKahoot">Kahoot用CSV</button>
+<button class="secondary" id="exportBlooket">Blooket用CSV</button>
+<span class="status" id="exportStatus"></span>
+</div>
+<p class="rate-note">問題は「日本語→英語の4択」。単語テストタブでカテゴリを変えると、作る範囲も変わるよ。</p>
+</div>
+<div class="box">
+<h3 style="margin-top:0;color:var(--navy)">旧サイト English Base Maniwa</h3>
+<p class="lead">内容はこのサイトへ引っ越し中だよ。今後はこの英語学習サイトを中心に使うよ。</p>
+<div class="actions"><a class="primary" style="display:inline-block;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800" href="https://sites.google.com/maniwa.gse.okayama-c.ed.jp/english-base-maniwa/home%E3%83%9B%E3%83%BC%E3%83%A0" target="_blank" rel="noopener">English Base Maniwaを開く</a></div>
+<p class="rate-note">学校アカウントでのログインが必要な場合があるよ。</p>
+</div>
+</div>
+<div class="box" style="margin-top:14px" id="noteAssist">
+<h3 style="margin-top:0;color:var(--navy)">すらすら英語ノート お手伝い（5・6年）</h3>
+<p class="lead">文の部品を押して並べたり、書いた文を読み上げたり、教科書の単語リストでスペルを確認したりできるよ。</p>
+<label>文の部品（押すと入るよ）</label>
+<div class="starters" id="noteChips"></div>
+<label for="noteText">英語ノートの文</label>
+<textarea id="noteText" style="min-height:110px" placeholder="例：I want to go to Kyoto. We can see old temples."></textarea>
+<div class="actions">
+<button class="primary" id="noteSpeak">読み上げる</button>
+<button class="secondary" id="noteCheck">スペル確認</button>
+<button class="secondary" id="noteCopy">コピーする</button>
+<span class="status" id="noteStatus"></span>
+</div>
+<p class="rate-note" id="noteResult"></p>
+</div>
+
+<div class="grid2" style="margin-top:14px">
+<div class="box">
+<h3 style="margin-top:0;color:var(--navy)">学習サイトリンク集</h3>
+<p class="lead">調べ学習や家庭学習で使えるサイトだよ。</p>
+<div class="starters">
+<a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://translate.google.com/" target="_blank" rel="noopener">Google翻訳</a>
+<a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://www.mofa.go.jp/mofaj/kids/index.html" target="_blank" rel="noopener">キッズ外務省</a>
+<a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://www.nhk.or.jp/nhkworld/" target="_blank" rel="noopener">NHK WORLD JAPAN</a>
+<a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://www.nhk.or.jp/eigo/beat2/" target="_blank" rel="noopener">エイゴビート2（3・4年）</a>
+<a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://www.nhk.or.jp/eigo/mission/" target="_blank" rel="noopener">基礎英語0 世界エイゴミッション（5・6年）</a>
+</div>
+</div>
+<div class="box">
+<h3 style="margin-top:0;color:var(--navy)">名言・Level up術</h3>
+<p class="topic" id="quoteText" style="font-size:20px"></p>
+<p class="lead" id="tipText"></p>
+<div class="actions"><button class="secondary" id="nextQuote">つぎを見る</button></div>
+</div>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="box">
+<h3 style="margin-top:0;color:var(--navy)">早口言葉チャレンジ</h3>
+<p class="topic" id="twisterText" style="font-size:22px"></p>
+<div class="actions">
+<button class="primary" id="twisterSpeak">聞いてみる</button>
+<button class="secondary" id="nextTwister">つぎの早口言葉</button>
+</div>
+</div>
+<div class="box">
+<h3 style="margin-top:0;color:var(--navy)">名前をローマ字にしよう（ヘボン式）</h3>
+<label for="kanaName">名前をひらがなで入れてね</label>
+<input type="text" id="kanaName" placeholder="例：ならさき">
+<div class="actions"><button class="primary" id="romajiBtn">ローマ字にする</button>
+<span class="status" id="romajiResult" style="font-size:22px;color:var(--navy)"></span></div>
+<p class="rate-note">し→shi、ち→chi、つ→tsu、ふ→fu、じ→ji。のばす音は書かないよ（例：ゆうき→Yuki）。</p>
+</div>
+</div>
+</section>
+
+<section id="worldbook" class="panel">
+<h2>④ 世界の行事図鑑</h2>
+<p class="lead">毎週の「世界の行事」を少しずつ集めていく図鑑だよ。地図のピンを押すか、国名・月で探してね。</p>
+<div class="thisweek"><h3 id="thisWeekTitle">今週の行事</h3><div id="thisWeekList"></div></div>
+<div class="box" style="margin:14px 0">
+<h3 style="margin-top:0;color:var(--navy)">今週のスライド（Canva）</h3>
+<p class="lead">毎週月曜に作る「世界の行事」スライドを、ここでそのまま見られるよ。過去の週も選べるよ。</p>
+<label for="deckSelect">週を選ぶ</label>
+<select id="deckSelect"></select>
+<div style="position:relative;width:100%;padding-top:56.25%;margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid var(--line)">
+<iframe id="deckFrame" title="世界の行事スライド" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+</div>
+<p class="rate-note" id="deckEvents"></p>
+<div class="actions"><a id="deckLink" class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="#" target="_blank" rel="noopener">Canvaで大きく開く</a></div>
+</div>
+
+<div class="worldmap" id="worldMap" aria-label="世界地図">
+<svg viewBox="0 0 1000 500" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
+<g fill="#86c98f" stroke="#5da86b" stroke-width="2" stroke-linejoin="round">
+<path d="M60 90 L150 55 L260 60 L320 95 L300 140 L255 150 L240 190 L205 205 L185 245 L150 235 L120 200 L95 210 L70 160 Z"/>
+<path d="M215 260 L275 250 L310 300 L295 380 L260 450 L235 430 L225 350 L200 300 Z"/>
+<path d="M440 80 L520 55 L575 80 L560 125 L520 140 L500 115 L465 130 L445 110 Z"/>
+<path d="M450 165 L545 150 L590 200 L575 300 L530 375 L495 360 L465 280 L440 215 Z"/>
+<path d="M575 70 L760 45 L880 80 L900 140 L830 175 L790 150 L760 205 L720 255 L690 210 L640 220 L600 160 L565 120 Z"/>
+<path d="M735 300 L800 285 L845 320 L830 370 L760 375 L725 340 Z"/>
+<path d="M855 395 L905 385 L925 420 L895 450 L860 435 Z"/>
+</g></svg>
+<span class="maplabel" style="left:10%;top:27%">北アメリカ</span><span class="maplabel" style="left:26%;top:68%">南アメリカ</span><span class="maplabel" style="left:47%;top:23%">ヨーロッパ</span><span class="maplabel" style="left:51%;top:57%">アフリカ</span><span class="maplabel" style="left:70%;top:29%">アジア</span><span class="maplabel" style="left:82%;top:72%">オセアニア</span>
+</div>
+<div class="months" id="monthFilters"></div>
+<div class="booktools">
+<div><label for="countryFilter">国名</label><select id="countryFilter"><option value="">すべての国</option></select></div>
+<div><label for="regionFilter">地域</label><select id="regionFilter"><option value="">すべての地域</option></select></div>
+<div><label for="eventSearch">ことばで探す</label><input type="text" id="eventSearch" placeholder="例：ランタン、Germany"></div>
+</div>
+<div class="actions"><button class="primary" id="showThisWeek">今週の行事だけ見る</button><button class="secondary" id="resetBook">全部見る</button><span class="status" id="bookCount"></span></div>
+<div class="eventgrid" id="eventGrid" style="margin-top:16px"></div>
+<p class="note">日付は毎年の目安です。年によって変わる行事には「年により変わる」と書いています。新しい行事は、毎週のスライド作成に合わせて少しずつ追加します。</p>
+</section>
+
+<section id="plan" class="panel">
+<h2>⑤ 年間計画・Can-doリスト・ルーブリック</h2>
+<p class="lead">今年度（R8）のCan-doリストを学年ごとに確認できるよ。3・4年はLet’s Try!、5・6年はBlue Sky。</p>
+<div class="tabs" id="planTabs">
+<button class="chip active" data-plan="3">3年</button><button class="chip" data-plan="4">4年</button><button class="chip" data-plan="5">5年</button><button class="chip" data-plan="6">6年</button>
+</div>
+<div id="planTable"></div>
+<h3>子ども用ルーブリック（5・6年中心）</h3>
+<table>
+<tr><th>見ること</th><th>5 めざす姿</th><th>3 できる姿</th><th>1 もう少し</th></tr>
+<tr><td>伝える力</td><td>相手を見て、自信をもって伝える</td><td>自分の力で伝えようとする</td><td>メモを読み、声が小さい</td></tr>
+<tr><td>使い話す・書く力</td><td>習った表現を組み合わせて使う</td><td>習った表現を正しく使う</td><td>単語だけ、または日本語が多い</td></tr>
+<tr><td>工夫する力</td><td>理由や気持ち、相手への質問を加える</td><td>伝えたいことが分かる</td><td>内容がまだ伝わりにくい</td></tr>
+</table>
+<p class="note">正式な評価は3段階・3観点。子どもへのフィードバックは5段階で、5・3・1を基準にし、4と2はその間として使います。</p>
+</section>
+
+<footer>英語学習サイト／児童の名前・ふりかえり・成績は保存しません。</footer>
+</div>
+
+<script src="assets/guide-data.js"></script>
+<script src="reflection-config.js"></script>
+<script src="unit-plan.js"></script>
+<script src="cando-data.js"></script>
+<script src="grade34-data.js"></script>
+<script src="vocab-data.js"></script>
+<script src="world-events.js"></script>
+<script src="canva-decks.js"></script>
+<script>
+if(window.GUIDE_IMAGE)document.getElementById('guideImg').src=window.GUIDE_IMAGE;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let grade='3', mode='jp-en';
+const words={
+'3':[['apple','りんご'],['dog','犬'],['cat','猫'],['red','赤'],['blue','青'],['happy','うれしい'],['school','学校'],['book','本'],['fish','魚'],['bird','鳥'],['sun','太陽'],['moon','月']],
+'4':[['sunny','晴れ'],['rainy','雨'],['cloudy','くもり'],['snowy','雪'],['windy','風が強い'],['breakfast','朝ごはん'],['lunch','昼ごはん'],['dinner','夕ごはん'],['swim','泳ぐ'],['run','走る'],['sing','歌う'],['dance','踊る']],
+'5':[['delicious','おいしい'],['healthy','健康によい'],['favorite','お気に入りの'],['subject','教科'],['science','理科'],['music','音楽'],['hometown','ふるさと'],['mountain','山'],['river','川'],['sea','海'],['future','未来'],['reason','理由']],
+'6':[['travel','旅行する'],['country','国'],['culture','文化'],['festival','祭り'],['famous','有名な'],['protect','守る'],['environment','環境'],['dream','夢'],['job','仕事'],['guide','案内する'],['local','地元の'],['world','世界']]};
+const shuffle=a=>[...a].sort(()=>Math.random()-.5);
+function blueSkyCategories(){if(!window.BLUE_SKY_WORDS)return[];
+ // 5・6年とも国名カテゴリは出さない。5年は過去形も外す。
+ return window.BLUE_SKY_WORDS.filter(c=>!c.name.startsWith('22 '))
+  .map(c=>({name:c.name,words:grade==='5'?c.words.filter(w=>!w[1].includes('過去形')):c.words}));}
+function vocabCategories(){if(grade==='3'||grade==='4')return (window.GRADE_WORDS&&window.GRADE_WORDS[grade])||[];
+ return blueSkyCategories();}
+function wordPool(){const cats=vocabCategories(),sel=$('#vocabCategory');
+ if(sel&&sel.value!=='all'&&cats[+sel.value])return cats[+sel.value].words;
+ return cats.length?cats.flatMap(c=>c.words):words[grade];}
+function updateVocabCategory(){const wrap=$('#vocabCategoryWrap');if(!wrap)return;const cats=vocabCategories();wrap.hidden=!cats.length;if(!cats.length)return;
+ const sel=$('#vocabCategory');
+ if(sel.dataset.grade!==grade){const total=cats.reduce((n,c)=>n+c.words.length,0);
+  sel.innerHTML=`<option value="all">全部のカテゴリ（${total}語）</option>`+cats.map((c,i)=>`<option value="${i}">${c.name}（${c.words.length}語）</option>`).join('');
+  sel.dataset.grade=grade;sel.onchange=()=>{updateVocabCategory();newMatch();};}
+ $('#vocabCount').textContent=`いまの範囲：${wordPool().length}語から10問出るよ。`;
+ const flag=$('#flagCard');if(flag)flag.hidden=!(grade==='3'||grade==='4');const oc=$('#orderCard');if(oc)oc.hidden=!(grade==='5'||grade==='6');renderReflectionRubric();};
+$('#clearReflection').onclick=()=>{$('#reflectionText').value='';$('#copyStatus').textContent='';};
+
+function openTab(id){if(!document.getElementById(id))id='reflection';$$('.panel').forEach(p=>p.classList.toggle('show',p.id===id));$$('.sitetab').forEach(b=>{const on=b.dataset.open===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});history.replaceState(null,'','#'+id);}
+$$('[data-open]').forEach(b=>b.onclick=()=>openTab(b.dataset.open));
+function setGrade(g){grade=g;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
+ const rg=$('#reflectionGrade');if(rg)rg.value=g;
+ $$('#planTabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.plan===g));
+ renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();}
+$$('.grade').forEach(b=>b.onclick=()=>setGrade(b.dataset.grade));
+$$('[data-insert]').forEach(b=>b.onclick=()=>{$('#reflectionText').value+=b.dataset.insert;$('#reflectionText').focus();});
+function currentUnit(){const units=(window.UNIT_PLAN&&window.UNIT_PLAN[grade])||[];return units[+($('#unitSelect').value||0)]||units[0];}
+function unitLessons(u){if(!u)return[];if(u.lessons&&u.lessons.length)return u.lessons;
+ return [`${u.title}の表現を聞いて、意味が分かる。`,`${u.title}の表現を使って練習する。`,`友達とやり取りしながら、${u.goal}`,`まとめとして、${u.goal}`];}
+function updateUnitOptions(){const units=(window.UNIT_PLAN&&window.UNIT_PLAN[grade])||[];const sel=$('#unitSelect');if(!sel)return;
+ sel.innerHTML=units.map((u,i)=>`<option value="${i}">${u.unit}　${u.title}</option>`).join('');updateLessonOptions();}
+function updateLessonOptions(){const u=currentUnit(),lessons=unitLessons(u),sel=$('#lessonSelect');
+ sel.innerHTML=lessons.map((_,i)=>`<option value="${i}">${i+1}時間目</option>`).join('');updateGoal();}
+function lessonJa(l){return typeof l==='string'?l:(l&&l.ja)||'';}
+function lessonEn(l){return typeof l==='string'?'':(l&&l.en)||'';}
+function todayGoal(){const u=currentUnit();if(!u)return'';const lessons=unitLessons(u),i=+($('#lessonSelect').value||0);
+ return `${u.unit} 第${i+1}時：${lessonJa(lessons[i])||u.goal}`;}
+function updateGoal(){const u=currentUnit(),lessons=unitLessons(u),i=+($('#lessonSelect').value||0);
+ $('#goalText').textContent=todayGoal();loadGoodExamples();}
+$('#unitSelect').addEventListener('change',updateLessonOptions);
+$('#lessonSelect').addEventListener('change',updateGoal);
+function percentInfo(v){if(v>=90)return['😄','よく分かった・自信がある'];if(v>=70)return['🙂','だいたい分かった'];if(v>=50)return['😐','半分くらい分かった'];if(v>=30)return['😕','少し分かった'];return['😣','まだ難しい'];}
+function updatePercent(){const v=+$('#understanding').value;$('#percentValue').textContent=v;const[face,label]=percentInfo(v);$('#percentFace').textContent=face;$('#percentLabel').textContent=label;}
+$('#understanding').addEventListener('input',updatePercent);updatePercent();
+const sampleExamples=['今日は友達に好きな教科を聞くことができました。相手の答えに「Me, too!」と返したら会話が続いたので、次は理由も聞いてみたいです。','道案内でleftとrightが混ざって難しかったけれど、ジェスチャーを付けたら伝わりました。次はゆっくりはっきり言いたいです。','I can introduce my town. 地域のよさを伝えるために、写真を指しながら話しました。次は理由を英語で言えるように練習します。'];
+function renderExamples(items){$('#goodExamples').innerHTML=items.slice(0,3).map(x=>`<div class="examplecard">${escapeHtml(x)}</div>`).join('');}
+function loadGoodExamples(){renderExamples(sampleExamples);
+ if(!window.REFLECTION_ENDPOINT||!reflectionKey)return;
+ const cb='examplesCb'+Date.now();window[cb]=data=>{delete window[cb];script.remove();if(data.ok&&data.items&&data.items.length)renderExamples(data.items);};
+ const script=document.createElement('script');
+ script.src=`${window.REFLECTION_ENDPOINT}?action=examples&grade=${grade}&school=${encodeURIComponent($('#schoolSelect').value||'')}&key=${encodeURIComponent(reflectionKey)}&callback=${cb}`;
+ script.onerror=()=>delete window[cb];document.body.appendChild(script);}
+$('#copyReflection').onclick=async()=>{const id=reflectionIdentity();
+ const text=`【ふりかえり】\n${id.school} ${id.grade}年 ${id.number||''}番\n${todayGoal()}\n理解度：${$('#understanding').value}%\n${$('#reflectionText').value}`;
+ try{await navigator.clipboard.writeText(text);$('#copyStatus').textContent='コピーできたよ。';}catch{$('#copyStatus').textContent='コピーできませんでした。長押しで選んでね。';}};
+
+let quiz=[],qi=0,score=0,missed=[],current=null,answered=false;
+$$('#modes .mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$('#modes .mode').forEach(x=>x.classList.toggle('active',x===b));});
+function speak(text){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u);}
+$('#startQuiz').onclick=()=>startQuiz(shuffle(wordPool()).slice(0,10));
+function startQuiz(list){quiz=list;qi=0;score=0;missed=[];$('#quizResult').innerHTML='';$('#quizArea').hidden=false;showQ();}
+function showQ(){answered=false;current=quiz[qi];$('#quizProgress').textContent=`${qi+1} / ${quiz.length}問`;$('#quizScore').textContent=`正解 ${score}`;
+$('#feedback').textContent='';$('#nextQuiz').hidden=true;$('#spellInput').value='';
+const q=$('#question'),ch=$('#choices');ch.innerHTML='';
+$('#spellArea').hidden=mode!=='spell';ch.hidden=mode==='spell';$('#speakBtn').hidden=!(mode==='listen'||mode==='en-jp');
+if(mode==='jp-en'){q.textContent=current[1];makeChoices(current[0],choicePool(0));}
+if(mode==='en-jp'){q.textContent=current[0];makeChoices(current[1],choicePool(1));}
+if(mode==='listen'){q.textContent='🔊 聞いて選ぼう';makeChoices(current[1],choicePool(1));setTimeout(()=>speak(current[0]),250);}
+if(mode==='spell'){q.textContent=current[1];$('#spellInput').focus();}}
+function choicePool(idx){let pool=wordPool();if(new Set(pool.map(w=>w[idx])).size<4)pool=vocabCategories().flatMap(c=>c.words);return [...new Set(pool.map(w=>w[idx]))];}
+function makeChoices(answer,pool){shuffle([answer,...shuffle(pool.filter(x=>x!==answer)).slice(0,3)]).forEach(x=>{const b=document.createElement('button');b.className='choice';b.textContent=x;b.onclick=()=>judge(x===answer,b,answer);$('#choices').appendChild(b);});}
+function judge(ok,btn,answer){if(answered)return;answered=true;if(ok){score++;$('#feedback').textContent='Great! 正解だよ。';btn?.classList.add('correct');}
+else{$('#feedback').textContent=`おしい！ 正解は「${answer}」だよ。`;btn?.classList.add('wrong');missed.push(current);}
+$('#quizScore').textContent=`正解 ${score}`;$('#nextQuiz').hidden=false;$('#nextQuiz').textContent=qi===quiz.length-1?'結果を見る':'次へ';}
+$('#speakBtn').onclick=()=>current&&speak(current[0]);
+$('#spellCheck').onclick=()=>judge($('#spellInput').value.trim().toLowerCase()===current[0],null,current[0]);
+$('#spellInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#spellCheck').click();});
+$('#nextQuiz').onclick=()=>{qi++;if(qi<quiz.length)showQ();else{$('#quizArea').hidden=true;
+$('#quizResult').innerHTML=`<div class="box"><h3>結果：${score} / ${quiz.length}</h3><p>${missed.length?'まちがえた単語：'+missed.map(w=>`${w[0]}（${w[1]}）`).join('、'):'全部正解！ Excellent!'}</p>${missed.length?'<button class="primary" id="retryMissed">まちがえた単語だけ再挑戦</button>':''}</div>`;
+const r=$('#retryMissed');if(r)r.onclick=()=>startQuiz(shuffle(missed));}};
+
+let matchSel=null,matchDone=0;
+function newMatch(){matchSel=null;matchDone=0;$('#matchStatus').textContent='';const pairs=shuffle(wordPool()).slice(0,6);const cards=shuffle(pairs.flatMap((w,i)=>[{t:w[0],id:i},{t:w[1],id:i}]));
+$('#match').innerHTML='';cards.forEach(c=>{const b=document.createElement('button');b.textContent=c.t;b.onclick=()=>{if(b.classList.contains('done'))return;
+if(!matchSel){matchSel={b,id:c.id};b.classList.add('sel');return;}
+if(matchSel.b===b)return;
+if(matchSel.id===c.id){matchSel.b.classList.add('done');b.classList.add('done');matchDone++;$('#matchStatus').textContent=matchDone===6?'全部そろった！ Great!':`${matchDone} / 6 ペア`;}
+else{$('#matchStatus').textContent='ちがうペアだよ。もう一度！';}
+matchSel.b.classList.remove('sel');matchSel=null;};$('#match').appendChild(b);});}
+$('#newMatch').onclick=newMatch;
+const world=[['アイスランドで、クリスマス前に13人やってくるのは？',['The Yule Lads','Santa Claus','The Easter Bunny'],0],['メキシコのLas Posadasは、主に何月？',['8月','12月','3月'],1],['フィリピンの星形ランタンは？',['Parol','Lantern fish','Star cake'],0],['ドイツのChristmas Marketでよく見られるのは？',['海の家','屋台と飾り','砂漠'],1],['ブータンの国技として知られるのは？',['弓道','野球','サッカー'],0]];
+$('#newWorld').onclick=()=>{const q=world[Math.floor(Math.random()*world.length)];$('#worldQ').textContent=q[0];$('#worldFeedback').textContent='';$('#worldChoices').innerHTML='';
+q[1].forEach((x,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=x;b.onclick=()=>{$('#worldFeedback').textContent=i===q[2]?'Great! 正解だよ。':'おしい！ もう一度考えてみよう。';b.classList.add(i===q[2]?'correct':'wrong');};$('#worldChoices').appendChild(b);});};
+
+function renderPlan(g){const cd=(window.CANDO||{})[g],units=(window.UNIT_PLAN||{})[g]||[];
+ if(!cd){$('#planTable').innerHTML='';return;}
+ const rows=units.map((u,i)=>`<tr><td><b>${u.unit}</b>${u.lessons&&u.lessons.length?`<br>${u.lessons.length}時間`:''}</td><td>${u.title}${u.lessons&&u.lessons.length?`<details><summary>時間ごとのめあて</summary><ol style="margin:6px 0;padding-left:20px">${u.lessons.map(l=>`<li>${typeof l==='string'?l:l.ja}</li>`).join('')}</ol></details>`:''}</td><td>${u.goal}</td><td>${cd.materials[i]||''}</td></tr>`).join('');
+ $('#planTable').innerHTML=`<div class="box"><h3 style="margin-top:0;color:var(--navy)">${g}年 Can-doリスト（R8）</h3><p class="lead">${cd.textbook}</p><p>${cd.termTasks.map(t=>`・${t}`).join('<br>')}</p></div><div style="overflow-x:auto;margin-top:12px"><table><tr><th>Unit</th><th>中心となる言語活動</th><th>できること（Can-do）</th><th>主な言語材料</th></tr>${rows}</table></div>`;}
+$$('#planTabs .chip').forEach(b=>b.onclick=()=>setGrade(b.dataset.plan));
+
+// 世界の行事図鑑
+let bookMonth='',bookWeekOnly=false,bookCountry='';
+const bookEvents=window.WORLD_EVENTS||[];
+const mdValue=(m,d)=>m*100+d;
+function eventMonths(e){const out=new Set();let [m,d]=e.start;for(let i=0;i<370;i++){out.add(m);if(m===e.end[0]&&d===e.end[1])break;d++;if(d>31){d=1;m=m%12+1;}}return [...out];}
+function overlapsWeek(e,mon,sun){const y=mon.getFullYear();let a=new Date(y,e.start[0]-1,e.start[1]),b=new Date(y,e.end[0]-1,e.end[1]);if(b<a)b=new Date(y+1,e.end[0]-1,e.end[1]);
+ const ranges=[[a,b],[new Date(y-1,e.start[0]-1,e.start[1]),new Date(y-1,e.end[0]-1,e.end[1])]];
+ return ranges.some(([x,z])=>{if(z<x)z=new Date(z.getFullYear()+1,z.getMonth(),z.getDate());return x<=sun&&z>=mon;});}
+function weekRange(){const now=new Date(),day=(now.getDay()+6)%7,mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-day),sun=new Date(mon);sun.setDate(mon.getDate()+6);sun.setHours(23,59,59);return[mon,sun];}
+function fmtDate(d){return `${d.getMonth()+1}/${d.getDate()}`;}
+
+function flagHtml(f){const pts=[...String(f||'')].map(ch=>ch.codePointAt(0));
+ if(pts.length===2&&pts.every(c=>c>=0x1F1E6&&c<=0x1F1FF)){
+  const code=pts.map(c=>String.fromCharCode(c-0x1F1E6+97)).join('');
+  return `<img src="https://flagcdn.com/w80/${code}.png" alt="国旗" style="width:28px;vertical-align:-4px;border:1px solid var(--line);border-radius:3px">`;}
+ return f||'';}
+function eventCard(e){return `<article class="eventcard"><div class="eventmeta">${flagHtml(e.flag)} ${e.country} ・ ${e.date}</div><h3>${e.en}</h3><div>${e.local}</div><p>${e.summary}</p><p class="sentence">${e.sentence}</p><p class="words">Words: ${e.words.join(' / ')}</p></article>`;}
+function renderBook(){const [mon,sun]=weekRange();const week=bookEvents.filter(e=>overlapsWeek(e,mon,sun));
+ $('#thisWeekTitle').textContent=`今週の行事（${fmtDate(mon)}〜${fmtDate(sun)}）`;
+ $('#thisWeekList').innerHTML=week.length?week.map(e=>`<div><b>${flagHtml(e.flag)} ${e.en}</b>（${e.country}・${e.date}）</div>`).join(''):'図鑑に登録された今週の行事はまだありません。';
+ const q=$('#eventSearch').value.trim().toLowerCase(),region=$('#regionFilter').value;
+ let list=bookEvents.filter(e=>(!bookMonth||eventMonths(e).includes(+bookMonth))&&(!bookCountry||e.country===bookCountry)&&(!region||e.region===region)&&(!bookWeekOnly||week.includes(e))&&(!q||JSON.stringify(e).toLowerCase().includes(q)));
+ list.sort((a,b)=>mdValue(...a.start)-mdValue(...b.start));
+ $('#eventGrid').innerHTML=list.length?list.map(eventCard).join(''):'<p>見つかりませんでした。条件を変えてみてね。</p>';
+ $('#bookCount').textContent=`${list.length}件 / 全${bookEvents.length}件`;
+ $$('#monthFilters button').forEach(b=>b.classList.toggle('active',b.dataset.month===String(bookMonth)));
+ renderPins(list);}
+function renderPins(list){$$('#worldMap .pin').forEach(x=>x.remove());const byCountry={};list.forEach(e=>{(byCountry[e.country]??=[]).push(e);});
+ Object.entries(byCountry).forEach(([country,events])=>{const e=events[0],b=document.createElement('button');b.className='pin'+(bookCountry===country?' active':'');b.style.left=e.x+'%';b.style.top=e.y+'%';b.textContent=events.length;b.title=`${country}：${events.map(x=>x.en).join(', ')}`;
+ b.onclick=()=>{bookCountry=bookCountry===country?'':country;$('#countryFilter').value=bookCountry;renderBook();};$('#worldMap').appendChild(b);});}
+function initBook(){const months=['全部',...Array.from({length:12},(_,i)=>`${i+1}月`)];
+ $('#monthFilters').innerHTML=months.map((m,i)=>`<button data-month="${i||''}">${m}</button>`).join('');
+ $$('#monthFilters button').forEach(b=>b.onclick=()=>{bookMonth=b.dataset.month;bookWeekOnly=false;renderBook();});
+ [...new Set(bookEvents.map(e=>e.country))].sort().forEach(c=>$('#countryFilter').insertAdjacentHTML('beforeend',`<option>${c}</option>`));
+ [...new Set(bookEvents.map(e=>e.region))].forEach(r=>$('#regionFilter').insertAdjacentHTML('beforeend',`<option>${r}</option>`));
+ $('#countryFilter').onchange=e=>{bookCountry=e.target.value;renderBook();};
+ $('#regionFilter').onchange=renderBook;$('#eventSearch').oninput=renderBook;
+ $('#showThisWeek').onclick=()=>{bookWeekOnly=true;bookMonth='';renderBook();};
+ $('#resetBook').onclick=()=>{bookWeekOnly=false;bookMonth='';bookCountry='';$('#countryFilter').value='';$('#regionFilter').value='';$('#eventSearch').value='';renderBook();};
+ renderBook();}
+initBook();
+
+
+// ふりかえり：学校名＋学年タブへ集約し、出席番号で履歴表示
+const reflectionKey=new URLSearchParams(location.search).get('key')||sessionStorage.getItem('reflectionKey')||'';
+if(reflectionKey)sessionStorage.setItem('reflectionKey',reflectionKey);
+let historyTimer=null;
+function reflectionIdentity(){const raw=$('#attendanceNumber').value.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));return{school:$('#schoolSelect').value,grade:$('#reflectionGrade').value,number:parseInt(raw,10)};}
+function escapeHtml(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function loadHistory(){const id=reflectionIdentity(),status=$('#historyStatus'),list=$('#historyList');
+ if(!id.school||!id.number){status.textContent='学校・学年・出席番号を入れると、ここに出るよ。';list.innerHTML='';return;}
+ if(!window.REFLECTION_ENDPOINT){status.textContent='先生の接続設定が終わると、ここに前回までが出るよ。';list.innerHTML='';return;}
+ if(!reflectionKey){status.textContent='先生から配られたURLで開いてね。';list.innerHTML='';return;}
+ status.textContent='読み込み中…';
+ const cb='reflectionCb'+Date.now();
+ window[cb]=data=>{delete window[cb];script.remove();
+  if(!data.ok){status.textContent='読み込めなかったよ。先生に知らせてね。';return;}
+  if(!data.items.length){status.textContent='まだ記録がないよ。今日が最初だね。';list.innerHTML='';return;}
+  status.textContent=`${id.school} ${id.grade}年 ${id.number}番の記録（新しい順）`;
+  list.innerHTML=data.items.map(x=>`<article class="historyitem"><div class="meta">${escapeHtml(x.lessonDate||x.sentAt)}　理解度 ${x.rating}%</div><div>${escapeHtml(x.cando)}</div><p>${escapeHtml(x.text)}</p>${x.grade?`<div><span class="evalbadge">評価 ${escapeHtml(x.grade)}</span></div><div class="evalcomment">${escapeHtml(x.comment)}</div>`:'<div class="evalwait">評価コメントは、先生が確認してから送るよ。</div>'}</article>`).join('');};
+ const script=document.createElement('script');
+ script.src=`${window.REFLECTION_ENDPOINT}?action=history&school=${encodeURIComponent(id.school)}&grade=${id.grade}&number=${id.number}&key=${encodeURIComponent(reflectionKey)}&callback=${cb}`;
+ script.onerror=()=>{status.textContent='読み込めなかったよ。先生に知らせてね。';delete window[cb];};
+ document.body.appendChild(script);}
+function queueHistory(){clearTimeout(historyTimer);historyTimer=setTimeout(loadHistory,450);}
+['schoolSelect','attendanceNumber'].forEach(id=>$('#'+id).addEventListener('input',queueHistory));
+$('#reflectionGrade').addEventListener('change',e=>{setGrade(e.target.value);queueHistory();});
+$('#submitReflection').onclick=async()=>{const id=reflectionIdentity(),text=$('#reflectionText').value.trim(),status=$('#copyStatus');
+ if(!id.school||!id.number){status.textContent='学校と出席番号を入れてね。';return;}
+ 
+ if(!text){status.textContent='ふりかえりを書いてね。';return;}
+ if(!window.REFLECTION_ENDPOINT||!reflectionKey){status.textContent='先生の接続設定待ちだよ。コピーして提出してね。';return;}
+ status.textContent='送信中…';
+ try{await fetch(window.REFLECTION_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'submit',key:reflectionKey,school:id.school,grade:id.grade,number:id.number,lessonDate:new Date().toISOString().slice(0,10),cando:todayGoal(),rating:+$('#understanding').value,text})});
+ status.textContent='送れたか確認しているよ…';setTimeout(()=>{loadHistory();status.textContent='送信したよ。評価コメントは、先生が確認してから送るよ。';},1600);}
+ catch{status.textContent='送れなかったよ。コピーして先生へ提出してね。';}};
+
+
+$('#newFlag').onclick=()=>{const data=window.FLAG_QUIZ||[];if(!data.length)return;const q=data[Math.floor(Math.random()*data.length)];
+ $('#flagQ').innerHTML=`<img src="https://flagcdn.com/w320/${q[0]}.png" alt="国旗" style="width:180px;max-width:80%;border:1px solid var(--line);border-radius:8px">`;$('#flagFeedback').textContent='';$('#flagChoices').innerHTML='';
+ shuffle([q,...shuffle(data.filter(x=>x!==q)).slice(0,3)]).forEach(x=>{const b=document.createElement('button');b.className='choice';b.textContent=`${x[1]}（${x[2]}）`;
+ b.onclick=()=>{const ok=x===q;$('#flagFeedback').textContent=ok?`Great! ${q[1]}だよ。`:'おしい！ もう一度考えてみよう。';b.classList.add(ok?'correct':'wrong');if(ok)speak(q[1]);};
+ $('#flagChoices').appendChild(b);});};
+
+setGrade('3');
+openTab(location.hash.replace('#','')||'reflection');
+// 案内キャラのメッセージ（10秒ごとに変わる）
+const speechMessages=['Hello! 今日はなににチャレンジする？','まちがえても大丈夫。言ってみることが一番の力だよ！','今日の英語、ひとつ覚えたら大成功！','聞いて、言って、楽しもう。英語は友達だよ！','分からなくてもOK。ヒントを見ながら進もう！','Your English is growing every day!','小さな「できた！」を集めていこう！','英語をより分かりやすくするサイトだよ！',
+'“If you can dream it, you can do it.” 夢を見ることができれば、実現できるよ。— Walt Disney（ウォルト・ディズニー）',
+'“Nothing is impossible. The word itself says I’m possible!” 不可能なんてないよ。— Audrey Hepburn（オードリー・ヘップバーン）',
+'“Imagination is more important than knowledge.” 想像する力は、知識より大切だよ。— Albert Einstein（アインシュタイン）',
+'“Alone we can do so little; together we can do so much.” 一人では少しでも、みんなとならたくさんできるよ。— Helen Keller（ヘレン・ケラー）',
+'“One child, one teacher, one book and one pen can change the world.” 一人の子どもと先生と本とペンが、世界を変えられるよ。— Malala Yousafzai（マララ・ユスフザイ）',
+'“All our dreams can come true, if we have the courage to pursue them.” 夢は、追いかける勇気があればかなうよ。— Walt Disney（ウォルト・ディズニー）'];
+let speechIdx=0;const speechEl=$('#speechMessage');
+setInterval(()=>{speechEl.style.opacity=0;setTimeout(()=>{speechIdx=(speechIdx+1)%speechMessages.length;speechEl.textContent=speechMessages[speechIdx];speechEl.style.opacity=1;},400);},10000);
+
+// 年間計画ライブ取得: Apps Script経由で先生のスプレッドシート最新版を読む。
+// 取得できたら5・6年のめあてを差し替え、できなければ同梱データのまま。
+function loadAnnualPlan(){
+ if(!window.REFLECTION_ENDPOINT||!reflectionKey)return;
+ const cb='planCb'+Date.now();
+ window[cb]=data=>{delete window[cb];script.remove();
+  if(!data.ok||!data.plan)return;
+  ['5','6'].forEach(g=>{const units=window.UNIT_PLAN[g]||[];
+   units.forEach(u=>{const lessons=data.plan[g]&&data.plan[g][u.unit];
+    if(lessons&&lessons.length)u.lessons=lessons.map(ja=>({ja}));});});
+  const keepUnit=$('#unitSelect').value,keepLesson=$('#lessonSelect').value;
+  updateUnitOptions();$('#unitSelect').value=keepUnit;updateLessonOptions();
+  if(+keepLesson<$('#lessonSelect').options.length)$('#lessonSelect').value=keepLesson;
+  updateGoal();renderPlan(grade);};
+ const script=document.createElement('script');
+ script.src=`${window.REFLECTION_ENDPOINT}?action=plan&key=${encodeURIComponent(reflectionKey)}&callback=${cb}`;
+ script.onerror=()=>delete window[cb];document.body.appendChild(script);}
+loadAnnualPlan();
+// Kahoot / Blooket インポート用CSV自動作成
+function csvCell(v){return '"'+String(v).replace(/"/g,'""')+'"';}
+function downloadCsv(name,rows){const blob=new Blob(['\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')],{type:'text/csv'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href);}
+function makeQuizRows(){const pool=wordPool(),n=Math.min(+$('#exportCount').value,pool.length);
+ return shuffle(pool).slice(0,n).map(w=>{const wrong=shuffle(pool.filter(x=>x[0]!==w[0])).slice(0,3).map(x=>x[0]);
+  const answers=shuffle([w[0],...wrong]);return{q:`「${w[1]}」を英語で言うと？`,answers,correct:answers.indexOf(w[0])+1};});}
+$('#exportKahoot').onclick=()=>{const rows=[['Question','Answer 1','Answer 2','Answer 3','Answer 4','Time limit (sec)','Correct answer(s)'],
+ ...makeQuizRows().map(r=>[r.q,...r.answers,20,r.correct])];
+ downloadCsv(`kahoot-grade${grade}.csv`,rows);$('#exportStatus').textContent='Kahoot用CSVを作ったよ。';};
+$('#exportBlooket').onclick=()=>{const rows=[['Question','Answer 1','Answer 2','Answer 3','Answer 4','Time Limit (sec)','Correct Answer(s)'],
+ ...makeQuizRows().map(r=>[r.q,...r.answers,20,r.correct])];
+ downloadCsv(`blooket-grade${grade}.csv`,rows);$('#exportStatus').textContent='Blooket用CSVを作ったよ。';};
+
+// すらすら英語ノートお手伝い
+const noteParts=['I am ','I like ','I want to ','I can ','I went to ','My favorite is ','This is ','We have ','We can ','He is ','She is ','It was ','because ','and ','but ','very ','. '];
+$('#noteChips').innerHTML=noteParts.map(t=>`<button data-note="${t}">${t.trim()||'.'}</button>`).join('');
+$$('#noteChips button').forEach(b=>b.onclick=()=>{$('#noteText').value+=b.dataset.note;$('#noteText').focus();});
+$('#noteSpeak').onclick=()=>{const t=$('#noteText').value.trim();if(t)speak(t);};
+$('#noteCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#noteText').value);$('#noteStatus').textContent='コピーできたよ。';}catch{$('#noteStatus').textContent='コピーできませんでした。';}};
+$('#noteCheck').onclick=()=>{const known=new Set((window.BLUE_SKY_WORDS||[]).flatMap(c=>c.words.map(w=>w[0].toLowerCase())));
+ const wordsInText=$('#noteText').value.toLowerCase().match(/[a-z']+/g)||[];
+ const unknown=[...new Set(wordsInText.filter(w=>!known.has(w)))];
+ $('#noteResult').textContent=wordsInText.length===0?'まず文を書いてみよう。':
+  unknown.length?`教科書リストにない単語：${unknown.join(', ')}（まちがいとは限らないよ。スペルを確かめてね）`:
+  `全部で${wordsInText.length}語。教科書の単語だけで書けているよ。Great!`;};
+
+// 名言・Level up術（E-Baseから引き継ぎ）
+const quotes=[
+ ['The only failure is not to try.','唯一の失敗は、挑戦しないことだよ。'],
+ ['Practice makes perfect.','練習すれば、上手になるよ。'],
+ ['Mistakes help us learn.','まちがいは、学ぶためのヒントだよ。'],
+ ['Small steps every day.','毎日の小さな一歩が、大きな力になるよ。']];
+const tips=[
+ 'Level up術：知らない単語は、まず音を聞いてまねしてみよう。',
+ 'Level up術：文は「だれが・どうする」の順で考えると作りやすいよ。',
+ 'Level up術：友達の英語を聞いて、いい表現を1つまねしてみよう。',
+ 'Level up術：1日1文、英語で日記を書いてみよう。'];
+let quoteIdx=0;
+function showQuote(){$('#quoteText').textContent=quotes[quoteIdx][0]+'　'+quotes[quoteIdx][1];
+ $('#tipText').textContent=tips[quoteIdx%tips.length];}
+$('#nextQuote').onclick=()=>{quoteIdx=(quoteIdx+1)%quotes.length;showQuote();};showQuote();
+
+// 早口言葉（E-Baseから引き継ぎ）
+const twisters=['She sells seashells by the seashore.','Red lorry, yellow lorry.','I saw a kitten eating chicken in the kitchen.','Peter Piper picked a peck of pickled peppers.','Six slippery snails slid slowly seaward.'];
+let twisterIdx=0;
+function showTwister(){$('#twisterText').textContent=twisters[twisterIdx];}
+$('#nextTwister').onclick=()=>{twisterIdx=(twisterIdx+1)%twisters.length;showTwister();};
+$('#twisterSpeak').onclick=()=>speak(twisters[twisterIdx]);showTwister();
+
+// ヘボン式ローマ字変換（名前用）
+const kanaMap={'あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho','ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','を':'o','ん':'n','が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do','ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho','ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo','ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo','りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo','じゃ':'ja','じゅ':'ju','じょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo','ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo'};
+function toRomaji(kana){let out='',i=0;const s=kana.trim();
+ while(i<s.length){const two=s.slice(i,i+2),one=s[i];
+  if(kanaMap[two]){out+=kanaMap[two];i+=2;continue;}
+  if(one==='っ'){const next=kanaMap[s.slice(i+1,i+3)]||kanaMap[s[i+1]]||'';out+=next?next[0]:'';i++;continue;}
+  if(one==='ー'){i++;continue;}
+  if(one==='う'&&/[ou]$/.test(out)){i++;continue;}
+  out+=kanaMap[one]||one;i++;}
+ return out?out[0].toUpperCase()+out.slice(1):'';}
+$('#romajiBtn').onclick=()=>{$('#romajiResult').textContent=toRomaji($('#kanaName').value);};
+
+// ふりかえりルーブリック（学年別）
+function renderReflectionRubric(){const el=$('#reflectionRubric');if(!el)return;
+ const low=grade==='3'||grade==='4';
+ const cards=low?[
+  ['S めざす姿','分かったことと、楽しかったことや工夫したことが書けている。'],
+  ['A できる姿','今日のことが書けている。次は「分かったこと」を1つ足そう。'],
+  ['B もう少し','短くても大丈夫。「楽しかった」「言えた」など1つ書いてみよう。']]:[
+  ['S めざす姿','分かったこと・工夫したこと・次にやりたいことが、具体的に書けている。理由や気持ちもある。'],
+  ['A できる姿','分かったことや頑張ったことが書けている。次は「どう工夫したか」「何が難しかったか」を足そう。'],
+  ['B もう少し','短くても大丈夫。まずは今日のことを1つ、具体的に書いてみよう。']];
+ el.innerHTML=cards.map(c=>`<div class="rubriccard"><h4>${c[0]}</h4><p>${c[1]}</p></div>`).join('');}
+
+// 世界の行事クイズ: 図鑑データから出題し、全部出すまで繰り返さない
+let worldDeck=[];
+function buildWorldDeck(){const evs=window.WORLD_EVENTS||[];const qs=[];
+ evs.forEach(e=>{const others=shuffle(evs.filter(x=>x.country!==e.country)).slice(0,2);
+  if(others.length===2){const ans=[e.country,...others.map(o=>o.country)];const sh=shuffle(ans);
+   qs.push([`${e.en}（${e.local}）は、どこの国の行事？`,sh,sh.indexOf(e.country)]);}});
+ worldDeck=shuffle(qs);}
+$('#newWorld').onclick=()=>{if(!worldDeck.length)buildWorldDeck();const q=worldDeck.pop();
+ if(!q){$('#worldQ').textContent='クイズは準備中だよ。';return;}
+ $('#worldQ').textContent=q[0]+`（残り${worldDeck.length}問）`;$('#worldFeedback').textContent='';$('#worldChoices').innerHTML='';
+ q[1].forEach((x,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=x;
+  b.onclick=()=>{$('#worldFeedback').textContent=i===q[2]?'Great! 正解だよ。':'おしい！ 図鑑で確かめてみよう。';b.classList.add(i===q[2]?'correct':'wrong');};
+  $('#worldChoices').appendChild(b);});};
+
+// 文の並べ替え（5・6年）
+const orderSentences=[
+ ['I want to go to Kyoto .','京都へ行きたいです。'],
+ ['What subject do you like ?','好きな教科は何ですか。'],
+ ['I can swim very fast .','私はとても速く泳げます。'],
+ ['My favorite memory is the school trip .','一番の思い出は修学旅行です。'],
+ ['We need a big park in our town .','私たちの町には大きな公園が必要です。'],
+ ['She is good at playing the piano .','彼女はピアノが得意です。'],
+ ['I want to be a teacher .','私は先生になりたいです。'],
+ ['How was your summer vacation ?','夏休みはどうでしたか。']];
+let orderDeck=[],orderTarget=[],orderPicked=[];
+$('#newOrder').onclick=()=>{if(!orderDeck.length)orderDeck=shuffle(orderSentences);
+ const item=orderDeck.pop();orderTarget=item[0].split(' ');orderPicked=[];
+ $('#orderHint').textContent=item[1];$('#orderStatus').textContent='';
+ const words=shuffle(orderTarget.map((w,i)=>({w,i})));
+ $('#orderWords').innerHTML='';
+ words.forEach(o=>{const b=document.createElement('button');b.textContent=o.w;
+  b.onclick=()=>{if(b.classList.contains('done'))return;
+   if(orderTarget[orderPicked.length]===o.w){b.classList.add('done');orderPicked.push(o.w);
+    $('#orderStatus').textContent=orderPicked.join(' ');
+    if(orderPicked.length===orderTarget.length){$('#orderStatus').textContent='Great! '+orderTarget.join(' ');speak(orderTarget.join(' '));}}
+   else{$('#orderStatus').textContent='おしい！ 文の最初から考えてみよう。';}};
+  $('#orderWords').appendChild(b);});};
+
+// Canvaスライド埋め込み
+(function(){const decks=window.CANVA_DECKS||[];const sel=$('#deckSelect');if(!sel||!decks.length)return;
+ sel.innerHTML=decks.map((d,i)=>`<option value="${i}">${d.title}（${d.range}）</option>`).join('');
+ function showDeck(){const d=decks[+sel.value];
+  $('#deckFrame').src=`https://www.canva.com/design/${d.designId}/view?embed`;
+  $('#deckLink').href=d.link;
+  $('#deckEvents').textContent='この週の行事：'+d.events.join(' / ');}
+ sel.addEventListener('change',showDeck);showDeck();})();
+</script>
+
+<style>
+#feedbackBtn{position:fixed;right:12px;bottom:12px;z-index:60;font-size:12px;padding:7px 12px;border-radius:999px;border:1px solid #c9d6c5;background:#fff;color:#3c5a3c;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
+#feedbackPanel{position:fixed;right:12px;bottom:52px;z-index:61;width:min(320px,calc(100vw - 24px));background:#fff;border:1px solid #d8e2d4;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:14px;display:none}
+#feedbackPanel.open{display:block}
+#feedbackPanel h3{margin:0 0 4px;font-size:15px}
+#feedbackPanel p{margin:0 0 10px;font-size:12px;color:#5b6b5b}
+#feedbackPanel label{display:block;font-size:12px;margin:8px 0 3px}
+#feedbackPanel select,#feedbackPanel input,#feedbackPanel textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #c9d6c5;border-radius:8px;font-size:14px}
+#feedbackPanel textarea{min-height:70px}
+#feedbackSend{margin-top:10px;width:100%;padding:9px;border:none;border-radius:9px;background:#4c8a4c;color:#fff;font-size:14px;cursor:pointer}
+#feedbackStatus{font-size:12px;margin-top:8px;color:#3c5a3c;min-height:1em}
+</style>
+<button id="feedbackBtn" type="button">✏️ 意見箱</button>
+<div id="feedbackPanel" role="dialog" aria-label="意見箱">
+ <h3>意見箱</h3>
+ <p>文字のミスや「意味が変」「イラストが出ていない」など、直してほしいところを教えてね。</p>
+ <label for="feedbackKind">どんなこと？</label>
+ <select id="feedbackKind">
+  <option>文字のミス</option><option>意味が変</option><option>イラストが出ていない</option><option>ボタンが動かない</option><option>その他</option>
+ </select>
+ <label for="feedbackPlace">どこ？（例：単語テスト、行事図鑑の○○）</label>
+ <input id="feedbackPlace" type="text" placeholder="場所を書いてね">
+ <label for="feedbackText">くわしく</label>
+ <textarea id="feedbackText" placeholder="例：「apple」が「aple」になっている"></textarea>
+ <button id="feedbackSend" type="button">先生に送る</button>
+ <div id="feedbackStatus"></div>
+</div>
+<script>
+(function(){
+ const btn=document.getElementById('feedbackBtn'),panel=document.getElementById('feedbackPanel');
+ btn.onclick=()=>panel.classList.toggle('open');
+ document.getElementById('feedbackSend').onclick=async()=>{
+  const kind=document.getElementById('feedbackKind').value;
+  const place=document.getElementById('feedbackPlace').value.trim();
+  const text=document.getElementById('feedbackText').value.trim();
+  const st=document.getElementById('feedbackStatus');
+  if(!place&&!text){st.textContent='場所か、くわしい内容を書いてね。';return;}
+  const key=new URLSearchParams(location.search).get('key')||sessionStorage.getItem('reflectionKey')||'';
+  if(window.REFLECTION_ENDPOINT&&key){
+   try{await fetch(window.REFLECTION_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'feedback',key:key,kind:kind,place:place,text:text,page:location.hash||'#top'})});
+    st.textContent='ありがとう！ 先生に送ったよ。';
+    document.getElementById('feedbackPlace').value='';document.getElementById('feedbackText').value='';
+    setTimeout(()=>panel.classList.remove('open'),1600);return;}catch(e){}
+  }
+  const msg=`【意見箱】${kind}／${place}／${text}`;
+  try{await navigator.clipboard.writeText(msg);st.textContent='コピーしたよ。先生に貼って送ってね。';}
+  catch(e){st.textContent=msg;}
+ };
+})();
+</script>
+</body>
+</html>
