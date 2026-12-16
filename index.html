@@ -601,15 +601,17 @@ function loadHistory(){const id=reflectionIdentity(),status=$('#historyStatus'),
 function queueHistory(){clearTimeout(historyTimer);historyTimer=setTimeout(loadHistory,450);}
 ['schoolSelect','attendanceNumber'].forEach(id=>$('#'+id).addEventListener('input',()=>{saveIdentity();queueHistory();}));
 $('#reflectionGrade').addEventListener('change',e=>{setGrade(e.target.value);saveIdentity();queueHistory();});
-let ehSubmitting=false;
+let ehSubmitting=false,ehConfirmKey='';
 $('#submitReflection').onclick=async()=>{if(ehSubmitting)return;const btn=$('#submitReflection');const id=reflectionIdentity(),text=$('#reflectionText').value.trim(),status=$('#copyStatus');
  if(!id.school||!id.number){status.textContent='学校と出席番号を入れてね。';return;}
  
  if(!text){status.textContent='ふりかえりを書いてね。';return;}
  if(!window.REFLECTION_ENDPOINT||!reflectionKey){status.textContent='先生の接続設定待ちだよ。コピーして提出してね。';return;}
+ const sentKey=[ehToday(),id.school,id.grade,id.number,$('#unitSelect').value,$('#lessonSelect').value].join('|');
+ if(ehStore.get('eh_sent',{})[sentKey]&&ehConfirmKey!==sentKey){ehConfirmKey=sentKey;status.textContent='この授業のふりかえりは、もう送ったよ。書き直して送りたいときは、もう一度「先生へ送る」を押してね。';return;}
  ehSubmitting=true;btn.disabled=true;btn.textContent='送信中…';status.textContent='送信中…そのまま待ってね。';
  try{await fetch(window.REFLECTION_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'submit',key:reflectionKey,school:id.school,grade:id.grade,number:id.number,lessonDate:new Date().toISOString().slice(0,10),cando:todayGoal(),rating:+$('#understanding').value,text})});
- status.textContent='送れたか確認しているよ…';setTimeout(()=>{loadHistory();status.textContent='✅ 送信できたよ！評価コメントは、先生が確認してから送るよ。';$('#reflectionText').value='';ehSubmitting=false;btn.disabled=false;btn.textContent='先生へ送る';},1600);}
+ status.textContent='送れたか確認しているよ…';setTimeout(()=>{loadHistory();status.textContent='✅ 送信できたよ！評価コメントは、先生が確認してから送るよ。';$('#reflectionText').value='';const sent=ehStore.get('eh_sent',{});sent[sentKey]=1;ehStore.set('eh_sent',sent);ehConfirmKey='';ehSubmitting=false;btn.disabled=false;btn.textContent='先生へ送る';},1600);}
  catch{status.textContent='送れなかったよ。コピーして先生へ提出してね。';ehSubmitting=false;btn.disabled=false;btn.textContent='先生へ送る';}};
 
 
