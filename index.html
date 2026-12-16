@@ -53,7 +53,8 @@ table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid
 .thisweek{background:#fff7e6;border:2px solid #fed7aa;border-radius:20px;padding:16px;margin:14px 0}.thisweek h3{margin:0 0 8px;color:#9a3412}
 @media(max-width:760px){.booktools,.eventgrid{grid-template-columns:1fr}.worldmap{min-height:260px}}
 
-.sitetabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px 0 0;margin:6px 0 18px;background:linear-gradient(180deg,rgba(234,247,255,.97),rgba(234,247,255,.88));backdrop-filter:blur(8px)}
+.stickyhead{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,rgba(234,247,255,.98),rgba(234,247,255,.94));backdrop-filter:blur(8px);padding:8px 0 2px;margin-bottom:6px}.gradebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grade-now{margin-left:auto;font-weight:800;color:var(--navy);background:#fff;border:1px solid #b9cfb4;border-radius:999px;padding:6px 14px}
+.sitetabs{z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px 0 0;margin:6px 0 18px;background:linear-gradient(180deg,rgba(234,247,255,.97),rgba(234,247,255,.88));backdrop-filter:blur(8px)}
 .sitetab{border:2px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;background:rgba(255,255,255,.78);padding:16px 10px 14px;text-align:center;color:var(--muted);font-weight:900;transition:.15s}
 .sitetab .icon{display:block;font-size:26px;line-height:1.1}.sitetab .ttl{display:block;font-size:18px;margin:5px 0 2px;color:var(--navy)}.sitetab .sub{display:block;font-size:12px;line-height:1.35}
 .sitetab:hover{transform:translateY(-2px);background:#fff}.sitetab.active{background:#fff;color:var(--navy);box-shadow:0 -8px 22px rgba(23,54,93,.10);border-color:#fff}
@@ -95,12 +96,14 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 </div>
 </header>
 
+<div class="stickyhead">
 <div class="gradebar" aria-label="学年を選ぶ">
 <span>学年：</span>
 <button class="chip grade active" data-grade="3">3年</button>
 <button class="chip grade" data-grade="4">4年</button>
 <button class="chip grade" data-grade="5">5年</button>
 <button class="chip grade" data-grade="6">6年</button>
+<span class="grade-now" id="gradeNow">今は3年を見ているよ</span>
 </div>
 
 <nav class="sitetabs" role="tablist" aria-label="サイトのカテゴリ">
@@ -110,6 +113,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <button class="sitetab" role="tab" aria-selected="false" data-open="worldbook"><span class="icon">🌍</span><span class="ttl">④ 世界の行事図鑑</span><span class="sub">地図・国名・月・今週</span></button>
 <button class="sitetab" role="tab" aria-selected="false" data-open="plan"><span class="icon">🗓️</span><span class="ttl">⑤ 年間計画</span><span class="sub">Can-do・ルーブリック</span></button>
 </nav>
+</div>
 <section id="reflection" class="panel show">
 <h2>① ふりかえり</h2>
 <p class="lead">学校・学年・出席番号と、今日のUnit・何時間目かを選んでね。今日のめあてが自動で出るよ。名前は入力しないでね。</p>
@@ -192,6 +196,14 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <div class="actions" style="justify-content:center"><button class="primary" id="nextQuiz" hidden>次へ</button></div>
 </div>
 <div id="quizResult"></div>
+<div class="box" id="keirinBox" style="margin-top:16px;display:none">
+<h3 style="margin-top:0;color:var(--navy)">教科書の単語練習（外部サイト）</h3>
+<p class="lead">BLUE SKYの単語を、音を聞きながら練習できるよ。</p>
+<div class="actions">
+<a id="keirin5" class="primary" style="display:none;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800" href="https://digi-keirin.com/es24/eigo/24eigo5/24eigo5a_10801_x.php" target="_blank" rel="noopener">5年の単語練習を開く</a>
+<a id="keirin6" class="primary" style="display:none;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800" href="https://digi-keirin.com/es24/eigo/24eigo6/24eigo6a_10801_x.php" target="_blank" rel="noopener">6年の単語練習を開く</a>
+</div>
+</div>
 </section>
 
 <section id="games" class="panel">
@@ -234,19 +246,15 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 </div>
 </div>
 <div class="grid2" style="margin-top:14px">
-<div class="box">
-<h3 style="margin-top:0;color:var(--navy)">旧サイト English Base Maniwa</h3>
-<p class="lead">内容はこのサイトへ引っ越し中だよ。今後はこの英語学習サイトを中心に使うよ。</p>
-<div class="actions"><a class="primary" style="display:inline-block;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800" href="https://sites.google.com/maniwa.gse.okayama-c.ed.jp/english-base-maniwa/home%E3%83%9B%E3%83%BC%E3%83%A0" target="_blank" rel="noopener">English Base Maniwaを開く</a></div>
-<p class="rate-note">学校アカウントでのログインが必要な場合があるよ。</p>
-</div>
 </div>
 <div class="box" style="margin-top:14px" id="noteAssist">
 <h3 style="margin-top:0;color:var(--navy)">すらすら英語ノート お手伝い（5・6年）</h3>
 <p class="lead">文の部品を押して並べたり、書いた文を読み上げたり、教科書の単語リストでスペルを確認したりできるよ。</p>
-<label>文の部品（押すと入るよ）</label>
+<label>カードを押して文を作ろう（押すと下に入るよ）</label>
 <div class="starters" id="noteChips"></div>
-<label for="noteText">英語ノートの文</label>
+<div id="noteCards" style="display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:10px;border:2px dashed #b9cfb4;border-radius:12px;background:#f6fbf4;margin-bottom:8px"></div>
+<div class="actions"><button class="primary" id="noteListenBuilt">🔊 作った文を聞く</button><button class="secondary" id="noteUndo">1つ消す</button><button class="secondary" id="noteClear">全部消す</button></div>
+<label for="noteText">自分で文を入れて聞くこともできるよ</label>
 <textarea id="noteText" style="min-height:110px" placeholder="例：I want to go to Kyoto. We can see old temples."></textarea>
 <div class="actions">
 <button class="primary" id="noteSpeak">読み上げる</button>
@@ -273,7 +281,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <h3 style="margin-top:0;color:var(--navy)">名言・Level up術</h3>
 <p class="topic" id="quoteText" style="font-size:20px"></p>
 <p class="lead" id="tipText"></p>
-<div class="actions"><button class="secondary" id="nextQuote">つぎを見る</button></div>
+<div class="actions"><button class="primary" id="speakQuote">🔊 聞く</button><button class="secondary" id="nextQuote">つぎを見る</button></div>
 </div>
 </div>
 <div class="grid2" style="margin-top:14px">
@@ -394,10 +402,10 @@ $('#clearReflection').onclick=()=>{$('#reflectionText').value='';$('#copyStatus'
 
 function openTab(id){if(!document.getElementById(id))id='reflection';$$('.panel').forEach(p=>p.classList.toggle('show',p.id===id));$$('.sitetab').forEach(b=>{const on=b.dataset.open===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});history.replaceState(null,'','#'+id);}
 $$('[data-open]').forEach(b=>b.onclick=()=>openTab(b.dataset.open));
-function setGrade(g){grade=g;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
+function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`今は${g}年を見ているよ`;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
  const rg=$('#reflectionGrade');if(rg)rg.value=g;
  $$('#planTabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.plan===g));
- renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';}
+ renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
 $$('.grade').forEach(b=>b.onclick=()=>setGrade(b.dataset.grade));
 $$('[data-insert]').forEach(b=>b.onclick=()=>{$('#reflectionText').value+=b.dataset.insert;$('#reflectionText').focus();});
 function currentUnit(){const units=(window.UNIT_PLAN&&window.UNIT_PLAN[grade])||[];return units[+($('#unitSelect').value||0)]||units[0];}
@@ -590,9 +598,21 @@ function loadAnnualPlan(){
  script.onerror=()=>delete window[cb];document.body.appendChild(script);}
 loadAnnualPlan();
 // すらすら英語ノートお手伝い
-const noteParts=['I am ','I like ','I want to ','I can ','I went to ','My favorite is ','This is ','We have ','We can ','He is ','She is ','It was ','because ','and ','but ','very ','. '];
-$('#noteChips').innerHTML=noteParts.map(t=>`<button data-note="${t}">${t.trim()||'.'}</button>`).join('');
-$$('#noteChips button').forEach(b=>b.onclick=()=>{$('#noteText').value+=b.dataset.note;$('#noteText').focus();});
+const noteGroups=[
+ ['文の型',['I eat ','I like ','I want ','I study ','I can ','I went to ','My favorite is ','This is ','We have ','He is ','She is ','It was ']],
+ ['たべもの',['apples ','bananas ','pizza ','sushi ','cake ','ice cream ','fish ','rice ','milk ']],
+ ['どうぶつ・スポーツ',['a dog ','dogs ','a cat ','cats ','a soccer ball ','a baseball bat ','a tennis racket ','a kendama ']],
+ ['教科・もの',['Japanese ','math ','science ','social studies ','English ','music ','books ','a computer ']],
+ ['つなげる言葉',['because ','and ','but ','very ','. ']]];
+$('#noteChips').innerHTML=noteGroups.map(g=>`<div style="width:100%;font-size:12px;font-weight:800;color:#5b6b5b;margin-top:6px">${g[0]}</div>`+g[1].map(t=>`<button data-note="${t}">${t.trim()||'.'}</button>`).join('')).join('');
+let noteBuilt=[];
+function renderNoteCards(){$('#noteCards').innerHTML=noteBuilt.length?noteBuilt.map(t=>`<span style="background:#fff;border:1px solid #b9cfb4;border-radius:8px;padding:6px 10px;font-weight:700">${t.trim()}</span>`).join(''):'<span style="color:#7a8a7a;font-size:13px">ここにカードが並ぶよ</span>';
+ $('#noteText').value=noteBuilt.join('').replace(/ \./g,'.').trim();}
+$$('#noteChips button').forEach(b=>b.onclick=()=>{noteBuilt.push(b.dataset.note);renderNoteCards();const w=b.dataset.note.trim();if(w&&w!=='.')speak(w);});
+$('#noteUndo').onclick=()=>{noteBuilt.pop();renderNoteCards();};
+$('#noteClear').onclick=()=>{noteBuilt=[];renderNoteCards();};
+$('#noteListenBuilt').onclick=()=>{const t=$('#noteText').value.trim();if(t)speak(t);else $('#noteStatus').textContent='まずカードで文を作ってね。';};
+renderNoteCards();
 $('#noteSpeak').onclick=()=>{const t=$('#noteText').value.trim();if(t)speak(t);};
 $('#noteCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#noteText').value);$('#noteStatus').textContent='コピーできたよ。';}catch{$('#noteStatus').textContent='コピーできませんでした。';}};
 $('#noteCheck').onclick=()=>{const known=new Set((window.BLUE_SKY_WORDS||[]).flatMap(c=>c.words.map(w=>w[0].toLowerCase())));
@@ -616,7 +636,7 @@ const tips=[
 let quoteIdx=0;
 function showQuote(){$('#quoteText').textContent=quotes[quoteIdx][0]+'　'+quotes[quoteIdx][1];
  $('#tipText').textContent=tips[quoteIdx%tips.length];}
-$('#nextQuote').onclick=()=>{quoteIdx=(quoteIdx+1)%quotes.length;showQuote();};showQuote();
+$('#nextQuote').onclick=()=>{quoteIdx=(quoteIdx+1)%quotes.length;showQuote();};$('#speakQuote').onclick=()=>speak(quotes[quoteIdx][0]);showQuote();
 
 // 早口言葉（E-Baseから引き継ぎ）
 const twisters=['She sells seashells by the seashore.','Red lorry, yellow lorry.','I saw a kitten eating chicken in the kitchen.','Peter Piper picked a peck of pickled peppers.','Six slippery snails slid slowly seaward.'];
