@@ -53,7 +53,7 @@ table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid
 .thisweek{background:#fff7e6;border:2px solid #fed7aa;border-radius:20px;padding:16px;margin:14px 0}.thisweek h3{margin:0 0 8px;color:#9a3412}
 @media(max-width:760px){.booktools,.eventgrid{grid-template-columns:1fr}.worldmap{min-height:260px}}
 
-.stickyhead{position:sticky;top:0;z-index:30;background:linear-gradient(180deg,rgba(234,247,255,.98),rgba(234,247,255,.94));backdrop-filter:blur(8px);padding:8px 0 2px;margin-bottom:6px}.gradebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grade-now{margin-left:auto;font-weight:800;color:var(--navy);background:#fff;border:1px solid #b9cfb4;border-radius:999px;padding:6px 14px}
+.stickyhead{padding:8px 0 2px;margin-bottom:6px}.gradebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grade-now{font-weight:800;color:var(--navy);background:#fff;border:1px solid #b9cfb4;border-radius:999px;padding:6px 14px}.grade-now.floating{position:fixed;top:8px;right:8px;z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:14px;padding:5px 12px}
 .sitetabs{z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px 0 0;margin:6px 0 18px;background:linear-gradient(180deg,rgba(234,247,255,.97),rgba(234,247,255,.88));backdrop-filter:blur(8px)}
 .sitetab{border:2px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;background:rgba(255,255,255,.78);padding:16px 10px 14px;text-align:center;color:var(--muted);font-weight:900;transition:.15s}
 .sitetab .icon{display:block;font-size:26px;line-height:1.1}.sitetab .ttl{display:block;font-size:18px;margin:5px 0 2px;color:var(--navy)}.sitetab .sub{display:block;font-size:12px;line-height:1.35}
@@ -407,6 +407,7 @@ function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`${g}å
  $$('#planTabs .chip').forEach(b=>b.classList.toggle('active',b.dataset.plan===g));
  renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
 $$('.grade').forEach(b=>b.onclick=()=>setGrade(b.dataset.grade));
+(function(){const bar=document.querySelector('.gradebar'),badge=$('#gradeNow');if(!bar||!badge||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>{badge.classList.toggle('floating',es[0].boundingClientRect.bottom<=0);},{threshold:[0,1]}).observe(bar);})();
 $$('[data-insert]').forEach(b=>b.onclick=()=>{$('#reflectionText').value+=b.dataset.insert;$('#reflectionText').focus();});
 function currentUnit(){const units=(window.UNIT_PLAN&&window.UNIT_PLAN[grade])||[];return units[+($('#unitSelect').value||0)]||units[0];}
 function unitLessons(u){if(!u)return[];if(u.lessons&&u.lessons.length)return u.lessons;
