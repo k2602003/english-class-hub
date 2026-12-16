@@ -407,7 +407,7 @@ function updateVocabCategory(){const wrap=$('#vocabCategoryWrap');if(!wrap)retur
  if(sel.dataset.grade!==grade){const total=cats.reduce((n,c)=>n+c.words.length,0);
   sel.innerHTML=`<option value="all">全部のカテゴリ（${total}語）</option>`+cats.map((c,i)=>`<option value="${i}">${c.name}（${c.words.length}語）</option>`).join('');
   sel.dataset.grade=grade;sel.onchange=()=>{updateVocabCategory();newMatch();};}
- $('#vocabCount').textContent=`いまの範囲：${wordPool().length}語から10問出るよ。`;
+ const poolN=wordPool().length,qN=Math.min(10,poolN);$('#vocabCount').textContent=`いまの範囲：${poolN}語から${qN}問出るよ。`;const sq=$('#startQuiz');if(sq)sq.textContent=`テストを始める（${qN}問）`;
  const flag=$('#flagCard');if(flag)flag.hidden=!(grade==='3'||grade==='4');const oc=$('#orderCard');if(oc)oc.hidden=!(grade==='5'||grade==='6');renderReflectionRubric();};
 $('#clearReflection').onclick=()=>{$('#reflectionText').value='';$('#copyStatus').textContent='';};
 
