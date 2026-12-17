@@ -735,7 +735,7 @@ $('#noteCheck').onclick=()=>{const known=new Set((window.BLUE_SKY_WORDS||[]).fla
 
 
 // 英文チェック（ルールベース・中学レベルまで）: 単語リストにない単語はOK。文法とスペルの使い方を見る
-const COMMON_MISSPELL={becouse:'because',becaus:'because',freind:'friend',frend:'friend',tommorow:'tomorrow',tomorow:'tomorrow',yestarday:'yesterday',realy:'really',veryy:'very',hapy:'happy',hapiness:'happiness',studing:'studying',writting:'writing',runing:'running',swiming:'swimming',diferent:'different',importent:'important',beautifull:'beautiful',wonderfull:'wonderful',delicius:'delicious',deliciouss:'delicious',favarite:'favorite',favourite:'favorite',libraly:'library',scool:'school',teachar:'teacher',studant:'student',engrish:'english',japanease:'japanese',moring:'morning',evenig:'evening',wether:'weather',togather:'together',alot:'a lot',cant:"can't",dont:"don't",doesnt:"doesn't",didnt:"didn't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",im:"I'm",ive:"I've",ill:"I'll",thats:"that's",whats:"what's",lets:"let's",goverment:'government',enviroment:'environment',happend:'happened',occured:'occurred',seperate:'separate',definately:'definitely',accomodate:'accommodate',begining:'beginning',comming:'coming',gettingg:'getting',wich:'which',whith:'with',thier:'their',recieve:'receive',beleive:'believe',achive:'achieve',exellent:'excellent',intersting:'interesting',amasing:'amazing',famouse:'famous',populer:'popular',dificult:'difficult',easyer:'easier',happyer:'happier',bigest:'biggest',goood:'good',nicee:'nice',plese:'please',thankyou:'thank you',welcom:'welcome',excersize:'exercise',practise:'practice',grammer:'grammar',sentense:'sentence',vocaburaly:'vocabulary'};
+const COMMON_MISSPELL={becouse:'because',becaus:'because',freind:'friend',frend:'friend',tommorow:'tomorrow',tomorow:'tomorrow',yestarday:'yesterday',realy:'really',veryy:'very',hapy:'happy',hapiness:'happiness',studing:'studying',writting:'writing',runing:'running',swiming:'swimming',diferent:'different',importent:'important',beautifull:'beautiful',wonderfull:'wonderful',delicius:'delicious',deliciouss:'delicious',favarite:'favorite',libraly:'library',scool:'school',teachar:'teacher',studant:'student',engrish:'english',japanease:'japanese',moring:'morning',evenig:'evening',wether:'weather',togather:'together',alot:'a lot',cant:"can't",dont:"don't",doesnt:"doesn't",didnt:"didn't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",im:"I'm",ive:"I've",thats:"that's",whats:"what's",lets:"let's",goverment:'government',enviroment:'environment',happend:'happened',occured:'occurred',seperate:'separate',definately:'definitely',accomodate:'accommodate',begining:'beginning',comming:'coming',gettingg:'getting',wich:'which',whith:'with',thier:'their',recieve:'receive',beleive:'believe',achive:'achieve',exellent:'excellent',intersting:'interesting',amasing:'amazing',famouse:'famous',populer:'popular',dificult:'difficult',easyer:'easier',happyer:'happier',bigest:'biggest',goood:'good',nicee:'nice',plese:'please',thankyou:'thank you',welcom:'welcome',excersize:'exercise',grammer:'grammar',sentense:'sentence',vocaburaly:'vocabulary'};
 $('#noteGrammar').onclick=()=>{
  const text=$('#noteText').value.trim();const box=$('#grammarResult');box.hidden=false;
  if(!text){box.innerHTML='まず英文を書いてみよう。';return;}
@@ -747,7 +747,7 @@ $('#noteGrammar').onclick=()=>{
   if(!/[.!?]$/.test(t))tips.push(`「${t.slice(0,24)}…」文のおわりには . か ? を付けよう。`);
   if(/\bi\b/.test(t))tips.push('「I（わたし）」はいつも大文字だよ。');
   // 月・曜日・言語・国名は大文字
-  const caps={january:'January',february:'February',march:'March',april:'April',may:'May',june:'June',july:'July',august:'August',september:'September',october:'October',november:'November',december:'December',monday:'Monday',tuesday:'Tuesday',wednesday:'Wednesday',thursday:'Thursday',friday:'Friday',saturday:'Saturday',sunday:'Sunday',english:'English',japanese:'Japanese',japan:'Japan',america:'America',australia:'Australia',china:'China',korea:'Korea',tokyo:'Tokyo',kyoto:'Kyoto',osaka:'Osaka',okayama:'Okayama',maniwa:'Maniwa'};
+  const caps={january:'January',february:'February',april:'April',june:'June',july:'July',august:'August',september:'September',october:'October',november:'November',december:'December',monday:'Monday',tuesday:'Tuesday',wednesday:'Wednesday',thursday:'Thursday',friday:'Friday',saturday:'Saturday',sunday:'Sunday',english:'English',japanese:'Japanese',japan:'Japan',america:'America',australia:'Australia',china:'China',korea:'Korea',tokyo:'Tokyo',kyoto:'Kyoto',osaka:'Osaka',okayama:'Okayama',maniwa:'Maniwa'};
   Object.keys(caps).forEach(w=>{if(new RegExp('\\b'+w+'\\b').test(t)&&!new RegExp('\\b'+caps[w]+'\\b').test(t))tips.push(`「${caps[w]}」は名前なので、はじめを大文字にしよう。`);});
   // be動詞
   if(/\bI (is|are)\b/.test(t))tips.push('I のときは am を使うよ（I am 〜）。');
@@ -763,11 +763,11 @@ $('#noteGrammar').onclick=()=>{
   if(/\bwant (go|eat|play|see|buy|be|visit|watch|read|study|make|take|get)\b/i.test(t))tips.push('「〜したい」は want to ＋ 動詞だよ（want to go）。');
   if(/\bwant be\b/i.test(t))tips.push('「〜になりたい」は want to be 〜 だよ。');
   if(/\blike to (goes|plays)\b/i.test(t))tips.push('like to の後ろは、動詞のもとの形だよ。');
-  if(/\b(enjoy|finish|stop) to (play|read|eat|watch|study)\b/i.test(t))tips.push('enjoy の後ろは 〜ing の形だよ（enjoy playing）。');
+  if(/\b(enjoy|finish) to (play|read|eat|watch|study)\b/i.test(t))tips.push('enjoy の後ろは 〜ing の形だよ（enjoy playing）。');
   // a / an / 複数
   if(/\ba (apple|egg|orange|umbrella|hour|ice|elephant|animal|English)\b/.test(t))tips.push('母音の音で始まる言葉の前は a ではなく an だよ。');
   if(/\ban (dog|cat|book|pen|banana|school|teacher|student)\b/i.test(t))tips.push('その言葉の前は an ではなく a だよ。');
-  if(/\b(two|three|four|five|six|seven|eight|nine|ten|many|some) (dog|cat|book|apple|student|friend|boy|girl|teacher|pen)\b/i.test(t))tips.push('数が2つ以上のときは、名詞の終わりに s を付けよう（two dogs）。');
+  if(/\b(two|three|four|five|six|seven|eight|nine|ten|many) (dog|cat|book|apple|student|friend|boy|girl|teacher|pen)\b/i.test(t))tips.push('数が2つ以上のときは、名詞の終わりに s を付けよう（two dogs）。');
   if(/\bmuch (dogs|cats|books|students|friends|apples)\b/i.test(t))tips.push('数えられるものには many を使うよ（many dogs）。much は water のような数えられないものに使うよ。');
   if(/\bthis (dogs|cats|books|students)\b/i.test(t))tips.push('this の後ろは1つ、複数なら these を使うよ（these dogs）。');
   // 三単現・過去
@@ -797,6 +797,8 @@ $('#noteGrammar').onclick=()=>{
  // よくあるスペルミス
  const words=text.toLowerCase().match(/[a-z']+/g)||[];
  [...new Set(words)].forEach(w=>{if(COMMON_MISSPELL[w])tips.push(`「${w}」のスペルは「${COMMON_MISSPELL[w]}」だよ。`);});
+ const BRITISH={favourite:'favorite',practise:'practice',colour:'color',centre:'center',theatre:'theater',organise:'organize',realise:'realize',travelling:'traveling',cancelled:'canceled',grey:'gray',cheque:'check',programme:'program',licence:'license',defence:'defense',behaviour:'behavior',neighbour:'neighbor',honour:'honor',labour:'labor',metre:'meter',litre:'liter'};
+ [...new Set(words)].forEach(w=>{if(BRITISH[w])tips.push(`「${w}」はイギリス式のスペルだよ。学校では「${BRITISH[w]}」と書こう（イギリス式でも間違いではないよ）。`);});
  // 中学レベルへのアドバイス（まちがいではない）
  if(/\bwant to\b/i.test(text))adv.push('want to で「〜したい」が言えたね。理由を because で足すと、もっと伝わるよ。');
  if(/\bcan\b/i.test(text)&&!/\bcan to\b/i.test(text))adv.push('can が使えたね。「〜できるようになりたい」は want to be able to 〜 とも言えるよ。');
