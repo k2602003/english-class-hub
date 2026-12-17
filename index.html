@@ -734,36 +734,80 @@ $('#noteCheck').onclick=()=>{const known=new Set((window.BLUE_SKY_WORDS||[]).fla
   `全部で${wordsInText.length}語。教科書の単語だけで書けているよ。Great!`;};
 
 
-// 英文チェック（ルールベース）: 文の形の約束を確かめて、下に吹き出し風に表示
+// 英文チェック（ルールベース・中学レベルまで）: 単語リストにない単語はOK。文法とスペルの使い方を見る
+const COMMON_MISSPELL={becouse:'because',becaus:'because',freind:'friend',frend:'friend',tommorow:'tomorrow',tomorow:'tomorrow',yestarday:'yesterday',realy:'really',veryy:'very',hapy:'happy',hapiness:'happiness',studing:'studying',writting:'writing',runing:'running',swiming:'swimming',diferent:'different',importent:'important',beautifull:'beautiful',wonderfull:'wonderful',delicius:'delicious',deliciouss:'delicious',favarite:'favorite',favourite:'favorite',libraly:'library',scool:'school',teachar:'teacher',studant:'student',engrish:'english',japanease:'japanese',moring:'morning',evenig:'evening',wether:'weather',togather:'together',alot:'a lot',cant:"can't",dont:"don't",doesnt:"doesn't",didnt:"didn't",isnt:"isn't",arent:"aren't",wasnt:"wasn't",im:"I'm",ive:"I've",ill:"I'll",thats:"that's",whats:"what's",lets:"let's",goverment:'government',enviroment:'environment',happend:'happened',occured:'occurred',seperate:'separate',definately:'definitely',accomodate:'accommodate',begining:'beginning',comming:'coming',gettingg:'getting',wich:'which',whith:'with',thier:'their',recieve:'receive',beleive:'believe',achive:'achieve',exellent:'excellent',intersting:'interesting',amasing:'amazing',famouse:'famous',populer:'popular',dificult:'difficult',easyer:'easier',happyer:'happier',bigest:'biggest',goood:'good',nicee:'nice',plese:'please',thankyou:'thank you',welcom:'welcome',excersize:'exercise',practise:'practice',grammer:'grammar',sentense:'sentence',vocaburaly:'vocabulary'};
 $('#noteGrammar').onclick=()=>{
  const text=$('#noteText').value.trim();const box=$('#grammarResult');box.hidden=false;
  if(!text){box.innerHTML='まず英文を書いてみよう。';return;}
- const tips=[];
+ const tips=[];const adv=[];
  const sentences=text.split(/(?<=[.!?])\s+/).filter(x=>x.trim());
  sentences.forEach(sent=>{
-  const t=sent.trim();
-  if(!/^[A-Z]/.test(t))tips.push(`「${t.slice(0,20)}…」文のはじめは大文字にしよう。`);
-  if(!/[.!?]$/.test(t))tips.push(`「${t.slice(0,20)}…」文のおわりには . か ? を付けよう。`);
+  const t=sent.trim();const low=' '+t.toLowerCase()+' ';
+  if(!/^[A-Z]/.test(t))tips.push(`「${t.slice(0,24)}…」文のはじめは大文字にしよう。`);
+  if(!/[.!?]$/.test(t))tips.push(`「${t.slice(0,24)}…」文のおわりには . か ? を付けよう。`);
   if(/\bi\b/.test(t))tips.push('「I（わたし）」はいつも大文字だよ。');
+  // 月・曜日・言語・国名は大文字
+  const caps={january:'January',february:'February',march:'March',april:'April',may:'May',june:'June',july:'July',august:'August',september:'September',october:'October',november:'November',december:'December',monday:'Monday',tuesday:'Tuesday',wednesday:'Wednesday',thursday:'Thursday',friday:'Friday',saturday:'Saturday',sunday:'Sunday',english:'English',japanese:'Japanese',japan:'Japan',america:'America',australia:'Australia',china:'China',korea:'Korea',tokyo:'Tokyo',kyoto:'Kyoto',osaka:'Osaka',okayama:'Okayama',maniwa:'Maniwa'};
+  Object.keys(caps).forEach(w=>{if(new RegExp('\\b'+w+'\\b').test(t)&&!new RegExp('\\b'+caps[w]+'\\b').test(t))tips.push(`「${caps[w]}」は名前なので、はじめを大文字にしよう。`);});
+  // be動詞
   if(/\bI (is|are)\b/.test(t))tips.push('I のときは am を使うよ（I am 〜）。');
   if(/\b(he|she|it) (am|are)\b/i.test(t))tips.push('he / she / it のときは is を使うよ。');
   if(/\b(you|we|they) (am|is)\b/i.test(t))tips.push('you / we / they のときは are を使うよ。');
-  if(/\bcan to\b/i.test(t))tips.push('can の後ろは、そのまま動詞だよ（can swim）。to は付けないよ。');
-  if(/\bwant (go|eat|play|see|buy|be)\b/i.test(t))tips.push('want の後ろには to を付けよう（want to go）。');
-  if(/\ba (apple|egg|orange|umbrella|hour|ice)\b/i.test(t))tips.push('母音の音で始まる言葉の前は a ではなく an だよ。');
-  if(/\ban (dog|cat|book|pen|banana|school)\b/i.test(t))tips.push('その言葉の前は an ではなく a だよ。');
-  if(/\b(he|she|it) (like|play|go|eat|want|have)\b/i.test(t))tips.push('he / she / it のとき、動詞の終わりに s を付けることが多いよ（likes, plays）。');
-  if(/\byesterday\b/i.test(t)&&/\b(go|eat|play|see|is|are)\b/i.test(t))tips.push('yesterday（きのう）の文は、過去の形にしよう（went, ate, played, was）。');
+  if(/\bI (was|were)\b/.test(t)&&/\bwere\b/.test(t))tips.push('I の過去は was だよ。');
+  if(/\b(he|she|it) were\b/i.test(t))tips.push('he / she / it の過去は was だよ。');
+  if(/\b(you|we|they) was\b/i.test(t))tips.push('you / we / they の過去は were だよ。');
+  // 助動詞
+  if(/\b(can|could|will|would|should|must|may) to\b/i.test(t))tips.push('can / will / should などの後ろは、そのまま動詞だよ。to は付けないよ。');
+  if(/\b(can|could|will|would|should|must) (goes|went|plays|played|eats|ate|is|are)\b/i.test(t))tips.push('can / will などの後ろは、動詞のもとの形だよ（can go, will play）。');
+  if(/\bhave to (goes|went|plays|played)\b/i.test(t))tips.push('have to の後ろは、動詞のもとの形だよ（have to go）。');
+  if(/\bwant (go|eat|play|see|buy|be|visit|watch|read|study|make|take|get)\b/i.test(t))tips.push('「〜したい」は want to ＋ 動詞だよ（want to go）。');
+  if(/\bwant be\b/i.test(t))tips.push('「〜になりたい」は want to be 〜 だよ。');
+  if(/\blike to (goes|plays)\b/i.test(t))tips.push('like to の後ろは、動詞のもとの形だよ。');
+  if(/\b(enjoy|finish|stop) to (play|read|eat|watch|study)\b/i.test(t))tips.push('enjoy の後ろは 〜ing の形だよ（enjoy playing）。');
+  // a / an / 複数
+  if(/\ba (apple|egg|orange|umbrella|hour|ice|elephant|animal|English)\b/.test(t))tips.push('母音の音で始まる言葉の前は a ではなく an だよ。');
+  if(/\ban (dog|cat|book|pen|banana|school|teacher|student)\b/i.test(t))tips.push('その言葉の前は an ではなく a だよ。');
+  if(/\b(two|three|four|five|six|seven|eight|nine|ten|many|some) (dog|cat|book|apple|student|friend|boy|girl|teacher|pen)\b/i.test(t))tips.push('数が2つ以上のときは、名詞の終わりに s を付けよう（two dogs）。');
+  if(/\bmuch (dogs|cats|books|students|friends|apples)\b/i.test(t))tips.push('数えられるものには many を使うよ（many dogs）。much は water のような数えられないものに使うよ。');
+  if(/\bthis (dogs|cats|books|students)\b/i.test(t))tips.push('this の後ろは1つ、複数なら these を使うよ（these dogs）。');
+  // 三単現・過去
+  if(/\b(he|she|it) (like|play|go|eat|want|have|study|watch|teach)\b/i.test(t)&&!/does/i.test(t))tips.push('he / she / it のとき、動詞の終わりに s（es）を付けよう（likes, plays, goes）。have は has になるよ。');
+  if(/\bdoes (he|she|it) (likes|plays|goes|has)\b/i.test(t))tips.push('does を使った質問では、動詞はもとの形だよ（Does he like 〜?）。');
+  if(/\bdid (you|he|she|they|we) (went|ate|saw|played|bought)\b/i.test(t))tips.push('did を使った質問では、動詞はもとの形だよ（Did you go 〜?）。');
+  if(/\byesterday\b/i.test(t)&&/\b(go|eat|play|see|is|are|buy|watch)\b/i.test(t))tips.push('yesterday（きのう）の文は、過去の形にしよう（went, ate, played, was）。');
+  if(/\b(go|come|eat|see|buy|take|make)ed\b/i.test(t))tips.push('その動詞の過去形は特別だよ（go→went, eat→ate, see→saw, buy→bought）。');
+  // 進行形・現在完了
+  if(/\b(am|is|are) (play|go|eat|read|study|watch|run|swim)\b/i.test(t)&&!/going to/i.test(t))tips.push('「今〜している」は be動詞 ＋ 〜ing だよ（is playing）。');
+  if(/\b(have|has) (go|eat|see|play|finish|visit)\b/i.test(t))tips.push('「〜したことがある」は have ＋ 過去分詞だよ（have been, have seen, have visited）。');
+  if(/\bhas (went|ate|saw)\b/i.test(t))tips.push('has の後ろは過去分詞だよ（has gone, has eaten, has seen）。');
+  // 比較
+  if(/\bmore (better|bigger|easier|happier|faster)\b/i.test(t))tips.push('better / bigger などには more を付けないよ。そのままで「より〜」の意味だよ。');
+  if(/\bthe most (best|biggest|easiest)\b/i.test(t))tips.push('best / biggest などには most を付けないよ。');
+  if(/\b(better|bigger|faster|easier|more [a-z]+) to\b/i.test(t)&&/than/.test(low)===false&&/\b(is|are|was) (better|bigger|faster|easier)\b/i.test(t))adv.push('比べるときは than を使うと伝わりやすいよ（bigger than 〜）。');
+  // 接続詞・語順
+  if(/\bbecause\b/i.test(t)&&t.split(/\s+/).length<5)tips.push('because の後ろには、理由の文を書こう（because I like it）。');
+  if(/^(when|if|because)\b/i.test(t)&&!/,/.test(t))adv.push('When 〜, / If 〜, のように、文の途中に , を入れると読みやすいよ。');
+  if(/\b(always|usually|often|sometimes) (am|is|are)\b/i.test(t))tips.push('always などは、be動詞の後ろに置くよ（I am always happy）。');
+  if(/\b(am|is|are) (always|usually|often) (play|go|eat)\b/i.test(t))adv.push('always などは、ふつうの動詞の前に置くよ（I often play soccer）。');
+  // スペース・記号
   if(/\s{2,}/.test(t))tips.push('言葉と言葉の間のスペースは1つでいいよ。');
   if(/\s[.!?,]/.test(t))tips.push(' . や , の前にスペースは入れないよ。');
+  if(/[a-z]\.[A-Z]/.test(t))tips.push('文と文の間には、スペースを入れよう。');
  });
- const known=new Set((window.BLUE_SKY_WORDS||[]).flatMap(c=>c.words.map(w=>w[0].toLowerCase())));
- const unknown=[...new Set((text.toLowerCase().match(/[a-z']+/g)||[]).filter(w=>!known.has(w)))];
- if(unknown.length)tips.push(`教科書リストにない単語：${unknown.join(', ')}（まちがいとは限らないよ。スペルを確かめてね）`);
- box.innerHTML=tips.length
-  ?'<b>チェック結果：直すところが'+tips.length+'つあるよ</b><br>'+[...new Set(tips)].map(x=>'・'+x).join('<br>')
-  :'<b>チェック結果：文の形はばっちり！</b> Great! 声に出して読んでみよう。';};
-
+ // よくあるスペルミス
+ const words=text.toLowerCase().match(/[a-z']+/g)||[];
+ [...new Set(words)].forEach(w=>{if(COMMON_MISSPELL[w])tips.push(`「${w}」のスペルは「${COMMON_MISSPELL[w]}」だよ。`);});
+ // 中学レベルへのアドバイス（まちがいではない）
+ if(/\bwant to\b/i.test(text))adv.push('want to で「〜したい」が言えたね。理由を because で足すと、もっと伝わるよ。');
+ if(/\bcan\b/i.test(text)&&!/\bcan to\b/i.test(text))adv.push('can が使えたね。「〜できるようになりたい」は want to be able to 〜 とも言えるよ。');
+ if(/\b(because|so|when|if|but)\b/i.test(text))adv.push('文をつなぐ言葉が使えたね。中学校でも大事な力だよ。');
+ if(sentences.length>=3)adv.push('3文以上書けたね。First, / Then, / Finally, を使うと、順番が伝わりやすいよ。');
+ const uniq=[...new Set(tips)];const advU=[...new Set(adv)].slice(0,2);
+ box.innerHTML=(uniq.length
+  ?'<b>チェック結果：直すところが'+uniq.length+'つあるよ</b><br>'+uniq.map(x=>'・'+x).join('<br>')
+  :'<b>チェック結果：文法もスペルもばっちり！</b> Great!')
+  +(advU.length?'<br><b>レベルアップのヒント</b><br>'+advU.map(x=>'・'+x).join('<br>'):'')
+  +'<br>声に出して読んでみよう。';};
 // 名言・Level up術（E-Baseから引き継ぎ）
 const quotes=[
  ['The only failure is not to try.','唯一の失敗は、挑戦しないことだよ。'],
