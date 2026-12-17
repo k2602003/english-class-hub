@@ -804,10 +804,9 @@ $('#noteGrammar').onclick=()=>{
  if(sentences.length>=3)adv.push('3文以上書けたね。First, / Then, / Finally, を使うと、順番が伝わりやすいよ。');
  const uniq=[...new Set(tips)];const advU=[...new Set(adv)].slice(0,2);
  box.innerHTML=(uniq.length
-  ?'<b>チェック結果：直すところが'+uniq.length+'つあるよ</b><br>'+uniq.map(x=>'・'+x).join('<br>')
-  :'<b>チェック結果：文法もスペルもばっちり！</b> Great!')
-  +(advU.length?'<br><b>レベルアップのヒント</b><br>'+advU.map(x=>'・'+x).join('<br>'):'')
-  +'<br>声に出して読んでみよう。';};
+  ?'<b style="color:#c81e1e">チェック結果：直すところが'+uniq.length+'か所あるよ</b><br>'+uniq.map(x=>'・'+x).join('<br>')
+  :'<b style="color:#15803d">チェック結果：ばっちり！</b><br><span style="font-size:13px;color:#666">※簡易チェックなので、すべてが正しいわけではありません。</span>')
+  +(advU.length?'<br><b>レベルアップのヒント</b><br>'+advU.map(x=>'・'+x).join('<br>'):'');};
 // 名言・Level up術（E-Baseから引き継ぎ）
 const quotes=[
  ['The only failure is not to try.','唯一の失敗は、挑戦しないことだよ。'],
