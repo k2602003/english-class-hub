@@ -33,7 +33,7 @@ body{background:linear-gradient(180deg,#bfe6ff 0%,#eaf7ff 34%,#fff3d6 78%,#ffe9f
 label{font-weight:800;display:block;margin:14px 0 8px}select,textarea,input[type=text]{width:100%;border:2px solid var(--line);border-radius:14px;padding:13px;font:inherit;background:#fff}textarea{min-height:110px;line-height:1.6}
 .rate{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.rate button{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 4px;font-weight:900;font-size:22px}.rate button.active{background:var(--orange);color:#fff;border-color:var(--orange)}
 .rate-note{font-size:14px;color:var(--muted);line-height:1.6}
-.starters{display:flex;flex-wrap:wrap;gap:8px}.starters button{border:1px solid #cfe3d6;background:var(--mint);border-radius:999px;padding:8px 12px;font-weight:700}
+.starters{display:flex;flex-wrap:wrap;gap:8px}#reflectionStarters{gap:6px}#reflectionStarters button{font-size:13px;padding:6px 10px}.starters button{border:1px solid #cfe3d6;background:var(--mint);border-radius:999px;padding:8px 12px;font-weight:700}
 .primary{background:var(--navy);color:#fff;border:0;border-radius:16px;padding:14px 22px;font-weight:900}.secondary{background:#fff;color:var(--navy);border:2px solid var(--navy);border-radius:16px;padding:12px 20px;font-weight:900}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.status{font-weight:800;color:var(--green)}
 .modes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.mode{border:2px solid var(--line);background:#fff;border-radius:18px;padding:16px;font-weight:900}.mode.active{border-color:var(--green);background:var(--mint)}
@@ -147,12 +147,14 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 </div>
 <div class="box">
 <label>書き出しのヒント（押すと入るよ）</label>
-<div class="starters">
+<div class="starters" id="reflectionStarters">
 <button data-insert="今日分かったことは、">今日分かったことは、</button>
-<button data-insert="言えるようになった英語は、">言えるようになった英語は、</button>
-<button data-insert="伝えるために工夫したことは、">伝えるために工夫したことは、</button>
-<button data-insert="難しかったことは、">難しかったことは、</button>
-<button data-insert="友達の発表を聞いて、">友達の発表を聞いて、</button>
+<button data-insert="〇〇を使ってできるようになったことは、">〇〇を使ってできるようになったことは、</button>
+<button data-insert="新しく言えるようになった英語は、">新しく言えるようになった英語は、</button>
+<button data-insert="うまく伝えるために工夫したことは、">うまく伝えるために工夫したことは、</button>
+<button data-insert="はじめは〇〇だったけれど、">はじめは〇〇だったけれど、</button>
+<button data-insert="今日は〇〇しかできなかったので、">今日は〇〇しかできなかったので、</button>
+<button data-insert="前使った〇〇をつかって、">前使った〇〇をつかって、</button>
 <button data-insert="次にやってみたいことは、">次にやってみたいことは、</button>
 </div>
 <label for="reflectionText">今日のふりかえり</label>
