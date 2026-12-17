@@ -268,10 +268,10 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 </div>
 <div class="gamecard" id="flagCard" style="grid-column:1/-1">
 <h3>国旗と国名クイズ（3・4年）</h3>
-<p class="topic" id="flagQ" style="font-size:64px;text-align:center">🌍</p>
-<div class="choices" id="flagChoices" style="grid-template-columns:1fr"></div>
+<p class="topic" id="flagQ" style="font-size:64px;text-align:center;margin:4px 0"></p>
+<div class="choices" id="flagChoices" style="grid-template-columns:1fr 1fr"></div>
 <div class="feedback" id="flagFeedback"></div>
-<div class="actions"><button class="primary" id="newFlag">クイズを出す</button></div>
+<div class="actions" style="justify-content:flex-end"><button class="primary" id="newFlag">次の問題</button></div>
 </div>
 </div>
 <div class="grid2" style="margin-top:14px">
@@ -634,6 +634,7 @@ $('#newFlag').onclick=()=>{const data=window.FLAG_QUIZ||[];if(!data.length)retur
  shuffle([q,...shuffle(data.filter(x=>x!==q)).slice(0,3)]).forEach(x=>{const b=document.createElement('button');b.className='choice';b.textContent=`${x[1]}（${x[2]}）`;
  b.onclick=()=>{const ok=x===q;$('#flagFeedback').textContent=ok?`Great! ${q[1]}だよ。`:'おしい！ もう一度考えてみよう。';b.classList.add(ok?'correct':'wrong');if(ok)speak(q[1]);};
  $('#flagChoices').appendChild(b);});};
+$('#newFlag').click();
 
 const ehSaved=ehStore.get('eh_identity',{});
 if(ehSaved.school)$('#schoolSelect').value=ehSaved.school;
