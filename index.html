@@ -51,7 +51,7 @@ table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid
 .worldbook-btn .ttl{display:block;font-size:30px;font-weight:900;margin:4px 0}.worldbook-btn .sub{opacity:.95;line-height:1.5}
 .booktools{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin:16px 0}.booktools label{margin-top:0}
 .months{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}.months button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:900}.months button.active{background:var(--green);border-color:var(--green);color:#fff}
-.worldmap{position:relative;min-height:330px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#bfe6ff,#e0f2fe);border:1px solid #bae6fd;margin:14px 0}
+.worldmap{position:relative;aspect-ratio:1280/548;min-height:260px;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#bfe6ff,#e0f2fe);border:1px solid #bae6fd;margin:14px 0}
 .continent{position:absolute;background:#bbf7d0;border:2px solid #86efac;border-radius:45% 55% 50% 50%}
 .c-na{left:5%;top:16%;width:25%;height:34%}.c-sa{left:24%;top:54%;width:14%;height:34%}.c-eu{left:44%;top:14%;width:17%;height:24%}.c-af{left:46%;top:40%;width:18%;height:38%}.c-as{left:61%;top:15%;width:27%;height:38%}.c-oc{left:79%;top:63%;width:16%;height:22%}
 .maplabel{position:absolute;font-weight:900;color:#166534;font-size:13px;opacity:.75}
@@ -349,17 +349,8 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 </div>
 
 <div class="worldmap" id="worldMap" aria-label="世界地図">
-<svg viewBox="0 0 1000 500" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
-<g fill="#86c98f" stroke="#5da86b" stroke-width="2" stroke-linejoin="round">
-<path d="M120 95 L185 60 L255 70 L270 110 L235 140 L205 125 L175 150 L140 135 L115 120 Z"/>
-<path d="M150 175 L255 160 L300 210 L285 320 L240 395 L205 375 L175 290 L145 230 Z"/>
-<path d="M255 80 L430 40 L620 55 L660 110 L600 150 L560 140 L545 200 L515 260 L485 215 L450 260 L420 205 L370 215 L330 165 L280 150 L250 115 Z"/>
-<path d="M492 128 L505 112 L516 122 L508 142 L520 158 L512 176 L498 162 L488 145 Z"/>
-<path d="M535 315 L625 295 L680 330 L665 390 L575 400 L530 360 Z"/>
-<path d="M705 90 L820 55 L930 70 L965 120 L920 165 L875 155 L850 200 L815 235 L790 195 L750 205 L720 155 L695 125 Z"/>
-<path d="M820 265 L890 255 L930 305 L910 400 L865 460 L840 430 L830 340 L805 300 Z"/>
-</g></svg>
-<span class="maplabel" style="left:15%;top:23%">ヨーロッパ</span><span class="maplabel" style="left:19%;top:57%">アフリカ</span><span class="maplabel" style="left:40%;top:24%">アジア</span><span class="maplabel" style="left:44%;top:29%;color:#dc2626;opacity:1;z-index:3;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:999px">日本</span><span class="maplabel" style="left:57%;top:70%">オセアニア</span><span class="maplabel" style="left:80%;top:27%">北アメリカ</span><span class="maplabel" style="left:84%;top:68%">南アメリカ</span>
+<img id="worldMapImg" alt="日本が中心の世界地図" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill">
+<span class="maplabel" style="left:13%;top:20%">ヨーロッパ</span><span class="maplabel" style="left:6%;top:52%">アフリカ</span><span class="maplabel" style="left:36%;top:22%">アジア</span><span class="maplabel" style="left:47%;top:31%;color:#dc2626;opacity:1;z-index:3;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:999px">日本</span><span class="maplabel" style="left:50%;top:84%">オセアニア</span><span class="maplabel" style="left:80%;top:24%">北アメリカ</span><span class="maplabel" style="left:88%;top:64%">南アメリカ</span>
 </div>
 <div class="months" id="monthFilters"></div>
 <div class="booktools">
@@ -393,6 +384,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 </div>
 
 <script src="assets/guide-data.js"></script>
+<script src="assets/world-map-data.js"></script>
 <script src="reflection-config.js"></script>
 <script src="unit-plan.js"></script>
 <script src="cando-data.js"></script>
@@ -402,6 +394,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <script src="canva-decks.js"></script>
 <script>
 if(window.GUIDE_IMAGE)document.getElementById('guideImg').src=window.GUIDE_IMAGE;
+if(window.WORLD_MAP_IMAGE)document.getElementById('worldMapImg').src=window.WORLD_MAP_IMAGE;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let grade='3', mode='jp-en';
 const words={
@@ -579,7 +572,8 @@ function renderBook(){const [mon,sun]=weekRange();const week=bookEvents.filter(e
  $$('#monthFilters button').forEach(b=>b.classList.toggle('active',b.dataset.month===String(bookMonth)));
  renderPins(list);}
 function renderPins(list){$$('#worldMap .pin').forEach(x=>x.remove());const byCountry={};list.forEach(e=>{(byCountry[e.country]??=[]).push(e);});
- Object.entries(byCountry).forEach(([country,events])=>{const e=events[0],b=document.createElement('button');b.className='pin'+(bookCountry===country?' active':'');b.style.left=(e.country==='世界各地'?66:(e.x-34+100)%100)+'%';b.style.top=(e.country==='世界各地'?45:e.y)+'%';b.textContent=events.length;b.title=`${country}：${events.map(x=>x.en).join(', ')}`;
+ Object.entries(byCountry).forEach(([country,events])=>{const e=events[0],b=document.createElement('button');b.className='pin'+(bookCountry===country?' active':'');const pinPos={'日本':[50,38],'中国・ベトナムなど':[44,42],'インド':[36,47],'タイ':[42,53],'フィリピン':[46,55],'ブータン':[38,44],'オーストラリア':[52,78],'ドイツ':[17,27],'フランス':[14,30],'イタリア':[18,33],'アイルランド':[11,25],'スウェーデン':[18,20],'アイスランド':[8,16],'アメリカ':[86,35],'アメリカなど':[86,35],'メキシコ':[83,47],'コロンビア':[93,58],'イスラエルなど':[25,38],'世界各地':[66,45]};
+ const pp=pinPos[e.country]||[(e.x-34+100)%100,e.y];b.style.left=pp[0]+'%';b.style.top=pp[1]+'%';b.textContent=events.length;b.title=`${country}：${events.map(x=>x.en).join(', ')}`;
  b.onclick=()=>{bookCountry=bookCountry===country?'':country;$('#countryFilter').value=bookCountry;renderBook();};$('#worldMap').appendChild(b);});}
 function initBook(){const months=['全部',...Array.from({length:12},(_,i)=>`${i+1}月`)];
  $('#monthFilters').innerHTML=months.map((m,i)=>`<button data-month="${i||''}">${m}</button>`).join('');
