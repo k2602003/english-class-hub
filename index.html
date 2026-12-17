@@ -118,7 +118,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <nav class="sitetabs" role="tablist" aria-label="サイトのカテゴリ">
 <button class="sitetab active" role="tab" aria-selected="true" data-open="reflection"><span class="icon">✏️</span><span class="ttl">① ふりかえり</span><span class="sub">めあて・自己評価</span></button>
 <button class="sitetab" role="tab" aria-selected="false" data-open="vocab"><span class="icon">🔤</span><span class="ttl">② 単語テスト</span><span class="sub">聞く・見る・書く</span></button>
-<button class="sitetab" role="tab" aria-selected="false" data-open="games"><span class="icon">🎲</span><span class="ttl">③ ゲーム</span><span class="sub">マッチング・クイズ</span></button>
+<button class="sitetab" role="tab" aria-selected="false" data-open="games"><span class="icon">🎲</span><span class="ttl">③ まなびのお手伝い</span><span class="sub">ゲーム・クイズ・お手伝い</span></button>
 <button class="sitetab" role="tab" aria-selected="false" data-open="worldbook"><span class="icon">🌍</span><span class="ttl">④ 世界の行事図鑑</span><span class="sub">地図・国名・月・今週</span></button>
 <button class="sitetab" role="tab" aria-selected="false" data-open="plan"><span class="icon">🗓️</span><span class="ttl">⑤ 年間計画</span><span class="sub">Can-do・ルーブリック</span></button>
 </nav>
@@ -183,8 +183,9 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 
 <section id="vocab" class="panel">
 <h2>② 単語テスト</h2>
-<p class="lead">学年を選んでから、テストのしかたを選んでね。3年はアルファベット・色・形・数、4年は大文字と小文字・天気・文房具・教室名、5・6年は教科書BLUE SKYの単語リストから出るよ。結果はこの端末の中だけに表示されます。</p>
-<div id="vocabCategoryWrap" hidden><label for="vocabCategory">カテゴリ</label><select id="vocabCategory"></select><p class="rate-note" id="vocabCount"></p></div>
+<p class="lead">①カテゴリを選んで、②問題の種類を選んで、③テストを始めよう。3年はアルファベット・色・形・数、4年は大文字と小文字・天気・文房具・教室名、5・6年は教科書BLUE SKYの単語リストから出るよ。</p>
+<div id="vocabCategoryWrap" hidden><label for="vocabCategory">① カテゴリを選ぶ</label><select id="vocabCategory"></select><p class="rate-note" id="vocabCount"></p></div>
+<label>② 問題の種類を選ぶ</label>
 <div class="modes" id="modes">
 <button class="mode active" data-mode="jp-en">日本語 → 英語</button>
 <button class="mode" data-mode="en-jp">英語 → 日本語</button>
@@ -192,6 +193,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <button class="mode" data-mode="spell">スペルを書く</button>
 </div>
 <div class="box" id="pointsBox" style="margin:12px 0"><b id="pointsText"></b><span id="levelText" style="margin-left:10px"></span><p class="rate-note" id="statsText" style="margin:6px 0 0"></p><p class="rate-note" style="margin:6px 0 0">正解で3ポイント、まちがえても1ポイント。同じ単語は1日に1回だけポイントになるよ。</p></div>
+<label>③ テストを始める</label>
 <div class="actions"><button class="primary" id="startQuiz">テストを始める（10問）</button><button class="secondary" id="startReview" hidden>にがて単語テスト</button></div>
 <div class="actions" style="align-items:center"><span style="font-weight:800">聞く速さ：</span><button class="chip speedchip" data-rate="0.65">ゆっくり</button><button class="chip speedchip" data-rate="0.85">ふつう</button><button class="chip speedchip" data-rate="1">はやい</button></div>
 <div id="quizArea" hidden>
@@ -208,8 +210,8 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 </div>
 <div id="quizResult"></div>
 <div class="box" id="sentBox" style="margin-top:16px;display:none">
-<h3 style="margin-top:0;color:var(--navy)">文の問題（5・6年）</h3>
-<p class="lead">文を聞いたり読んだりして答える問題だよ。各10問。</p>
+<h3 style="margin-top:0;color:var(--navy)">ステップアップ問題に挑戦しよう！（5・6年）</h3>
+<p class="lead">単語テストの次は、文の問題に挑戦だよ。文を聞いたり読んだりして答えよう。各10問。</p>
 <div class="actions">
 <button class="primary" data-sent="listen">聞いて選ぶ（文）</button>
 <button class="primary" data-sent="cloze">文の穴埋め</button>
@@ -236,12 +238,8 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 </section>
 
 <section id="games" class="panel">
-<h2>③ 授業でつかうゲームなど</h2>
-<p class="lead">授業でそのまま使えるゲームだよ。</p>
-<details class="box" style="margin-bottom:14px">
-<summary style="font-weight:900;color:var(--navy);font-size:20px;cursor:pointer">なぜ、英語をべんきょうするの？</summary>
-<p class="lead">英語が分かると、世界の人と話したり、世界のことを知ったりできるよ。まちがえても大丈夫。大切なのは、楽しんで人とつながろうとすること。英語で、きみの世界はもっとひろがるよ。</p>
-</details>
+<h2>③ まなびのお手伝い</h2>
+<p class="lead">ゲームやクイズで、楽しく学ぶお手伝いをする場所だよ。</p>
 
 <div class="gamegrid">
 <div class="gamecard">
@@ -317,6 +315,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <div class="box">
 <h3 style="margin-top:0;color:var(--navy)">早口言葉チャレンジ</h3>
 <p class="topic" id="twisterText" style="font-size:22px"></p>
+<p class="lead" id="twisterMeaning"></p>
 <div class="actions">
 <button class="primary" id="twisterSpeak">聞いてみる</button>
 <button class="secondary" id="nextTwister">つぎの早口言葉</button>
@@ -325,7 +324,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <div class="box">
 <h3 style="margin-top:0;color:var(--navy)">名前をローマ字にしよう（ヘボン式）</h3>
 <label for="kanaName">名前をひらがなで入れてね</label>
-<input type="text" id="kanaName" placeholder="例：ならさき">
+<input type="text" id="kanaName" placeholder="例：おちあい">
 <div class="actions"><button class="primary" id="romajiBtn">ローマ字にする</button>
 <span class="status" id="romajiResult" style="font-size:22px;color:var(--navy)"></span></div>
 <p class="rate-note">し→shi、ち→chi、つ→tsu、ふ→fu、じ→ji。のばす音は書かないよ（例：ゆうき→Yuki）。</p>
@@ -753,11 +752,11 @@ function showQuote(){$('#quoteText').textContent=quotes[quoteIdx][0]+'　'+quote
 $('#nextQuote').onclick=()=>{quoteIdx=(quoteIdx+1)%quotes.length;showQuote();};$('#speakQuote').onclick=()=>speak(quotes[quoteIdx][0]);showQuote();
 
 // 早口言葉（E-Baseから引き継ぎ）
-const twisters=['She sells seashells by the seashore.','Red lorry, yellow lorry.','I saw a kitten eating chicken in the kitchen.','Peter Piper picked a peck of pickled peppers.','Six slippery snails slid slowly seaward.'];
+const twisters=[['She sells seashells by the seashore.','彼女は海岸で貝がらを売っています。'],['Red lorry, yellow lorry.','赤いトラック、黄色いトラック。'],['I saw a kitten eating chicken in the kitchen.','台所で子ねこがチキンを食べているのを見ました。'],['Peter Piper picked a peck of pickled peppers.','ピーター・パイパーは、ピクルスにしたピーマンをつみました。'],['Six slippery snails slid slowly seaward.','6匹のぬるぬるしたカタツムリが、ゆっくり海の方へすべっていきました。']];
 let twisterIdx=0;
-function showTwister(){$('#twisterText').textContent=twisters[twisterIdx];}
+function showTwister(){$('#twisterText').textContent=twisters[twisterIdx][0];$('#twisterMeaning').textContent=twisters[twisterIdx][1];}
 $('#nextTwister').onclick=()=>{twisterIdx=(twisterIdx+1)%twisters.length;showTwister();};
-$('#twisterSpeak').onclick=()=>speak(twisters[twisterIdx]);showTwister();
+$('#twisterSpeak').onclick=()=>speak(twisters[twisterIdx][0]);showTwister();
 
 // ヘボン式ローマ字変換（名前用）
 const kanaMap={'あ':'a','い':'i','う':'u','え':'e','お':'o','か':'ka','き':'ki','く':'ku','け':'ke','こ':'ko','さ':'sa','し':'shi','す':'su','せ':'se','そ':'so','た':'ta','ち':'chi','つ':'tsu','て':'te','と':'to','な':'na','に':'ni','ぬ':'nu','ね':'ne','の':'no','は':'ha','ひ':'hi','ふ':'fu','へ':'he','ほ':'ho','ま':'ma','み':'mi','む':'mu','め':'me','も':'mo','や':'ya','ゆ':'yu','よ':'yo','ら':'ra','り':'ri','る':'ru','れ':'re','ろ':'ro','わ':'wa','を':'o','ん':'n','が':'ga','ぎ':'gi','ぐ':'gu','げ':'ge','ご':'go','ざ':'za','じ':'ji','ず':'zu','ぜ':'ze','ぞ':'zo','だ':'da','ぢ':'ji','づ':'zu','で':'de','ど':'do','ば':'ba','び':'bi','ぶ':'bu','べ':'be','ぼ':'bo','ぱ':'pa','ぴ':'pi','ぷ':'pu','ぺ':'pe','ぽ':'po','きゃ':'kya','きゅ':'kyu','きょ':'kyo','しゃ':'sha','しゅ':'shu','しょ':'sho','ちゃ':'cha','ちゅ':'chu','ちょ':'cho','にゃ':'nya','にゅ':'nyu','にょ':'nyo','ひゃ':'hya','ひゅ':'hyu','ひょ':'hyo','みゃ':'mya','みゅ':'myu','みょ':'myo','りゃ':'rya','りゅ':'ryu','りょ':'ryo','ぎゃ':'gya','ぎゅ':'gyu','ぎょ':'gyo','じゃ':'ja','じゅ':'ju','じょ':'jo','びゃ':'bya','びゅ':'byu','びょ':'byo','ぴゃ':'pya','ぴゅ':'pyu','ぴょ':'pyo'};
