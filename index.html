@@ -350,7 +350,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 
 <div class="worldmap" id="worldMap" aria-label="世界地図">
 <img id="worldMapImg" alt="日本が中心の世界地図" style="position:absolute;inset:0;width:100%;height:100%;object-fit:fill">
-<span class="maplabel" style="left:13%;top:20%">ヨーロッパ</span><span class="maplabel" style="left:6%;top:52%">アフリカ</span><span class="maplabel" style="left:36%;top:22%">アジア</span><span class="maplabel" style="left:47%;top:31%;color:#dc2626;opacity:1;z-index:3;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:999px">日本</span><span class="maplabel" style="left:50%;top:84%">オセアニア</span><span class="maplabel" style="left:80%;top:24%">北アメリカ</span><span class="maplabel" style="left:88%;top:64%">南アメリカ</span>
+<span class="maplabel" style="left:12%;top:14%;z-index:3;background:rgba(255,255,255,.7);padding:1px 6px;border-radius:999px">ヨーロッパ</span><span class="maplabel" style="left:6%;top:52%">アフリカ</span><span class="maplabel" style="left:36%;top:22%">アジア</span><span class="maplabel" style="left:47%;top:31%;color:#dc2626;opacity:1;z-index:3;background:rgba(255,255,255,.85);padding:1px 6px;border-radius:999px">日本</span><span class="maplabel" style="left:50%;top:84%">オセアニア</span><span class="maplabel" style="left:80%;top:24%">北アメリカ</span><span class="maplabel" style="left:88%;top:64%">南アメリカ</span>
 </div>
 <div class="months" id="monthFilters"></div>
 <div class="booktools">
@@ -572,7 +572,7 @@ function renderBook(){const [mon,sun]=weekRange();const week=bookEvents.filter(e
  $$('#monthFilters button').forEach(b=>b.classList.toggle('active',b.dataset.month===String(bookMonth)));
  renderPins(list);}
 function renderPins(list){$$('#worldMap .pin').forEach(x=>x.remove());const byCountry={};list.forEach(e=>{(byCountry[e.country]??=[]).push(e);});
- Object.entries(byCountry).forEach(([country,events])=>{const e=events[0],b=document.createElement('button');b.className='pin'+(bookCountry===country?' active':'');const pinPos={'日本':[50,38],'中国・ベトナムなど':[44,42],'インド':[36,47],'タイ':[42,53],'フィリピン':[46,55],'ブータン':[38,44],'オーストラリア':[52,78],'ドイツ':[17,27],'フランス':[14,30],'イタリア':[18,33],'アイルランド':[11,25],'スウェーデン':[18,20],'アイスランド':[8,16],'アメリカ':[86,35],'アメリカなど':[86,35],'メキシコ':[83,47],'コロンビア':[93,58],'イスラエルなど':[25,38],'世界各地':[66,45]};
+ Object.entries(byCountry).forEach(([country,events])=>{const e=events[0],b=document.createElement('button');b.className='pin'+(bookCountry===country?' active':'');const pinPos={'日本':[50,38],'中国・ベトナムなど':[44,42],'インド':[36,47],'タイ':[42,51],'フィリピン':[46,52],'ブータン':[38,44],'オーストラリア':[52,78],'ドイツ':[17,27],'フランス':[14,30],'イタリア':[17,33],'アイルランド':[11,25],'スウェーデン':[18,20],'アイスランド':[8,16],'アメリカ':[86,35],'アメリカなど':[89,39],'メキシコ':[83,47],'コロンビア':[93,58],'イスラエルなど':[22,38],'世界各地':[66,45]};
  const pp=pinPos[e.country]||[(e.x-34+100)%100,e.y];b.style.left=pp[0]+'%';b.style.top=pp[1]+'%';b.textContent=events.length;b.title=`${country}：${events.map(x=>x.en).join(', ')}`;
  b.onclick=()=>{bookCountry=bookCountry===country?'':country;$('#countryFilter').value=bookCountry;renderBook();};$('#worldMap').appendChild(b);});}
 function initBook(){const months=['全部',...Array.from({length:12},(_,i)=>`${i+1}月`)];
