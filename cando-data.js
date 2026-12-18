@@ -1,4 +1,4 @@
-// R8（今年度）Can-doリスト: workspace/user/files/R8___can_do.pdf より
+// R8（今年度）Can-doリスト: workspace/user/files/R8___can_do.xlsx（2026-12-18受領・最新）より
 // 学年ごとに確認できるよう、Unit・中心となる言語活動・できること・主な言語材料を整理。
 window.CANDO = {
 '3': {
@@ -17,7 +17,7 @@ window.CANDO = {
  ]},
 '4': {
  textbook:"Let's Try!（外国語活動）",
- termTasks:['1学期末：好きな曜日や時間を伝え合う（話すこと〔やり取り〕）','2学期末：久米南の場所をアルファベットで書き、看板クイズをする（書くこと）','3学期末：絵本をグループで読み聞かせする（読むこと）'],
+ termTasks:['1学期末：好きな曜日や時間を伝え合う（話すこと〔やり取り〕）','2学期末：真庭の場所をアルファベットで書き、看板クイズをすることができる（書くこと）','3学期末：絵本をグループで読み聞かせする（読むこと）'],
  materials:[
   'Hello. Good morning / afternoon / night. I like (strawberries). Goodbye. See you.',
   'How\'s the weather? It\'s (sunny). Let\'s (play cards). Yes, let\'s. Sorry. / 天気・動作・遊び',
