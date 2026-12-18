@@ -700,13 +700,13 @@ let speechIdx=0;const speechEl=$('#speechMessage');
 setInterval(()=>{speechEl.style.opacity=0;setTimeout(()=>{speechIdx=(speechIdx+1)%speechMessages.length;speechEl.textContent=speechMessages[speechIdx];speechEl.style.opacity=1;},400);},20000);
 
 // 年間計画ライブ取得: Apps Script経由で先生のスプレッドシート最新版を読む。
-// 取得できたら5・6年のめあてを差し替え、できなければ同梱データのまま。
+// 取得できたら3〜6年のめあてを差し替え、できなければ同梱データのまま。
 function loadAnnualPlan(){
  if(!window.REFLECTION_ENDPOINT||!reflectionKey)return;
  const cb='planCb'+Date.now();
  window[cb]=data=>{delete window[cb];script.remove();
   if(!data.ok||!data.plan)return;
-  ['5','6'].forEach(g=>{const units=window.UNIT_PLAN[g]||[];
+  ['3','4','5','6'].forEach(g=>{const units=window.UNIT_PLAN[g]||[];
    units.forEach(u=>{const lessons=data.plan[g]&&data.plan[g][u.unit];
     if(lessons&&lessons.length)u.lessons=lessons.map(ja=>({ja}));});});
   const keepUnit=$('#unitSelect').value,keepLesson=$('#lessonSelect').value;
