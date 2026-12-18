@@ -149,6 +149,14 @@ footer{background:rgba(255,255,255,.90);border:1px solid rgba(255,255,255,.95);b
 .plan-grade-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#eef6ff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:12px 0;font-weight:800;color:var(--navy)}
 .plan-grade-note button{margin-left:auto}
 #moreEvents{min-width:230px}
+#quizArea{max-width:880px;margin:16px auto 0;padding:20px 28px 24px;background:#eef6ff;border:3px solid #2f6fb2;border-radius:24px;box-shadow:0 8px 24px rgba(23,54,93,.10)}
+#quizArea .question{margin:18px 0 14px}
+#quizArea .choices{max-width:760px;margin:14px auto 0}
+#quizArea .choice{border-color:#a8c3dc;background:#fff}
+#quizArea .choice.correct{background:#dcfce7;border-color:#1f7a4d}
+#quizArea .choice.wrong{background:#fee2e2;border-color:#dc2626}
+#quizArea .feedback{margin:14px 0 8px}
+@media(max-width:760px){#quizArea{padding:16px 14px 20px}}
 ruby rt{font-size:.55em;font-weight:700}
 @media(max-width:760px){.hero{grid-template-columns:96px 1fr;padding:14px}.hero img{width:96px;height:96px}.grade{min-width:76px}.grade-now{margin-left:0}}
 </style>
