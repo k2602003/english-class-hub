@@ -272,7 +272,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <p class="topic" id="worldQ">世界の行事について考えてみよう。</p>
 <div class="choices" id="worldChoices" style="grid-template-columns:1fr"></div>
 <div class="feedback" id="worldFeedback"></div>
-<div class="actions"><button class="primary" id="newWorld">クイズを出す</button></div>
+<div class="actions" style="justify-content:flex-end"><button class="primary" id="newWorld">次の問題</button></div>
 </div>
 <div class="gamecard" id="flagCard" style="grid-column:1/-1">
 <h3>国旗と国名クイズ（3・4年）</h3>
@@ -878,6 +878,7 @@ $('#newWorld').onclick=()=>{if(!worldDeck.length)buildWorldDeck();const q=worldD
  q[1].forEach((x,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=x;
   b.onclick=()=>{$('#worldFeedback').textContent=i===q[2]?'Great! 正解だよ。':'おしい！ 図鑑で確かめてみよう。';b.classList.add(i===q[2]?'correct':'wrong');};
   $('#worldChoices').appendChild(b);});};
+$('#newWorld').click();
 
 // 文の並べ替え（5・6年）
 const orderSentences=[
