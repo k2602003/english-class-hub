@@ -194,7 +194,15 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 <button class="mode" data-mode="listen">聞いて選ぶ</button>
 <button class="mode" data-mode="spell">スペルを書く</button>
 </div>
-<div class="box" id="pointsBox" style="margin:12px 0"><b id="pointsText"></b><span id="levelText" style="margin-left:10px"></span><p class="rate-note" id="statsText" style="margin:6px 0 0"></p><p class="rate-note" style="margin:6px 0 0">正解で3ポイント、まちがえても1ポイント。同じ単語は1日に1回だけポイントになるよ。</p></div>
+<div class="box" id="pointsBox" style="margin:12px 0;height:118px;box-sizing:border-box;overflow:hidden">
+<div style="display:flex;align-items:baseline;gap:16px;flex-wrap:nowrap;white-space:nowrap">
+<span style="font-size:17px;font-weight:800;color:var(--navy)">べんきょうポイント</span>
+<b id="pointsText" style="font-size:40px;line-height:1;color:#e8590c"></b>
+<span id="levelText" style="font-size:19px;font-weight:800;color:var(--navy)"></span>
+</div>
+<div style="height:12px;background:#e9ecef;border-radius:999px;margin:8px 0 4px;overflow:hidden"><div id="levelBar" style="height:100%;width:0;background:linear-gradient(90deg,#51cf66,#94d82d);border-radius:999px"></div></div>
+<p class="rate-note" style="margin:2px 0 0">正解で3ポイント、まちがえても1ポイント。同じ単語は1日に1回だけポイントになるよ。</p>
+</div>
 <label>③ チャレンジを始める</label>
 <div class="actions"><button class="primary" id="startQuiz">チャレンジを始める（10問）</button><button class="secondary" id="startReview" hidden>にがて単語チャレンジ</button></div>
 <div class="actions" style="align-items:center"><span style="font-weight:800">聞く速さ：</span><button class="chip speedchip" data-rate="0.65">ゆっくり</button><button class="chip speedchip" data-rate="0.85">ふつう</button><button class="chip speedchip" data-rate="1">はやい</button></div>
@@ -471,12 +479,14 @@ const ehStore={
 };
 let ehProgress=ehStore.get('eh_progress',{points:0,wrong:{},scored:{}});
 let quizPoints=0;
-function ehLevel(points){const lv=Math.floor(points/100)+1;
+function ehLevel(points){ // レベル2まで20、2→3は30、3→4は40…と10ずつ増える
+ let lv=1,need=20,rest=points;
+ while(rest>=need){rest-=need;lv++;need+=10;}
  const titles=[[1,'English Starter'],[3,'Word Explorer'],[5,'English Challenger'],[8,'Word Master'],[12,'English Star']];
  let t=titles[0][1];for(const [min,name] of titles)if(lv>=min)t=name;
- return {lv,title:t,next:lv*100-points};}
+ return {lv,title:t,next:need-rest,progress:rest/need};}
 function renderPoints(){const el=$('#pointsText');if(!el)return;const L=ehLevel(ehProgress.points);
- el.textContent=`ポイント ${ehProgress.points}`;$('#levelText').textContent=`レベル ${L.lv}「${L.title}」（次のレベルまで ${L.next}）`;
+ el.textContent=`${ehProgress.points}`;$('#levelText').textContent=`レベル ${L.lv}「${L.title}」次のレベルまであと ${L.next}`;const bar=$('#levelBar');if(bar)bar.style.width=Math.round(L.progress*100)+'%';
  const n=Object.keys(ehProgress.wrong).length;const rb=$('#startReview');
  if(rb){rb.hidden=!n;rb.textContent=`にがて単語チャレンジ（${n}語）`;}}
 function ehToday(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
