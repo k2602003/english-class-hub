@@ -486,7 +486,7 @@ function ehLevel(points){ // レベル2まで20、2→3は30、3→4は40…と1
  let t=titles[0][1];for(const [min,name] of titles)if(lv>=min)t=name;
  return {lv,title:t,next:need-rest,progress:rest/need};}
 function renderPoints(){const el=$('#pointsText');if(!el)return;const L=ehLevel(ehProgress.points);
- el.textContent=`${ehProgress.points}`;$('#levelText').textContent=`レベル ${L.lv}「${L.title}」次のレベルまであと ${L.next}`;const bar=$('#levelBar');if(bar)bar.style.width=Math.round(L.progress*100)+'%';
+ el.textContent=`${ehProgress.points}`;$('#levelText').innerHTML=`レベル <span style="color:#e03131">${L.lv}</span> <span style="font-size:16px;font-weight:700">「${L.title}」次のレベルまであと ${L.next}</span>`;const bar=$('#levelBar');if(bar)bar.style.width=Math.round(L.progress*100)+'%';
  const n=Object.keys(ehProgress.wrong).length;const rb=$('#startReview');
  if(rb){rb.hidden=!n;rb.textContent=`にがて単語チャレンジ（${n}語）`;}}
 function ehToday(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
@@ -518,7 +518,7 @@ if(mode==='listen'){q.textContent='🔊 聞いて選ぼう';makeChoices(current[
 if(mode==='spell'){q.textContent=current[1];$('#spellInput').focus();}}
 function choicePool(idx){let pool=wordPool();if(new Set(pool.map(w=>w[idx])).size<4)pool=vocabCategories().flatMap(c=>c.words);return [...new Set(pool.map(w=>w[idx]))];}
 function makeChoices(answer,pool){shuffle([answer,...shuffle(pool.filter(x=>x!==answer)).slice(0,3)]).forEach(x=>{const b=document.createElement('button');b.className='choice';b.textContent=x;b.onclick=()=>judge(x===answer,b,answer);$('#choices').appendChild(b);});}
-function judge(ok,btn,answer){if(answered)return;answered=true;ehAward(current,ok);if(ok){score++;$('#feedback').textContent='Great! 正解だよ。';btn?.classList.add('correct');}
+function judge(ok,btn,answer){if(answered)return;answered=true;const wasWeak=!!ehProgress.wrong[current[0]];ehAward(current,ok);if(ok){score++;$('#feedback').textContent=wasWeak?'Great! 正解だよ。にがて単語をクリアしたよ！':'Great! 正解だよ。';btn?.classList.add('correct');}
 else{$('#feedback').textContent=`おしい！ 正解は「${answer}」だよ。`;btn?.classList.add('wrong');missed.push(current);}
 $('#quizScore').textContent=`正解 ${score}`;$('#nextQuiz').hidden=false;$('#nextQuiz').textContent=qi===quiz.length-1?'結果を見る':'次へ';}
 $('#speakBtn').onclick=()=>current&&speak(current[0]);
