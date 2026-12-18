@@ -482,7 +482,7 @@ let quizPoints=0;
 function ehLevel(points){ // レベル2まで20、2→3は30、3→4は40…と10ずつ増える
  let lv=1,need=20,rest=points;
  while(rest>=need){rest-=need;lv++;need+=10;}
- const titles=[[1,'英語ビギナー'],[3,'ことばたんけん隊'],[5,'英語チャレンジャー'],[8,'英語マスター'],[12,'英語スター']];
+ const titles=[[1,'英語ビギナー'],[6,'ことばたんけん隊'],[11,'英語チャレンジャー'],[16,'英語ファイター'],[21,'英語ヒーロー'],[26,'英語マスター'],[31,'英語スター'],[36,'英語チャンピオン'],[41,'英語レジェンド'],[46,'英語ゴッド'],[51,'英語キング👑']];
  let t=titles[0][1];for(const [min,name] of titles)if(lv>=min)t=name;
  return {lv,title:t,next:need-rest,progress:rest/need};}
 function renderPoints(){const el=$('#pointsText');if(!el)return;const L=ehLevel(ehProgress.points);
