@@ -115,7 +115,7 @@ a.secondary{display:inline-flex;align-items:center;justify-content:center;min-he
 select,textarea,input[type=text]{min-height:48px}
 input[type=range]{height:44px}
 .starters button{min-height:44px;padding:9px 13px}
-#reflectionStarters button{min-height:44px}
+#reflectionStarters button{min-height:44px}.reflection-aim{background:#fff7e6;border-left:5px solid #f0a202;border-radius:8px;padding:10px 12px;margin:0 0 10px;line-height:1.6;color:var(--navy)}
 .months button{min-height:44px;padding:9px 14px}
 details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:800}
 .match{gap:8px}
@@ -215,17 +215,9 @@ ruby rt{font-size:.55em;font-weight:700}
 <p class="rate-note">0〜100%を10%ごとに選んでね。正解はないよ。今の自分の感じでOK。</p>
 </div>
 <div class="box">
+<div class="reflection-aim" id="reflectionAim"></div>
 <label>書き出しのヒント（押すと入るよ）</label>
-<div class="starters" id="reflectionStarters">
-<button data-insert="今日分かったことは、">今日分かったことは、</button>
-<button data-insert="〇〇を使ってできるようになったことは、">〇〇を使ってできるようになったことは、</button>
-<button data-insert="新しく言えるようになった英語は、">新しく言えるようになった英語は、</button>
-<button data-insert="うまく伝えるために工夫したことは、">うまく伝えるために工夫したことは、</button>
-<button data-insert="はじめは〇〇だったけれど、">はじめは〇〇だったけれど、</button>
-<button data-insert="今日は〇〇しかできなかったので、">今日は〇〇しかできなかったので、</button>
-<button data-insert="前使った〇〇をつかって、">前使った〇〇をつかって、</button>
-<button data-insert="次にやってみたいことは、">次にやってみたいことは、</button>
-</div>
+<div class="starters" id="reflectionStarters"></div>
 <label for="reflectionText">今日のふりかえり</label>
 <textarea id="reflectionText" style="min-height:150px" placeholder="分かったこと、工夫したこと、次にやってみたいことを書こう。したことやできるようになったことが文章から分かるように書こう。"></textarea>
 <div class="actions">
@@ -519,13 +511,25 @@ $('#clearReflection').onclick=()=>{$('#reflectionText').value='';$('#copyStatus'
 
 function openTab(id,updateHash=true){if(!document.getElementById(id))id='reflection';$$('.panel').forEach(p=>p.classList.toggle('show',p.id===id));$$('.sitetab').forEach(b=>{const on=b.dataset.open===id;b.classList.toggle('active',on);b.setAttribute('aria-selected',on);});if(updateHash)history.replaceState(null,'','#'+id);}
 $$('[data-open]').forEach(b=>b.onclick=()=>openTab(b.dataset.open));
+// 学年別のめざす姿と書き出し（各学年6つ：その学年4つ＋前の学年から2つ。3年は易しい2つを追加）
+const REFLECTION_STAGES={
+ '3':{aim:'英語でできたことや分かったことを見つけ、自分の言葉で伝えよう',starters:['今日、できるようになったことは、','英語で聞き取れた言葉は、','友達に伝わってうれしかったのは、','次の時間にやってみたいことは、','新しく知った英語の言葉は、','友達の英語を聞いて分かったことは、']},
+ '4':{aim:'相手に伝わるように工夫し、そのよさを見つけよう',starters:['相手に伝えるために工夫したのは、','工夫してみたら、','今日、難しかったことは、','日本語と英語で違うと思ったことは、','英語で聞き取れた言葉は、','今日、できるようになったことは、']},
+ '5':{aim:'自分の学び方を知り、合う方法を選んで、英語を使えるようになろう',starters:['今日、英語を使うために試したことは、','自分に合っていると思った練習方法は、','友達のやり方を見て取り入れたいと思ったのは、','言い方を試してみたら、','日本語と英語で違うと思ったことは、','相手に伝えるために工夫したのは、']},
+ '6':{aim:'お互いの気持ちや考えを自分の言葉（英語）で表現し、次につながる学びにしよう',starters:['自分の気持ちや考えを伝えるために使った表現は、','相手の反応を見て変えた伝え方は、','友達の考えを聞いて気づいたことは、','今日学んだことを次に使ってみたい場面は、','自分に合っていると思った練習方法は、','友達のやり方を見て取り入れたいと思ったのは、']}
+};
+function renderReflectionStage(){const d=REFLECTION_STAGES[grade]||REFLECTION_STAGES['3'];
+ const aim=$('#reflectionAim');if(aim)aim.innerHTML=`<b>${grade}年生のめざす姿</b>　${d.aim}`;
+ const box=$('#reflectionStarters');if(!box)return;
+ box.innerHTML=d.starters.map(x=>`<button type="button" data-stage-insert="${x}">${x}</button>`).join('');
+ box.querySelectorAll('[data-stage-insert]').forEach(b=>b.onclick=()=>{const t=$('#reflectionText');t.value+=b.dataset.stageInsert;t.focus();});}
 function applyGradeWording(g){const low=g==='3'||g==='4';
  const tabSub=$('#reflectionTabSub');if(tabSub)tabSub.textContent=low?'めあて・りかいど':'めあて・理解度';
  const lead=$('#reflectionLead');if(lead)lead.innerHTML=low?'学校・学年・<ruby>出席番号<rt>しゅっせきばんごう</rt></ruby>と、今日のUnit・何時間目かを選んでね。今日のめあてが自動で出るよ。名前は入力しないでね。':'学校・学年・出席番号と、今日のUnit・何時間目かを選んでね。今日のめあてが自動で出るよ。名前は入力しないでね。';
  const att=document.querySelector('label[for="attendanceNumber"]');if(att)att.innerHTML=low?'<ruby>出席番号<rt>しゅっせきばんごう</rt></ruby>':'出席番号';
  const und=document.querySelector('label[for="understanding"]');if(und)und.innerHTML=low?'<ruby>理解度<rt>りかいど</rt></ruby>（分かった度合い）':'理解度';
  const lesson=document.querySelector('label[for="lessonSelect"]');if(lesson)lesson.textContent=low?'Unitの何時間目？':'単元の何時間目？';
- const rt=$('#reflectionRubricTitle');if(rt)rt.textContent=low?'ふりかえりのめやす':'ふりかえりルーブリック';
+ const rt=$('#reflectionRubricTitle');if(rt)rt.textContent=low?'S・A・Bのめやす':'ふりかえりルーブリック';
  const rn=$('#reflectionRubricNote');if(rn)rn.textContent=low?'見るのは「分かったこと」「伝え方の工夫」「がんばろうとする気持ち」と文字数だよ。':'見るのは「知識・技能への気づき」「コミュニケーションの工夫」「主体的な態度」と文字数だよ。';
  const vl=$('#vocabLead');if(vl)vl.textContent='①カテゴリを選んで、②問題の種類を選んで、③チャレンジを始めよう。'+({'3':'アルファベット・色・形・数の問題だよ。','4':'大文字と小文字・天気・文房具・教室の名前などの問題だよ。','5':'教科書BLUE SKYの単語リストから出るよ。','6':'教科書BLUE SKYの単語リストから出るよ。'}[g]||'');
  const wl=$('#worldbookLead');if(wl)wl.innerHTML=low?'毎週の「世界の行事」を少しずつ集めていく<ruby>図鑑<rt>ずかん</rt></ruby>だよ。地図のピンを押すか、国名・月で探してね。':'毎週の「世界の行事」を少しずつ集めていく図鑑だよ。地図のピンを押すか、国名・月で探してね。';
@@ -534,7 +538,7 @@ function applyGradeWording(g){const low=g==='3'||g==='4';
  const pgt=$('#planGradeText');if(pgt)pgt.textContent=`${g}年生の計画を見ているよ`;}
 function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`${g}年生用を見ているよ`;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
  const rg=$('#reflectionGrade');if(rg)rg.value=g;
- applyGradeWording(g);
+ applyGradeWording(g);renderReflectionStage();
  renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const tr=$('#talkRubric');if(tr)tr.style.display=(g==='5'||g==='6')?'':'none';const sb=$('#sentBox');if(sb)sb.style.display=(g==='5'||g==='6')?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
 $$('.grade').forEach(b=>b.onclick=()=>{setGrade(b.dataset.grade);saveIdentity();});
 $$('[data-scroll-grade]').forEach(b=>b.onclick=()=>{document.querySelector('.gradebar')?.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>document.querySelector('.grade.active')?.focus(),350);});
@@ -958,6 +962,7 @@ function toRomaji(kana){let out='',i=0;const s=kana.trim();
   out+=kanaMap[one]||one;i++;}
  return out?out[0].toUpperCase()+out.slice(1):'';}
 $('#romajiBtn').onclick=()=>{$('#romajiResult').textContent=toRomaji($('#kanaName').value);};
+
 
 // ふりかえりルーブリック（学年別）
 function renderReflectionRubric(){const el=$('#reflectionRubric');if(!el)return;
