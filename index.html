@@ -660,10 +660,10 @@ $('#newMatch').onclick=newMatch;
 
 
 // 学年で習う漢字に合わせて、まだ習っていない漢字の言葉にふりがなを付ける
-const KANJI_RUBY=[['自己紹介','じこしょうかい',6],['紹介','しょうかい',5],['簡単','かんたん',6],['表現','ひょうげん',5],['様々','さまざま',3],['慣れ親し','なれしたし',5],['尋ね','たずね',7],['嫌い','きらい',7],['欲しい','ほしい',6],['一緒','いっしょ',7],['学期末','がっきまつ',4],['好き','すき',4],['伝え','つたえ',4],['友達','ともだち',4],['理解','りかい',5],['語句','ごく',5],['時刻','じこく',6],['特徴','とくちょう',7],['時間割','じかんわり',6],['誕生日','たんじょうび',6],['頻度','ひんど',7],['値段','ねだん',6],['魅力','みりょく',7]];
+const KANJI_RUBY=[['自己紹介','<ruby>自己紹介<rt>じこしょうかい</rt></ruby>',6],['紹介','<ruby>紹介<rt>しょうかい</rt></ruby>',5],['簡単','<ruby>簡単<rt>かんたん</rt></ruby>',6],['表現','<ruby>表現<rt>ひょうげん</rt></ruby>',5],['慣れ親し','<ruby>慣<rt>な</rt></ruby>れ<ruby>親<rt>した</rt></ruby>し',5],['尋ね','たずね',7],['嫌い','きらい',7],['欲しい','<ruby>欲<rt>ほ</rt></ruby>しい',6],['一緒','いっしょ',7],['学期末','<ruby>学期末<rt>がっきまつ</rt></ruby>',4],['好き','<ruby>好<rt>す</rt></ruby>き',4],['伝え','<ruby>伝<rt>つた</rt></ruby>え',4],['友達','<ruby>友達<rt>ともだち</rt></ruby>',4],['理解','<ruby>理解<rt>りかい</rt></ruby>',5],['語句','<ruby>語句<rt>ごく</rt></ruby>',5],['時刻','<ruby>時刻<rt>じこく</rt></ruby>',6],['特徴','とくちょう',7],['時間割','<ruby>時間割<rt>じかんわり</rt></ruby>',6],['誕生日','<ruby>誕生日<rt>たんじょうび</rt></ruby>',6],['頻度','ひんど',7],['値段','<ruby>値段<rt>ねだん</rt></ruby>',6],['魅力','みりょく',7]];
 function gradeRuby(text,g){let t=String(text??'');const gn=Number(g);const tokens=[];
- for(const [w,r,learned] of KANJI_RUBY){if(gn>=learned)continue;
-  t=t.split(w).join('\u0001'+(tokens.push(`<ruby>${w}<rt>${r}</rt></ruby>`)-1)+'\u0002');}
+ for(const [w,html,learned] of KANJI_RUBY){if(gn>=learned&&learned<7)continue;
+  t=t.split(w).join('\u0001'+(tokens.push(html)-1)+'\u0002');}
  return t.replace(/\u0001(\d+)\u0002/g,(m,i)=>tokens[Number(i)]);}
 
 function renderPlan(g){const cd=(window.CANDO||{})[g],units=(window.UNIT_PLAN||{})[g]||[];
