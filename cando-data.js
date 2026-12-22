@@ -1,5 +1,5 @@
-// R9 Can-doリスト: workspace/user/files/R9___can_do.xlsx（2026-12-22受領、今年度もこれで実施）より
-// 6年生の「旭地域」「旭の魅力」は真庭市落合地域／落合地域の魅力に置換。
+// R9 Can-doリスト: R9___can_do-bd596a67.xlsx（2026-12-22受領・改訂版、今年度もこれで実施）より
+// 6年生の旧地名は真庭市落合地域／落合地域の魅力に置換。
 window.CANDO = {
  "3": {
   "textbook": "Let's Try!（外国語活動）",
@@ -16,8 +16,8 @@ window.CANDO = {
    "○I like (tennis). What do you like?What (sport) do you like? I like(soccer)./スポーツ 、 食べ物 、 果物",
    "Card A, please. Here you are. Thank you. You're welcome./大文字(A-Z), card, alphabet, please, here thank, welcome, 数 (21-30)",
    "What do you want? (A Star),please. Here you are.This is for you.Thank you. You're welcome.",
-   "Why do you like ～? We have～. What do you do～? I usually ～. You can～. 年中行事・季節など",
-   "Who is your hero? My hero is～. Why is～ your hero? He/She is good at～."
+   "What’s this? Hint, please. It's a ～. That's right.",
+   "Are you ～? Yes, I am./No,I'm not. Who are you? I'm ～.Who am I？ Hint, please."
   ]
  },
  "4": {
