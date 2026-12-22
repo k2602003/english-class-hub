@@ -378,7 +378,7 @@ ruby rt{font-size:.55em;font-weight:700}
 <a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://translate.google.com/" target="_blank" rel="noopener">Google翻訳</a>
 <a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://www.mofa.go.jp/mofaj/kids/index.html" target="_blank" rel="noopener">キッズ外務省</a>
 <a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://altivities.earthiverse.ca/abcrace/" target="_blank" rel="noopener">ABCレース（開いたら少し待ってね）</a>
-<a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://www.shinko-keirin.co.jp/keirinkan/sho/english/learning/quiz-game-tango.html" target="_blank" rel="noopener">啓林館 単語クイズ（写真・聞く）</a>
+<a id="keirinQuizLink" class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://www.shinko-keirin.co.jp/keirinkan/sho/english/learning/quiz-game-tango.html" target="_blank" rel="noopener">啓林館 単語クイズ（写真・聞く）</a>
 </div>
 </div>
 <div class="box">
@@ -545,7 +545,7 @@ function applyGradeWording(g){const low=g==='3'||g==='4';
 function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`${g}年生用を見ているよ`;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
  const rg=$('#reflectionGrade');if(rg)rg.value=g;
  applyGradeWording(g);renderReflectionStage();
- renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const tr=$('#talkRubric');if(tr)tr.style.display=(g==='5'||g==='6')?'':'none';const sb=$('#sentBox');if(sb)sb.style.display=(g==='5'||g==='6')?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
+ renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const tr=$('#talkRubric');if(tr)tr.style.display=(g==='5'||g==='6')?'':'none';const sb=$('#sentBox');if(sb)sb.style.display=(g==='5'||g==='6')?'':'none';const kq=$('#keirinQuizLink');if(kq)kq.style.display=(g==='5'||g==='6')?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
 $$('.grade').forEach(b=>b.onclick=()=>{setGrade(b.dataset.grade);saveIdentity();});
 $$('[data-scroll-grade]').forEach(b=>b.onclick=()=>{document.querySelector('.gradebar')?.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>document.querySelector('.grade.active')?.focus(),350);});
 (function(){const bar=document.querySelector('.gradebar'),badge=$('#gradeNow');if(!bar||!badge||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>{badge.classList.toggle('floating',es[0].boundingClientRect.bottom<=0);},{threshold:[0,1]}).observe(bar);})();
