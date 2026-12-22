@@ -133,9 +133,12 @@ details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;f
 #spellArea .actions{justify-content:center}
 .plan-table{table-layout:fixed;min-width:780px}
 .plan-table th:nth-child(1){width:11%}
-.plan-table th:nth-child(2){width:30%}
-.plan-table th:nth-child(3){width:33%}
-.plan-table th:nth-child(4){width:26%}
+.plan-table th:nth-child(2){width:25%}
+.plan-table th:nth-child(3){width:39%}
+.plan-table th:nth-child(4){width:25%}
+.cando-domains{margin:8px 0 0;padding:8px 0 0;border-top:1px dashed #b9cfe6;list-style:none}
+.cando-domains li{margin:0 0 6px;font-size:.92em;line-height:1.5}
+.cando-domains b{display:inline-block;background:#e3f0fc;color:var(--navy);border-radius:999px;padding:0 8px;margin-right:6px;font-size:.88em;white-space:nowrap}
 .plan-table td{overflow-wrap:anywhere;vertical-align:top}
 .plan-unit{white-space:nowrap}
 .map-note{font-weight:800;color:var(--navy);background:#eef6ff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:14px 0 0;line-height:1.6}
@@ -655,10 +658,18 @@ function newMatch(){matchSel=null;matchDone=0;$('#matchStatus').textContent='左
  wrap.appendChild(colL);wrap.appendChild(colR);}
 $('#newMatch').onclick=newMatch;
 
+
+// 学年で習う漢字に合わせて、まだ習っていない漢字の言葉にふりがなを付ける
+const KANJI_RUBY=[['自己紹介','じこしょうかい',6],['紹介','しょうかい',5],['簡単','かんたん',6],['表現','ひょうげん',5],['様々','さまざま',3],['慣れ親し','なれしたし',5],['尋ね','たずね',7],['嫌い','きらい',7],['欲しい','ほしい',6],['一緒','いっしょ',7],['学期末','がっきまつ',4],['好き','すき',4],['伝え','つたえ',4],['友達','ともだち',4],['理解','りかい',5],['語句','ごく',5],['時刻','じこく',6],['特徴','とくちょう',7],['時間割','じかんわり',6],['誕生日','たんじょうび',6],['頻度','ひんど',7],['値段','ねだん',6],['魅力','みりょく',7]];
+function gradeRuby(text,g){let t=String(text??'');const gn=Number(g);const tokens=[];
+ for(const [w,r,learned] of KANJI_RUBY){if(gn>=learned)continue;
+  t=t.split(w).join('\u0001'+(tokens.push(`<ruby>${w}<rt>${r}</rt></ruby>`)-1)+'\u0002');}
+ return t.replace(/\u0001(\d+)\u0002/g,(m,i)=>tokens[Number(i)]);}
+
 function renderPlan(g){const cd=(window.CANDO||{})[g],units=(window.UNIT_PLAN||{})[g]||[];
  if(!cd){$('#planTable').innerHTML='';return;}
- const rows=units.map((u,i)=>`<tr><td class="plan-unit"><b>${u.unit}</b>${u.lessons&&u.lessons.length?`<br>${u.lessons.length}時間`:''}</td><td>${childText(u.title)}${u.lessons&&u.lessons.length?`<details><summary>時間ごとのめあて</summary><ol style="margin:6px 0;padding-left:20px">${u.lessons.map(l=>`<li>${lessonJa(l)}</li>`).join('')}</ol></details>`:''}</td><td>${childText(u.goal)}</td><td>${childText(cd.materials[i]||'')}</td></tr>`).join('');
- $('#planTable').innerHTML=`<div class="box"><h3 style="margin-top:0;color:var(--navy)">${g}年 Can-doリスト</h3><p class="lead">${childText(cd.textbook)}</p><p>${cd.termTasks.map(t=>`・${childText(t)}`).join('<br>')}</p></div><div style="overflow-x:auto;margin-top:12px"><table class="plan-table"><tr><th>Unit</th><th>すること</th><th>できること（Can-do）</th><th>使う英語</th></tr>${rows}</table></div>`;}
+ const rows=units.map((u,i)=>`<tr><td class="plan-unit"><b>${u.unit}</b>${u.lessons&&u.lessons.length?`<br>${u.lessons.length}時間`:''}</td><td>${childText(u.title)}${u.lessons&&u.lessons.length?`<details><summary>時間ごとのめあて</summary><ol style="margin:6px 0;padding-left:20px">${u.lessons.map(l=>`<li>${lessonJa(l)}</li>`).join('')}</ol></details>`:''}</td><td>${childText(u.goal)}${(cd.domains&&cd.domains[i]&&cd.domains[i].length)?`<ul class="cando-domains">${cd.domains[i].map(d=>`<li><b>${d[0]}</b>${gradeRuby(childText(d[1]),g)}</li>`).join('')}</ul>`:''}</td><td>${childText(cd.materials[i]||'')}</td></tr>`).join('');
+ $('#planTable').innerHTML=`<div class="box"><h3 style="margin-top:0;color:var(--navy)">${g}年 Can-doリスト</h3><p class="lead">${childText(cd.textbook)}</p><p>${cd.termTasks.map(t=>`・${gradeRuby(childText(t),g)}`).join('<br>')}</p></div><div style="overflow-x:auto;margin-top:12px"><table class="plan-table"><tr><th>Unit</th><th>すること</th><th>できること（Can-do）</th><th>使う英語</th></tr>${rows}</table></div>`;}
 
 // 世界の行事図鑑
 let bookMonth='',bookWeekOnly=false,bookCountry='',bookVisible=9;
