@@ -164,6 +164,42 @@ footer{background:rgba(255,255,255,.90);border:1px solid rgba(255,255,255,.95);b
 @media(max-width:760px){#quizArea{padding:16px 14px 20px}}
 ruby rt{font-size:.55em;font-weight:700}
 @media(max-width:760px){.hero{grid-template-columns:96px 1fr;padding:14px}.hero img{width:96px;height:96px}.grade{min-width:76px}.grade-now{margin-left:0}}
+
+/* 2026-12-24 UD改善 */
+ruby rt{font-size:max(11px,.62em)}
+.sitetab .sub{font-size:14px}
+#reflectionStarters button{font-size:15px}
+.cando-domains li{font-size:.95em;line-height:1.7}
+.cando-domains b{font-size:.92em}
+.maplabel{font-size:14px}
+.rate-note{font-size:15px}
+.pin{background:#c2410c}
+.pin:hover,.pin.active{background:#991b1b;outline:3px solid #17365d;outline-offset:1px}
+.mode.active::before,.months button.active::before,.speedchip.active::before{content:'✓ '}
+.mode.active,.months button.active,.speedchip.active{border-width:3px}
+.match button.sel{outline:3px solid var(--blue);outline-offset:1px}
+.match button.done{opacity:.65}
+.match button.done::before{content:'✓ '}
+.evalbadge{background:#7c3aed}
+select,textarea,input[type=text],.choice,.mode,.months button,.match button,.chip{border-color:#7a93ad}
+.hero{background:rgba(255,255,255,.94)}
+.sitetab{background:rgba(255,255,255,.92)}
+.bg-decor .bg-flag{opacity:.4}
+.wrap{padding-bottom:96px}
+html{scroll-padding-bottom:96px;scroll-padding-top:16px}
+.grade-now.floating{pointer-events:none}
+#pointsBox{height:auto!important;min-height:118px;overflow:visible!important}
+#levelText{white-space:normal}
+:focus-visible{outline:3px solid #17365d;outline-offset:2px}
+@media(max-width:760px){.worldmap{min-height:0}.sitetabs{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}.sitetab{min-width:0}.plan-table{min-width:640px}}
+.starters button{min-width:44px}
+input[type=range]{height:48px}
+input[type=range]::-webkit-slider-thumb{width:34px;height:34px}
+input[type=range]::-moz-range-thumb{width:34px;height:34px}
+.eventgrid{grid-template-columns:repeat(2,1fr)}
+@media(min-width:1100px){.eventgrid{grid-template-columns:repeat(3,1fr)}}
+#spellInput.spell-ok{border-color:#1f7a4d;background:#dcfce7}
+#spellInput.spell-ng{border-color:#dc2626;background:#fee2e2}
 </style>
 </head>
 <body>
@@ -197,7 +233,7 @@ ruby rt{font-size:.55em;font-weight:700}
 <button class="sitetab" role="tab" aria-selected="false" data-open="plan"><span class="icon">🗓️</span><span class="ttl">⑤ 年間計画</span><span class="sub">Can-do・ルーブリック</span></button>
 </nav>
 </div>
-<section id="reflection" class="panel show">
+<section id="reflection" class="panel show" role="tabpanel" aria-label="reflection">
 <h2>① ふりかえり</h2>
 <p class="lead" id="reflectionLead">学校・学年・出席番号と、今日のUnit・何時間目かを選んでね。今日のめあてが自動で出るよ。名前は入力しないでね。</p>
 <div class="identity">
@@ -249,10 +285,10 @@ ruby rt{font-size:.55em;font-weight:700}
 </div>
 </section>
 
-<section id="vocab" class="panel">
+<section id="vocab" class="panel" role="tabpanel" aria-label="vocab">
 <h2>② 英語チャレンジ</h2>
 <p class="lead" id="vocabLead">①カテゴリを選んで、②問題の種類を選んで、③チャレンジを始めよう。</p>
-<div id="vocabCategoryWrap" hidden><label for="vocabCategory">① カテゴリを選ぶ</label><select id="vocabCategory"></select><p class="rate-note" id="vocabCount"></p></div>
+<div id="vocabCategoryWrap" hidden><label for="vocabCategory">① カテゴリを選ぶ</label><select id="vocabCategory"></select><p class="rate-note" id="vocabCount"></p><p class="rate-note" id="pendingStudyNote" hidden></p></div>
 <label>② 問題の種類を選ぶ</label>
 <div class="modes" id="modes">
 <button class="mode active" data-mode="jp-en">日本語 → 英語</button>
@@ -278,10 +314,10 @@ ruby rt{font-size:.55em;font-weight:700}
 <div class="actions" style="justify-content:center"><button class="secondary" id="speakBtn">🔊 聞く</button></div>
 <div class="choices" id="choices"></div>
 <div id="spellArea" hidden>
-<input type="text" id="spellInput" autocomplete="off" placeholder="英語で入力">
+<input type="text" id="spellInput" autocomplete="off" placeholder="英語で入力" aria-label="英語のスペルを入力">
 <div class="actions"><button class="primary" id="spellCheck">答える</button></div>
 </div>
-<div class="feedback" id="feedback"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
 <div class="actions" style="justify-content:center"><button class="primary" id="nextQuiz" hidden>次の問題</button></div>
 </div>
 <div id="quizResult"></div>
@@ -298,7 +334,7 @@ ruby rt{font-size:.55em;font-weight:700}
 <div class="question" id="sentQ" style="font-size:22px"></div>
 <div class="actions" style="justify-content:center"><button class="secondary" id="sentSpeak">🔊 聞く</button></div>
 <div class="choices" id="sentChoices" style="grid-template-columns:1fr"></div>
-<div class="feedback" id="sentFeedback"></div>
+<div class="feedback" id="sentFeedback" aria-live="polite"></div>
 <div class="actions" style="justify-content:center"><button class="primary" id="sentNext" hidden>次の問題</button></div>
 </div>
 <div id="sentResult"></div>
@@ -313,7 +349,7 @@ ruby rt{font-size:.55em;font-weight:700}
 </div>
 <div class="box" id="keirinBox" style="margin-top:16px;display:none">
 <h3 style="margin-top:0;color:var(--navy)">教科書の単語練習（外部サイト）</h3>
-<p class="lead">BLUE SKYの単語を、音を聞きながら練習できるよ。</p>
+<p class="lead">Blue Skyの単語を、音を聞きながら練習できるよ。</p>
 <div class="actions">
 <a id="keirin5" class="primary" style="display:none;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800" href="https://digi-keirin.com/es24/eigo/24eigo5/24eigo5a_10801_x.php" target="_blank" rel="noopener">5年の単語練習を開く</a>
 <a id="keirin6" class="primary" style="display:none;padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:800" href="https://digi-keirin.com/es24/eigo/24eigo6/24eigo6a_10801_x.php" target="_blank" rel="noopener">6年の単語練習を開く</a>
@@ -321,7 +357,7 @@ ruby rt{font-size:.55em;font-weight:700}
 </div>
 </section>
 
-<section id="games" class="panel">
+<section id="games" class="panel" role="tabpanel" aria-label="games">
 <h2>③ まなびのお手伝い</h2>
 <p class="lead">ゲームやクイズで楽しく学ぼう。お手伝いツールもあるよ。</p>
 
@@ -337,14 +373,15 @@ ruby rt{font-size:.55em;font-weight:700}
 <h3>世界の行事クイズ</h3>
 <p class="topic" id="worldQ">世界の行事について考えてみよう。</p>
 <div class="choices" id="worldChoices" style="grid-template-columns:1fr"></div>
-<div class="feedback" id="worldFeedback"></div>
+<div class="feedback" id="worldFeedback" aria-live="polite"></div>
 <div class="actions" style="justify-content:flex-end"><button class="primary" id="newWorld">次の問題</button></div>
 </div>
 <div class="gamecard" id="flagCard" style="grid-column:1/-1">
 <h3>国旗と国名クイズ（3・4年）</h3>
+<p class="lead">この国旗は、どこの国の国旗かな？</p>
 <p class="topic flag-frame" id="flagQ"></p>
 <div class="choices" id="flagChoices" style="grid-template-columns:1fr 1fr"></div>
-<div class="feedback" id="flagFeedback"></div>
+<div class="feedback" id="flagFeedback" aria-live="polite"></div>
 <div class="actions" style="justify-content:flex-end"><button class="primary" id="newFlag">次の問題</button></div>
 </div>
 </div>
@@ -373,7 +410,7 @@ ruby rt{font-size:.55em;font-weight:700}
 <div class="grid2" style="margin-top:14px">
 <div class="box">
 <h3 style="margin-top:0;color:var(--navy)">学習サイトリンク集</h3>
-<p class="lead">調べ学習や家庭学習で使えるサイトだよ。</p>
+<p class="lead">調べ学習や家庭学習で使えるサイトだよ。外のサイトが開くよ。開けないときは先生に知らせてね。</p>
 <div class="starters">
 <a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://translate.google.com/" target="_blank" rel="noopener">Google翻訳</a>
 <a class="secondary" style="padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://www.mofa.go.jp/mofaj/kids/index.html" target="_blank" rel="noopener">キッズ外務省</a>
@@ -382,7 +419,7 @@ ruby rt{font-size:.55em;font-weight:700}
 </div>
 </div>
 <div class="box">
-<h3 style="margin-top:0;color:var(--navy)">名言・レベルアップのコツ</h3>
+<h3 style="margin-top:0;color:var(--navy)" id="quoteTitle">名言・レベルアップのコツ</h3>
 <p class="topic" id="quoteText" style="font-size:20px"></p>
 <p class="lead" id="tipText"></p>
 <div class="actions"><button class="primary" id="speakQuote">🔊 聞く</button><button class="secondary" id="nextQuote">次の名言</button></div>
@@ -409,7 +446,7 @@ ruby rt{font-size:.55em;font-weight:700}
 </div>
 </section>
 
-<section id="worldbook" class="panel">
+<section id="worldbook" class="panel" role="tabpanel" aria-label="worldbook">
 <h2>④ 世界の行事図鑑</h2>
 <p class="lead" id="worldbookLead">毎週の「世界の行事」を少しずつ集めていく図鑑だよ。地図のピンを押すか、国名・月で探してね。</p>
 <div class="thisweek"><h3 id="thisWeekTitle">今週の行事</h3><div id="thisWeekList"></div></div>
@@ -434,15 +471,15 @@ ruby rt{font-size:.55em;font-weight:700}
 <div class="booktools">
 <div><label for="countryFilter">国名</label><select id="countryFilter"><option value="">すべての国</option></select></div>
 <div><label for="regionFilter">地域</label><select id="regionFilter"><option value="">すべての地域</option></select></div>
-<div><label for="eventSearch">ことばで探す</label><input type="text" id="eventSearch" placeholder="例：ランタン、Germany"></div>
+<div><label for="eventSearch">言葉で探す</label><input type="text" id="eventSearch" placeholder="例：ランタン、Germany"></div>
 </div>
 <div class="actions"><button class="primary" id="showThisWeek">今週の行事だけ見る</button><button class="secondary" id="resetBook">全部見る</button><span class="status" id="bookCount"></span></div>
 <div class="eventgrid" id="eventGrid" style="margin-top:16px"></div>
 <div class="actions" style="justify-content:center"><button class="primary" id="moreEvents" hidden>もっと見る</button></div>
-<p class="note">日付は毎年の目安です。年によって変わる行事には「年により変わる」と書いています。新しい行事は、毎週のスライド作成に合わせて少しずつ追加します。</p>
+<p class="note">日付は毎年の目安だよ。年によって変わる行事には「年により変わる」と書いてあるよ。新しい行事は、毎週のスライドに合わせて少しずつ増えていくよ。</p>
 </section>
 
-<section id="plan" class="panel">
+<section id="plan" class="panel" role="tabpanel" aria-label="plan">
 <h2>⑤ 年間計画・Can-doリスト・ルーブリック</h2>
 <p class="lead" id="planLead">Can-doリストを学年ごとに確認できるよ。3・4年はLet’s Try!、5・6年はBlue Sky。</p>
 <div class="plan-grade-note"><span id="planGradeText">3年生の計画を見ているよ</span><span>学年は、上の大きなボタンで変えてね。</span><button type="button" class="secondary" data-scroll-grade>学年を変える</button></div>
@@ -457,7 +494,7 @@ ruby rt{font-size:.55em;font-weight:700}
 </div>
 </section>
 
-<footer>English-Base／名前は入力しません。ふりかえりと学習の記録は、先生だけが見ます。</footer>
+<footer>English-Base／名前は入力しないよ。ふりかえりと学習の記録は、先生だけが見るよ。</footer>
 </div>
 
 <script src="assets/guide-data.js"></script>
@@ -484,15 +521,16 @@ const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 function childText(value){let t=String(value??'');
  t=t.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
  t=t.replace(/([0-9])[ＷｗWw][ＳｓSs]/g,'$1・WS');
- t=t.replace(/[ＰｐPp]\.?\s*(\d+(?:[.\-〜～~・,、]\s*\d+)*)/g,(m,token)=>{
+ t=t.replace(/[ＰｐPp]{1,2}\.?\s*(\d+(?:[.\-〜～~・,、/]\s*\d+|\s+\d+)*)/g,(m,token)=>{
   const parts=token.split('.');let pages=parts[0];let rest=parts.slice(1);
   if(rest.length&&(rest.length===1||/^\d{2,}$/.test(rest[0]))){pages+='・'+rest[0];rest=rest.slice(1);}
-  pages=pages.replace(/\s/g,'').replace(/[-〜～~]/g,'〜').replace(/[,、]/g,'・');
-  const tail=rest.length?'（'+rest.join('.').replace(/[-〜～~]/g,'〜')+'）':'';
+  pages=pages.replace(/[,、/]/g,'・').replace(/\s+/g,'・').replace(/・+/g,'・').replace(/[-〜～~]/g,'〜');
+  const tail=rest.length?'（'+rest.join('.')+'）':'';
   return pages+'ページ'+tail;});
  t=t.replace(/(?<![A-Za-z])[ＷｗWw][ＳｓSs](?![A-Za-z])/g,'ワークシート');
  t=t.replace(/(?<![A-Za-z])[ＴｔTt][ＢｂBb](?![A-Za-z])/g,'タブレット');
  t=t.replace(/ページ\.(ワークシート|タブレット)/g,'ページ・$1');
+ t=t.replace(/ワークシートシート/g,'ワークシート');
  return t;}
 // 6, 28: 正解に○、選んだまちがいに×。声かけは前向きに変える
 let wrongPraiseIdx=0;
@@ -540,14 +578,18 @@ function applyGradeWording(g){const low=g==='3'||g==='4';
  const lesson=document.querySelector('label[for="lessonSelect"]');if(lesson)lesson.textContent=low?'Unitの何時間目？':'単元の何時間目？';
  const rt=$('#reflectionRubricTitle');if(rt)rt.textContent=low?'S・A・Bのめやす':'ふりかえりルーブリック';
  const rn=$('#reflectionRubricNote');if(rn)rn.textContent=low?'見るのは「分かったこと」「伝え方の工夫」「がんばろうとする気持ち」と文字数だよ。':'見るのは「知識・技能への気づき」「コミュニケーションの工夫」「主体的な態度」と文字数だよ。';
- const vl=$('#vocabLead');if(vl)vl.textContent='①カテゴリを選んで、②問題の種類を選んで、③チャレンジを始めよう。'+({'3':'アルファベット・色・形・数の問題だよ。','4':'大文字と小文字・天気・文房具・教室の名前などの問題だよ。','5':'教科書BLUE SKYの単語リストから出るよ。','6':'教科書BLUE SKYの単語リストから出るよ。'}[g]||'');
+ const vl=$('#vocabLead');if(vl)vl.textContent='①カテゴリを選んで、②問題の種類を選んで、③チャレンジを始めよう。'+({'3':'アルファベット・色・形・数の問題だよ。','4':'大文字と小文字・天気・文房具・教室の名前などの問題だよ。','5':'教科書Blue Skyの単語リストから出るよ。','6':'教科書Blue Skyの単語リストから出るよ。'}[g]||'');
  const wl=$('#worldbookLead');if(wl)wl.innerHTML=low?'毎週の「世界の行事」を少しずつ集めていく<ruby>図鑑<rt>ずかん</rt></ruby>だよ。地図のピンを押すか、国名・月で探してね。':'毎週の「世界の行事」を少しずつ集めていく図鑑だよ。地図のピンを押すか、国名・月で探してね。';
  const pl=$('#planLead');if(pl)pl.textContent=low?'1年間の計画と、できることのリストを学年ごとに確認できるよ。3・4年はLet’s Try!、5・6年はBlue Sky。':'Can-doリストを学年ごとに確認できるよ。3・4年はLet’s Try!、5・6年はBlue Sky。';
  const rgt=$('#reflectionGradeText');if(rgt)rgt.textContent=`${g}年生`;
- const pgt=$('#planGradeText');if(pgt)pgt.textContent=`${g}年生の計画を見ているよ`;}
-function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`${g}年生用を見ているよ`;$$('.grade').forEach(b=>b.classList.toggle('active',b.dataset.grade===g));
+ const pgt=$('#planGradeText');if(pgt)pgt.textContent=`${g}年生の計画を見ているよ`;
+ const rt2=$('#reflectionText');if(rt2)rt2.placeholder=g==='3'?'できたこと・分かったことを書こう。':g==='4'?'分かったことや、工夫したことを書こう。':'分かったこと、工夫したこと、次にやってみたいことを書こう。したことやできるようになったことが文章から分かるように書こう。';
+ const qt=$('#quoteTitle');if(qt)qt.textContent=low?'レベルアップのコツ':'名言・レベルアップのコツ';
+ const nq=$('#nextQuote');if(nq)nq.textContent=low?'次のコツ':'次の名言';
+ try{showQuote();}catch(e){}}
+function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`${g}年生用を見ているよ`;$$('.grade').forEach(b=>{const on=b.dataset.grade===g;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
  const rg=$('#reflectionGrade');if(rg)rg.value=g;
- applyGradeWording(g);renderReflectionStage();
+ applyGradeWording(g);renderReflectionStage();setTimeout(()=>applyRuby(),0);
  renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const tr=$('#talkRubric');if(tr)tr.style.display=(g==='5'||g==='6')?'':'none';const sb=$('#sentBox');if(sb)sb.style.display=(g==='5'||g==='6')?'':'none';const kq=$('#keirinQuizLink');if(kq)kq.style.display=(g==='5'||g==='6')?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
 $$('.grade').forEach(b=>b.onclick=()=>{setGrade(b.dataset.grade);saveIdentity();});
 $$('[data-scroll-grade]').forEach(b=>b.onclick=()=>{document.querySelector('.gradebar')?.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>document.querySelector('.grade.active')?.focus(),350);});
@@ -568,12 +610,17 @@ function updateGoal(){const u=currentUnit(),lessons=unitLessons(u),i=+($('#lesso
  $('#goalText').textContent=todayGoal();loadGoodExamples();}
 $('#unitSelect').addEventListener('change',updateLessonOptions);
 $('#lessonSelect').addEventListener('change',updateGoal);
-function percentInfo(v){if(v>=90)return['😄','よく分かった・自信がある'];if(v>=70)return['🙂','だいたい分かった'];if(v>=50)return['😐','半分くらい分かった'];if(v>=30)return['😕','少し分かった'];return['😣','まだ難しい'];}
+function percentInfo(v){const low=grade==='3'||grade==='4';if(v>=90)return['😄',low?'よく分かった':'よく分かった・自信がある'];if(v>=70)return['🙂','だいたい分かった'];if(v>=50)return['😐','半分くらい分かった'];if(v>=30)return['😕','少し分かった'];return['😣',low?'まだむずかしい':'まだ難しい'];}
 function updatePercent(){const v=+$('#understanding').value;$('#percentValue').textContent=v;const[face,label]=percentInfo(v);$('#percentFace').textContent=face;$('#percentLabel').textContent=label;}
 $('#understanding').addEventListener('input',updatePercent);updatePercent();
-const sampleExamples=['今日は友達に好きな教科を聞くことができました。相手の答えに「Me, too!」と返したら会話が続いたので、次は理由も聞いてみたいです。','道案内でleftとrightが混ざって難しかったけれど、ジェスチャーを付けたら伝わりました。次はゆっくりはっきり言いたいです。','I can introduce my town. 地域のよさを伝えるために、写真を指しながら話しました。次は理由を英語で言えるように練習します。'];
+const sampleExamplesByGrade={
+ '3':['今日は「How are you?」と言えました。友達が笑顔で答えてくれてうれしかったです。次は気持ちも言ってみたいです。','色の名前をたくさん言えました。「I like blue.」と言ったら、友達も同じ色が好きでした。','アルファベットの大文字を全部読めました。次は書く練習もがんばりたいです。'],
+ '4':['天気を聞く言い方が分かりました。「It is sunny.」と答えたら、友達に伝わりました。次は遊びに誘ってみたいです。','好きな曜日を伝え合いました。理由も言えたので、会話が続きました。','道案内でleftとrightが混ざって難しかったけれど、ジェスチャーを付けたら伝わりました。次はゆっくりはっきり言いたいです。'],
+ '5':['今日は友達に好きな教科を聞くことができました。相手の答えに「Me, too!」と返したら会話が続いたので、次は理由も聞いてみたいです。','夢の時間割を紹介しました。理由を付けたら、友達に分かりやすくなりました。次は質問にも答えたいです。','道案内でleftとrightが混ざって難しかったけれど、ジェスチャーを付けたら伝わりました。次はゆっくりはっきり言いたいです。'],
+ '6':['I can introduce my town. 地域のよさを伝えるために、写真を指しながら話しました。次は理由を英語で言えるように練習します。','小学校の思い出を発表しました。気持ちを入れたら、聞いている友達の反応が変わりました。次は質問を加えたいです。','将来の夢を伝えました。理由を英語で言えたので、自分の考えが伝わったと思います。']};
+const sampleExamples=sampleExamplesByGrade['5']||['今日は友達に好きな教科を聞くことができました。相手の答えに「Me, too!」と返したら会話が続いたので、次は理由も聞いてみたいです。','道案内でleftとrightが混ざって難しかったけれど、ジェスチャーを付けたら伝わりました。次はゆっくりはっきり言いたいです。','I can introduce my town. 地域のよさを伝えるために、写真を指しながら話しました。次は理由を英語で言えるように練習します。'];
 function renderExamples(items){$('#goodExamples').innerHTML=items.slice(0,3).map(x=>`<div class="examplecard">${escapeHtml(x)}</div>`).join('');}
-function loadGoodExamples(){renderExamples(sampleExamples);
+function loadGoodExamples(){renderExamples(sampleExamplesByGrade[grade]||sampleExamples);
  if(!window.REFLECTION_ENDPOINT||!reflectionKey)return;
  const cb='examplesCb'+Date.now();window[cb]=data=>{delete window[cb];script.remove();if(data.ok&&data.items&&data.items.length)renderExamples(data.items);};
  const script=document.createElement('script');
@@ -612,17 +659,23 @@ function ehAward(word,ok){
  else{ehProgress.wrong[word[0]]={ja:word[1],count:((ehProgress.wrong[word[0]]||{}).count||0)+1};}
  ehStore.set('eh_progress',ehProgress);renderPoints();}
 let ehRate=ehStore.get('eh_speech_rate',0.85);
-function renderSpeed(){$$('.speedchip').forEach(b=>b.classList.toggle('active',+b.dataset.rate===ehRate));}
+function renderSpeed(){$$('.speedchip').forEach(b=>{const on=+b.dataset.rate===ehRate;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});}
 $$('.speedchip').forEach(b=>b.onclick=()=>{ehRate=+b.dataset.rate;ehStore.set('eh_speech_rate',ehRate);renderSpeed();speak('Hello! Let\'s learn English.');});
 function saveIdentity(){ehStore.set('eh_identity',{school:$('#schoolSelect').value,grade:grade,number:$('#attendanceNumber').value});}
 
-$$('#modes .mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$('#modes .mode').forEach(x=>x.classList.toggle('active',x===b));});
+$$('#modes .mode').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$('#modes .mode').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});});$$('#modes .mode').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('active'))));
 function speak(text){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=ehRate;speechSynthesis.speak(u);}
-$('#startQuiz').onclick=()=>startQuiz(shuffle(wordPool()).slice(0,10));
+function spellPool(){return wordPool().filter(w=>{const en=String(w[0]);
+  if(/[()\/]/.test(en))return false;
+  if(/\b(st|nd|rd|th)\b/i.test(en)||/^\d/.test(en))return false;
+  if(/\b[AB]\b/.test(en))return false;
+  if(/^(fall|autumn|soccer|football|parent|parents|P\.E\.)$/i.test(en.trim()))return false;
+  return true;});}
+$('#startQuiz').onclick=()=>startQuiz(shuffle(mode==='spell'?spellPool():wordPool()).slice(0,10));
 $('#startReview').onclick=()=>{const ws=Object.entries(ehProgress.wrong).map(([en,v])=>[en,v.ja]);if(ws.length){startQuiz(shuffle(ws).slice(0,10));quizKind='にがて単語チャレンジ';quizCategory='にがて単語';}};
 function startQuiz(list){quiz=list;qi=0;score=0;missed=[];quizPoints=0;quizStartedAt=Date.now();quizKind=({ 'jp-en':'日本語→英語','en-jp':'英語→日本語','listen':'聞いて選ぶ','spell':'スペルを書く'}[mode]||mode);const cs=$('#vocabCategory');quizCategory=cs&&cs.value!=='all'&&cs.selectedOptions[0]?cs.selectedOptions[0].textContent:'全部';$('#quizResult').innerHTML='';$('#quizArea').hidden=false;showQ();}
 function showQ(){answered=false;current=quiz[qi];$('#quizProgress').textContent=`${qi+1} / ${quiz.length}問`;$('#quizScore').textContent=`正解 ${score}`;
-$('#feedback').textContent='';$('#nextQuiz').hidden=true;$('#spellInput').value='';
+$('#feedback').textContent='';$('#nextQuiz').hidden=true;$('#spellInput').value='';$('#spellInput').classList.remove('spell-ok','spell-ng');
 const q=$('#question'),ch=$('#choices');ch.innerHTML='';
 $('#spellArea').hidden=mode!=='spell';ch.hidden=mode==='spell';$('#speakBtn').hidden=!(mode==='listen'||mode==='en-jp');
 if(mode==='jp-en'){q.textContent=current[1];makeChoices(current[0],choicePool(0));}
@@ -630,14 +683,25 @@ if(mode==='en-jp'){q.textContent=current[0];makeChoices(current[1],choicePool(1)
 if(mode==='listen'){q.textContent='🔊 聞いて選ぼう';makeChoices(current[1],choicePool(1));setTimeout(()=>speak(current[0]),250);}
 if(mode==='spell'){q.textContent=current[1];$('#spellInput').focus();}}
 function choicePool(idx){let pool=wordPool();if(new Set(pool.map(w=>w[idx])).size<4)pool=vocabCategories().flatMap(c=>c.words);return [...new Set(pool.map(w=>w[idx]))];}
-function makeChoices(answer,pool){shuffle([answer,...shuffle(pool.filter(x=>x!==answer)).slice(0,3)]).forEach(x=>{const b=document.createElement('button');b.className='choice';b.textContent=x;b.onclick=()=>judge(x===answer,b,answer);$('#choices').appendChild(b);});}
+function synonymSet(answer){const all=vocabCategories().flatMap(c=>c.words);const syn=new Set([answer]);
+  all.forEach(w=>{if(w[0]===answer||w[1]===answer){syn.add(w[0]);syn.add(w[1]);}});
+  // 同じ英語・同じ訳のペアをたどる
+  let grew=true;while(grew){grew=false;all.forEach(w=>{if(syn.has(w[0])||syn.has(w[1])){if(!syn.has(w[0])){syn.add(w[0]);grew=true;}if(!syn.has(w[1])){syn.add(w[1]);grew=true;}}});}
+  return syn;}
+function makeChoices(answer,pool){const syn=synonymSet(answer);shuffle([answer,...shuffle(pool.filter(x=>!syn.has(x))).slice(0,3)]).forEach(x=>{const b=document.createElement('button');b.className='choice';b.textContent=x;b.onclick=()=>judge(x===answer,b,answer);$('#choices').appendChild(b);});}
 function judge(ok,btn,answer){if(answered)return;answered=true;const wasWeak=!!ehProgress.wrong[current[0]];ehAward(current,ok);
  markChoices($('#choices'),btn,[...$('#choices').children].find(b=>b.textContent===answer));
  if(ok){score++;$('#feedback').textContent=wasWeak?'Great! 正解だよ。にがて単語をクリアしたよ！':'Great! 正解だよ。';}
  else{$('#feedback').textContent=`${wrongPraise()} 正解は「${answer}」だよ。`;missed.push(current);}
 $('#quizScore').textContent=`正解 ${score}`;$('#nextQuiz').hidden=false;$('#nextQuiz').textContent=qi===quiz.length-1?'結果を見る':'次の問題';}
 $('#speakBtn').onclick=()=>current&&speak(current[0]);
-$('#spellCheck').onclick=()=>judge($('#spellInput').value.trim().replace(/[’‘]/g,"'").toLowerCase()===String(current[0]).toLowerCase(),null,current[0]);
+$('#spellCheck').onclick=()=>{const raw=$('#spellInput').value.trim().replace(/[’‘]/g,"'");
+ const catSel=$('#vocabCategory');const caseCat=catSel&&catSel.selectedOptions[0]&&catSel.selectedOptions[0].textContent.includes('大文字と小文字');
+ const norm=x=>x.replace(/\s+/g,' ').replace(/\.$/,'').trim();
+ const answers=String(current[0]).split('/').map(x=>norm(x.replace(/\([^)]*\)/g,'')));
+ const ok=caseCat?answers.some(a=>norm(raw)===a):answers.some(a=>norm(raw).toLowerCase()===a.toLowerCase());
+ const inp=$('#spellInput');inp.classList.toggle('spell-ok',ok);inp.classList.toggle('spell-ng',!ok);
+ judge(ok,null,current[0]);};
 $('#spellInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('#spellCheck').click();});
 $('#nextQuiz').onclick=()=>{qi++;if(qi<quiz.length)showQ();else{ehFinishQuiz();$('#quizArea').hidden=true;
 $('#quizResult').innerHTML=`<div class="box"><h3>結果：${score} / ${quiz.length}</h3><p><b>+${quizPoints}ポイント</b>　合計 ${ehProgress.points}ポイント／レベル ${ehLevel(ehProgress.points).lv}「${ehLevel(ehProgress.points).title}」</p><p>${missed.length?'もう一度練習したい単語：'+missed.map(w=>`${w[0]}（${w[1]}）`).join('、'):'全部正解！ Excellent!'}</p>${missed.length?'<button class="primary" id="retryMissed">その単語だけ再挑戦</button>':''}</div>`;
@@ -664,16 +728,31 @@ $('#newMatch').onclick=newMatch;
 
 
 // 学年で習う漢字に合わせて、まだ習っていない漢字の言葉にふりがなを付ける
-const KANJI_RUBY=[['自己紹介','じこしょうかい',7],['紹介','しょうかい',7],['簡単','<ruby>簡単<rt>かんたん</rt></ruby>',6],['表現','<ruby>表現<rt>ひょうげん</rt></ruby>',5],['慣れ親し','<ruby>慣<rt>な</rt></ruby>れ<ruby>親<rt>した</rt></ruby>し',5],['尋ね','たずね',7],['嫌い','きらい',7],['欲しい','<ruby>欲<rt>ほ</rt></ruby>しい',6],['一緒','いっしょ',7],['学期末','<ruby>学期末<rt>がっきまつ</rt></ruby>',4],['好き','<ruby>好<rt>す</rt></ruby>き',4],['伝え','<ruby>伝<rt>つた</rt></ruby>え',4],['友達','<ruby>友達<rt>ともだち</rt></ruby>',4],['理解','<ruby>理解<rt>りかい</rt></ruby>',5],['語句','<ruby>語句<rt>ごく</rt></ruby>',5],['時刻','<ruby>時刻<rt>じこく</rt></ruby>',6],['特徴','とくちょう',7],['時間割','<ruby>時間割<rt>じかんわり</rt></ruby>',6],['誕生日','<ruby>誕生日<rt>たんじょうび</rt></ruby>',6],['頻度','ひんど',7],['値段','<ruby>値段<rt>ねだん</rt></ruby>',6],['魅力','みりょく',7],['交換','こうかん',7],['果物','<ruby>果物<rt>くだもの</rt></ruby>',4],['状態','<ruby>状態<rt>じょうたい</rt></ruby>',5],['関係','<ruby>関係<rt>かんけい</rt></ruby>',6],['施設','しせつ',7]];
+const KANJI_RUBY=[["自己紹介", "じこしょうかい", 7], ["紹介", "しょうかい", 7], ["図鑑", "ずかん", 7], ["尋ね", "たずね", 7], ["嫌い", "きらい", 7], ["一緒", "いっしょ", 7], ["特徴", "とくちょう", 7], ["頻度", "ひんど", 7], ["魅力", "みりょく", 7], ["交換", "こうかん", 7], ["施設", "しせつ", 7], ["翻訳", "ほんやく", 7], ["文房具", "ぶんぼうぐ", 7], ["お互い", "おたがい", 7], ["互い", "たがい", 7], ["振り返", "ふりかえ", 7], ["誰", "だれ", 7], ["偉人", "いじん", 7], ["概要", "がいよう", 7], ["被ら", "かぶら", 7], ["含", "ふく", 7], ["扱", "あつか", 7], ["違", "ちが", 7], ["穴埋め", "あなうめ", 7], ["並び替え", "ならびかえ", 7], ["啓林館", "けいりんかん", 7], ["外務省", "がいむしょう", 7], ["挑戦", "ちょうせん", 7], ["理解度", "理<ruby>解<rt>かい</rt></ruby>度", 5], ["出席番号", "出<ruby>席<rt>せき</rt></ruby>番号", 4], ["簡単", "<ruby>簡<rt>かん</rt></ruby>単", 6], ["表現", "表<ruby>現<rt>げん</rt></ruby>", 5], ["慣れ親し", "<ruby>慣<rt>な</rt></ruby>れ親し", 5], ["慣れ", "<ruby>慣<rt>な</rt></ruby>れ", 5], ["欲しい", "<ruby>欲<rt>ほ</rt></ruby>しい", 6], ["学期末", "学期<ruby>末<rt>まつ</rt></ruby>", 4], ["好き", "<ruby>好<rt>す</rt></ruby>き", 4], ["伝え", "<ruby>伝<rt>つた</rt></ruby>え", 4], ["友達", "友<ruby>達<rt>だち</rt></ruby>", 4], ["理解", "理<ruby>解<rt>かい</rt></ruby>", 5], ["語句", "語<ruby>句<rt>く</rt></ruby>", 5], ["時刻", "時<ruby>刻<rt>こく</rt></ruby>", 6], ["時間割", "時間<ruby>割<rt>わり</rt></ruby>", 6], ["誕生日", "<ruby>誕<rt>たん</rt></ruby>生日", 6], ["値段", "<ruby>値<rt>ね</rt></ruby>段", 6], ["果物", "<ruby>果<rt>くだ</rt></ruby>物", 4], ["状態", "<ruby>状<rt>じょう</rt></ruby><ruby>態<rt>たい</rt></ruby>", 5], ["関係", "<ruby>関<rt>かん</rt></ruby>係", 4], ["英語", "<ruby>英<rt>えい</rt></ruby>語", 4], ["仲間", "<ruby>仲<rt>なか</rt></ruby>間", 4], ["疑問", "<ruby>疑<rt>ぎ</rt></ruby>問", 6], ["遺産", "<ruby>遺<rt>い</rt></ruby>産", 6], ["確認", "確<ruby>認<rt>にん</rt></ruby>", 6], ["正解", "正<ruby>解<rt>かい</rt></ruby>", 5], ["種類", "<ruby>種<rt>しゅ</rt></ruby><ruby>類<rt>るい</rt></ruby>", 4], ["旗", "<ruby>旗<rt>はた</rt></ruby>", 4], ["難しい", "<ruby>難<rt>むずか</rt></ruby>しい", 6], ["地域", "地<ruby>域<rt>いき</rt></ruby>", 6], ["記録", "記<ruby>録<rt>ろく</rt></ruby>", 4], ["条件", "<ruby>条<rt>じょう</rt></ruby><ruby>件<rt>けん</rt></ruby>", 5], ["登録", "登<ruby>録<rt>ろく</rt></ruby>", 4], ["単語", "<ruby>単<rt>たん</rt></ruby>語", 4], ["結果", "<ruby>結<rt>けっ</rt></ruby><ruby>果<rt>か</rt></ruby>", 4], ["復習", "<ruby>復<rt>ふく</rt></ruby>習", 5], ["送信", "送<ruby>信<rt>しん</rt></ruby>", 4], ["工夫", "工<ruby>夫<rt>ふう</rt></ruby>", 4], ["方法", "方<ruby>法<rt>ほう</rt></ruby>", 4], ["姿", "<ruby>姿<rt>すがた</rt></ruby>", 6], ["反応", "反<ruby>応<rt>おう</rt></ruby>", 5], ["準備", "<ruby>準<rt>じゅん</rt></ruby><ruby>備<rt>び</rt></ruby>", 5], ["具体", "<ruby>具<rt>ぐ</rt></ruby>体", 5], ["技能", "<ruby>技<rt>ぎ</rt></ruby>能", 5], ["態度", "<ruby>態<rt>たい</rt></ruby>度", 5], ["主体", "<ruby>主<rt>しゅ</rt></ruby>体", 6], ["評価", "<ruby>評<rt>ひょう</rt></ruby><ruby>価<rt>か</rt></ruby>", 5], ["練習", "練<ruby>習<rt>しゅう</rt></ruby>", 3], ["漢字", "<ruby>漢<rt>かん</rt></ruby>字", 3], ["様子", "<ruby>様<rt>よう</rt></ruby>子", 3], ["世界", "<ruby>世<rt>せ</rt></ruby><ruby>界<rt>かい</rt></ruby>", 3], ["身の回り", "<ruby>身<rt>み</rt></ruby>の回り", 3], ["場所", "場<ruby>所<rt>しょ</rt></ruby>", 3], ["理由", "理<ruby>由<rt>ゆう</rt></ruby>", 3], ["筆箱", "<ruby>筆<rt>ふで</rt></ruby><ruby>箱<rt>ばこ</rt></ruby>", 3], ["発音", "<ruby>発<rt>はつ</rt></ruby>音", 3], ["作品", "作<ruby>品<rt>ひん</rt></ruby>", 3], ["短い", "<ruby>短<rt>みじか</rt></ruby>い", 3], ["教員", "教<ruby>員<rt>いん</rt></ruby>", 3], ["表す", "<ruby>表<rt>あらわ</rt></ruby>す", 3], ["絵本", "絵<ruby>本<rt>ほん</rt></ruby>", 2], ["知識", "知<ruby>識<rt>しき</rt></ruby>", 5], ["実現", "実<ruby>現<rt>げん</rt></ruby>", 5], ["不可能", "<ruby>不<rt>ふ</rt></ruby><ruby>可<rt>か</rt></ruby><ruby>能<rt>のう</rt></ruby>", 5], ["想像", "想<ruby>像<rt>ぞう</rt></ruby>", 5], ["勇気", "<ruby>勇<rt>ゆう</rt></ruby>気", 4], ["選ぶ", "<ruby>選<rt>えら</rt></ruby>ぶ", 4], ["選んで", "<ruby>選<rt>えら</rt></ruby>んで", 4], ["選び", "<ruby>選<rt>えら</rt></ruby>び", 4], ["探す", "<ruby>探<rt>さが</rt></ruby>す", 6], ["探して", "<ruby>探<rt>さが</rt></ruby>して", 6], ["国旗", "国<ruby>旗<rt>き</rt></ruby>", 4], ["使う", "<ruby>使<rt>つか</rt></ruby>う", 3], ["使って", "<ruby>使<rt>つか</rt></ruby>って", 3], ["使い", "<ruby>使<rt>つか</rt></ruby>い", 3]];
 function gradeRuby(text,g){let t=String(text??'');const gn=Number(g);const tokens=[];
- for(const [w,html,learned] of KANJI_RUBY){if(gn>=learned&&learned<7)continue;
+ for(const [w,html,learned] of [...KANJI_RUBY].sort((a,b)=>b[0].length-a[0].length)){if(gn>=learned&&learned<7)continue;
   t=t.split(w).join('\u0001'+(tokens.push(html)-1)+'\u0002');}
  return t.replace(/\u0001(\d+)\u0002/g,(m,i)=>tokens[Number(i)]);}
+// 1: ふりがなを⑤だけでなくページ全体（見出し・タブ・クイズ・図鑑・めあて等）にかける
+let rubyObserver=null;
+function applyRuby(root){root=root||document.body;if(rubyObserver)rubyObserver.disconnect();
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){const p=n.parentElement;
+  if(!p||p.closest('script,style,textarea,option,.rubied,ruby'))return NodeFilter.FILTER_REJECT;
+  return /[\u4e00-\u9fff]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+ const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(n=>{const orig=n.nodeValue;const html=gradeRuby(escapeHtml(orig),grade);
+  if(html!==escapeHtml(orig)){const span=document.createElement('span');span.className='rubied';span.dataset.orig=orig;span.innerHTML=html;n.replaceWith(span);}});
+ root.querySelectorAll('.rubied').forEach(sp=>{sp.innerHTML=gradeRuby(escapeHtml(sp.dataset.orig),grade);});
+ if(rubyObserver)rubyObserver.observe(document.body,{childList:true,subtree:true,characterData:true});}
+let rubyTimer=null;
+rubyObserver=new MutationObserver(()=>{clearTimeout(rubyTimer);rubyTimer=setTimeout(()=>applyRuby(),60);});
+
 
 function renderPlan(g){const cd=(window.CANDO||{})[g],units=(window.UNIT_PLAN||{})[g]||[];
  if(!cd){$('#planTable').innerHTML='';return;}
  const rows=units.map((u,i)=>`<tr><td class="plan-unit"><b>${u.unit}</b>${u.lessons&&u.lessons.length?`<br>${u.lessons.length}時間`:''}</td><td>${gradeRuby(childText(u.title),g)}${u.lessons&&u.lessons.length?`<details><summary>時間ごとのめあて</summary><ol style="margin:6px 0;padding-left:20px">${u.lessons.map(l=>`<li>${gradeRuby(lessonJa(l),g)}</li>`).join('')}</ol></details>`:''}</td><td>${gradeRuby(childText(u.goal),g)}${(cd.domains&&cd.domains[i]&&cd.domains[i].length)?`<ul class="cando-domains">${cd.domains[i].map(d=>`<li><b>${d[0]}</b>${gradeRuby(childText(d[1]),g)}</li>`).join('')}</ul>`:''}</td><td>${gradeRuby(childText(cd.materials[i]||''),g)}</td></tr>`).join('');
- $('#planTable').innerHTML=`<div class="box"><h3 style="margin-top:0;color:var(--navy)">${g}年 Can-doリスト</h3><p class="lead">${childText(cd.textbook)}</p><p>${cd.termTasks.map(t=>`・${gradeRuby(childText(t),g)}`).join('<br>')}</p></div><div style="overflow-x:auto;margin-top:12px"><table class="plan-table"><tr><th>Unit</th><th>すること</th><th>できること（Can-do）</th><th>使う英語</th></tr>${rows}</table></div>`;}
+ const mismatch=(cd.materials&&cd.materials.length!==units.length)||(cd.domains&&cd.domains.length!==units.length);
+ $('#planTable').innerHTML=`<p class="lead">「できること」には、このUnitでがんばることだけ書いてあるよ。書いていない領域は、このUnitでは扱わないよ。</p>${mismatch?'<p class="note">データの数が合っていないよ。先生に知らせてね。</p>':''}<div class="box"><h3 style="margin-top:0;color:var(--navy)">${g}年 Can-doリスト</h3><p class="lead">${childText(cd.textbook)}</p><p>${cd.termTasks.map(t=>`・${gradeRuby(childText(t),g)}`).join('<br>')}</p></div><div style="overflow-x:auto;margin-top:12px"><table class="plan-table"><tr><th>Unit</th><th>すること</th><th>できること（Can-do）</th><th>使う英語</th></tr>${rows}</table></div>`;}
 
 // 世界の行事図鑑
 let bookMonth='',bookWeekOnly=false,bookCountry='',bookVisible=9;
@@ -689,10 +768,10 @@ function fmtDate(d){return `${d.getMonth()+1}/${d.getDate()}`;}
 function flagHtml(f){const pts=[...String(f||'')].map(ch=>ch.codePointAt(0));
  if(pts.length===2&&pts.every(c=>c>=0x1F1E6&&c<=0x1F1FF)){
   const code=pts.map(c=>String.fromCharCode(c-0x1F1E6+97)).join('');
-  return `<img src="https://flagcdn.com/w80/${code}.png" alt="" aria-hidden="true" style="display:inline-block;width:28px;height:19px;object-fit:cover;vertical-align:-4px;border:1px solid var(--line);border-radius:3px;background:#eef6ff">`;}
+  return `<img src="https://flagcdn.com/w80/${code}.png" alt="" aria-hidden="true" onerror="this.style.display='none'" style="display:inline-block;width:28px;height:19px;object-fit:cover;vertical-align:-4px;border:1px solid var(--line);border-radius:3px;background:#eef6ff">`;}
  return f||'';}
-function eventCard(e){return `<article class="eventcard"><div class="eventmeta">${flagHtml(e.flag)} ${e.country} ・ ${e.date}</div><h3>${e.en}</h3><div>${e.local}</div><p>${e.summary}</p><p class="sentence"><span>${e.sentence}</span><button type="button" class="secondary event-speak" data-speak="${escapeHtml(e.sentence)}">🔊 聞く</button></p><p class="words">つかう言葉：${e.words.join(' / ')}</p></article>`;}
-function renderBook(resetVisible=true){if(resetVisible)bookVisible=9;const [mon,sun]=weekRange();const week=bookEvents.filter(e=>overlapsWeek(e,mon,sun));
+function eventCard(e){return `<article class="eventcard"><div class="eventmeta">${flagHtml(e.flag)} ${e.country} ・ ${e.date}</div><h3>${e.en}</h3><div>${e.local}</div><p>${e.summary}</p><p class="sentence"><span>${e.sentence}</span><button type="button" class="secondary event-speak" data-speak="${escapeHtml(e.sentence)}">🔊 聞く</button></p><p class="words">使う言葉：${e.words.join(' / ')}</p></article>`;}
+function renderBook(resetVisible=true){if(resetVisible)bookVisible=9;const [mon,sun]=weekRange();const week=bookEvents.filter(e=>!e.approx&&overlapsWeek(e,mon,sun));
  $('#thisWeekTitle').textContent=`今週の行事（${fmtDate(mon)}〜${fmtDate(sun)}）`;
  $('#thisWeekList').innerHTML=week.length?week.map(e=>`<div><b>${flagHtml(e.flag)} ${e.en}</b>（${e.country}・${e.date}）</div>`).join(''):'図鑑に登録された今週の行事はまだありません。';
  const q=$('#eventSearch').value.trim().toLowerCase(),region=$('#regionFilter').value;
@@ -702,10 +781,10 @@ function renderBook(resetVisible=true){if(resetVisible)bookVisible=9;const [mon,
  $('#eventGrid').innerHTML=shown.length?shown.map(eventCard).join(''):'<p>見つかりませんでした。条件を変えてみてね。</p>';
  $('#bookCount').textContent=`${shown.length}件表示中 / 条件に合う${list.length}件（全${bookEvents.length}件）`;
  const more=$('#moreEvents');if(more){more.hidden=list.length<=shown.length;more.textContent=`もっと見る（あと${list.length-shown.length}件）`;}
- $$('#monthFilters button').forEach(b=>b.classList.toggle('active',b.dataset.month===String(bookMonth)));
+ $$('#monthFilters button').forEach(b=>{const on=b.dataset.month===String(bookMonth);b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
  renderPins(list);}
 function renderPins(list){$$('#worldMap .pin').forEach(x=>x.remove());const byCountry={};list.forEach(e=>{(byCountry[e.country]??=[]).push(e);});
- Object.entries(byCountry).forEach(([country,events])=>{const e=events[0],b=document.createElement('button');b.className='pin'+(bookCountry===country?' active':'');const pinPos={'日本':[50.5,37],'中国・ベトナムなど':[44,44],'インド':[35,50],'タイ':[42,54],'フィリピン':[47,55],'ブータン':[38.5,42],'オーストラリア':[52,79],'ドイツ':[17.5,27],'フランス':[12.5,34],'イタリア':[18.5,38],'アイルランド':[9.5,25],'スウェーデン':[19,17],'アイスランド':[7,15],'アメリカ':[84,32],'アメリカなど':[90,40],'メキシコ':[82,49],'コロンビア':[93,60],'イスラエルなど':[23.5,42],'世界各地':[66,45],'イギリスなど':[13,20],'イラン':[29,40],'インドネシア':[44,65],'バハマ':[94,49]};
+ Object.entries(byCountry).forEach(([country,events])=>{const e=events[0],b=document.createElement('button');b.className='pin'+(bookCountry===country?' active':'');const pinPos={'日本':[51,36],'中国・ベトナムなど':[43,43],'インド':[33,52],'タイ':[40,57],'フィリピン':[48,58],'ブータン':[36.5,40],'オーストラリア':[54,82],'ドイツ':[18.5,24],'フランス':[10.5,36],'イタリア':[20,40],'アイルランド':[6.5,22],'アイルランド・アメリカなど':[8,28],'スウェーデン':[21,12],'アイスランド':[3.5,11],'アメリカ':[84,30],'アメリカなど':[91,40],'メキシコ':[81,50],'コロンビア':[94,62],'イスラエルなど':[24,44],'世界各地':[66,45],'イギリスなど':[12,16],'イラン':[28,40],'インドネシア':[44,68],'バハマ':[95,48]};
  const pp=pinPos[e.country]||[(e.x-34+100)%100,e.y];b.style.left=pp[0]+'%';b.style.top=pp[1]+'%';b.textContent=events.length;b.title=`${country}：${events.map(x=>x.en).join(', ')}`;b.setAttribute('aria-label',`${country}の行事${events.length}件を見る`);
  b.onclick=()=>{bookCountry=bookCountry===country?'':country;$('#countryFilter').value=bookCountry;renderBook();};$('#worldMap').appendChild(b);});}
 function initBook(){const months=['全部',...Array.from({length:12},(_,i)=>`${i+1}月`)];
@@ -757,12 +836,12 @@ $('#submitReflection').onclick=async()=>{if(ehSubmitting)return;const btn=$('#su
  if(ehStore.get('eh_sent',{})[sentKey]&&ehConfirmKey!==sentKey){ehConfirmKey=sentKey;status.textContent='この授業のふりかえりは、もう送ったよ。書き直して送りたいときは、もう一度「先生に送る」を押してね。';return;}
  ehSubmitting=true;btn.disabled=true;btn.textContent='送信中…';status.textContent='送信中…そのまま待ってね。';
  try{await fetch(window.REFLECTION_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'submit',key:reflectionKey,school:id.school,grade:id.grade,number:id.number,lessonDate:new Date().toISOString().slice(0,10),cando:todayGoal(),rating:+$('#understanding').value,text})});
- status.textContent='送れたか確認しているよ…';setTimeout(()=>{loadHistory();status.textContent='✅ 送信できたよ！評価コメントは、先生が確認してから送るよ。';$('#reflectionText').value='';const sent=ehStore.get('eh_sent',{});sent[sentKey]=1;ehStore.set('eh_sent',sent);ehConfirmKey='';ehSubmitting=false;btn.disabled=false;btn.textContent='先生に送る';},1600);}
+ status.textContent='送れたか確認しているよ…';setTimeout(()=>{loadHistory();status.textContent='先生に送ったよ。届いたかどうかは、下の「前回までのふりかえり」で確かめてね。評価コメントは、先生が確認してから送るよ。';const sent=ehStore.get('eh_sent',{});sent[sentKey]=1;ehStore.set('eh_sent',sent);ehConfirmKey='';ehSubmitting=false;btn.disabled=false;btn.textContent='先生に送る';},1600);}
  catch{status.textContent='送れなかったよ。コピーして先生に提出してね。';ehSubmitting=false;btn.disabled=false;btn.textContent='先生に送る';}};
 
 
 $('#newFlag').onclick=()=>{const data=window.FLAG_QUIZ||[];if(!data.length)return;const q=data[Math.floor(Math.random()*data.length)];
- $('#flagQ').innerHTML=`<img class="flag-img" src="https://flagcdn.com/w320/${q[0]}.png" alt="国旗の絵">`;$('#flagFeedback').textContent='';$('#flagChoices').innerHTML='';
+ $('#flagQ').innerHTML=`<img class="flag-img" src="https://flagcdn.com/w320/${q[0]}.png" alt="国旗の絵" onerror="this.outerHTML='<span>国旗の絵が出ないよ。先生に知らせてね。</span>'">`;$('#flagFeedback').textContent='';$('#flagChoices').innerHTML='';
  const choices=shuffle([q,...shuffle(data.filter(x=>x!==q)).slice(0,3)]);
  choices.forEach(x=>{const b=document.createElement('button');b.className='choice';b.textContent=`${x[1]}（${x[2]}）`;b.dataset.country=x[1];
  b.onclick=()=>{const ok=x===q;markChoices($('#flagChoices'),b,[...$('#flagChoices').children].find(c=>c.dataset.country===q[1]));
@@ -780,9 +859,11 @@ let quizStartedAt=0,quizKind='',quizCategory='';
 function renderStats(){const el=$('#statsText');if(!el)return;
  const mins=Math.floor(ehStats.seconds/60),secs=ehStats.seconds%60;
  el.textContent=`今までの記録：${ehStats.tests}回・${ehStats.questions}問・正解${ehStats.correct}問・${Object.keys(ehStats.days).length}日・${mins}分${secs}秒`;}
+function renderPendingStudy(){const el=$('#pendingStudyNote');if(!el)return;const n=ehStore.get('eh_pending_study',[]).length;
+ el.hidden=!n;el.textContent=n?`まだ先生に送れていない学習の記録が${n}件あるよ。先生から配られたURLで開くと送れるよ。`:'';}
 function ehQueueStudy(rec){
  const q=ehStore.get('eh_pending_study',[]);
- q.push(rec);ehStore.set('eh_pending_study',q.slice(-200));
+ q.push(rec);ehStore.set('eh_pending_study',q.slice(-200));renderPendingStudy();
 }
 function ehSendStudy(rec){
  const id=ehStore.get('eh_identity',{});
@@ -807,7 +888,7 @@ function ehFinishQuiz(){
  ehFlushStudy();
 }
 setGrade(['3','4','5','6'].includes(ehSaved.grade)?ehSaved.grade:'3');
-renderPoints();renderSpeed();renderStats();ehFlushStudy();if(ehSaved.school&&ehSaved.number)queueHistory();
+renderPoints();renderSpeed();renderStats();renderPendingStudy();ehFlushStudy();renderPendingStudy();if(ehSaved.school&&ehSaved.number)queueHistory();
 ['schoolSelect','attendanceNumber'].forEach(id=>$('#'+id).addEventListener('change',()=>{saveIdentity();ehFlushStudy();}));
 openTab(window.__initialTab||'reflection',false);
 window.scrollTo(0,0);
@@ -822,7 +903,9 @@ const speechMessages=['Hello! 今日はなににチャレンジする？','ま�
 '“One child, one teacher, one book and one pen can change the world.” 一人の子どもと先生と本とペンが、世界を変えられる。— Malala Yousafzai（マララ・ユスフザイ）',
 '“All our dreams can come true, if we have the courage to pursue them.” 夢は、追いかける勇気があればかなう。— Walt Disney（ウォルト・ディズニー）'];
 let speechIdx=0;const speechEl=$('#speechMessage');
-setInterval(()=>{speechEl.style.opacity=0;setTimeout(()=>{speechIdx=(speechIdx+1)%speechMessages.length;speechEl.textContent=speechMessages[speechIdx];speechEl.style.opacity=1;},400);},20000);
+setInterval(()=>{speechEl.style.opacity=0;setTimeout(()=>{const low=grade==='3'||grade==='4';
+  const pool=low?speechMessages.filter(m=>!m.startsWith('“')):speechMessages;
+  speechIdx=(speechIdx+1)%pool.length;speechEl.textContent=pool[speechIdx];speechEl.style.opacity=1;},400);},20000);
 
 // 年間計画ライブ取得: Apps Script経由で先生のスプレッドシート最新版を読む。
 // 取得できたら3〜6年のめあてを差し替え、できなければ同梱データのまま。
@@ -859,7 +942,7 @@ $('#noteClear').onclick=()=>{noteBuilt=[];renderNoteCards();};
 $('#noteListenBuilt').onclick=()=>{const t=$('#noteText').value.trim();if(t)speak(t);else $('#noteStatus').textContent='まずカードで文を作ってね。';};
 renderNoteCards();
 $('#noteSpeak').onclick=()=>{const t=$('#noteText').value.trim();if(t)speak(t);};
-$('#noteCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#noteText').value);$('#noteStatus').textContent='コピーできたよ。';}catch{$('#noteStatus').textContent='コピーできませんでした。';}};
+$('#noteCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#noteText').value);$('#noteStatus').textContent='コピーできたよ。';}catch{$('#noteStatus').textContent='コピーできなかったよ。';}};
 $('#noteCheck').onclick=()=>{const known=new Set((window.BLUE_SKY_WORDS||[]).flatMap(c=>c.words.map(w=>w[0].toLowerCase())));
  const wordsInText=$('#noteText').value.toLowerCase().match(/[a-z']+/g)||[];
  const unknown=[...new Set(wordsInText.filter(w=>!known.has(w)))];
@@ -957,7 +1040,7 @@ const tips=[
  'レベルアップのコツ：友達の英語を聞いて、いい表現を1つまねしてみよう。',
  'レベルアップのコツ：1日1文、英語で日記を書いてみよう。'];
 let quoteIdx=0;
-function showQuote(){$('#quoteText').textContent=quotes[quoteIdx][0]+'　'+quotes[quoteIdx][1];
+function showQuote(){const low=grade==='3'||grade==='4';$('#quoteText').textContent=low?'':quotes[quoteIdx][0]+'　'+quotes[quoteIdx][1];$('#quoteText').hidden=low;const sq=$('#speakQuote');if(sq)sq.hidden=low;
  $('#tipText').textContent=tips[quoteIdx%tips.length];}
 $('#nextQuote').onclick=()=>{quoteIdx=(quoteIdx+1)%quotes.length;showQuote();};$('#speakQuote').onclick=()=>speak(quotes[quoteIdx][0]);showQuote();
 
@@ -995,9 +1078,10 @@ function renderReflectionRubric(){const el=$('#reflectionRubric');if(!el)return;
 
 // 世界の行事クイズ: 図鑑データから出題し、全部出すまで繰り返さない
 let worldDeck=[];
-function buildWorldDeck(){const evs=window.WORLD_EVENTS||[];const qs=[];
- evs.forEach(e=>{const others=shuffle(evs.filter(x=>x.country!==e.country)).slice(0,2);
-  if(others.length===2){const ans=[e.country,...others.map(o=>o.country)];const sh=shuffle(ans);
+function buildWorldDeck(){const evs=(window.WORLD_EVENTS||[]).filter(e=>!/など|各地/.test(e.country));const qs=[];
+ evs.forEach(e=>{const countries=[...new Set(evs.map(x=>x.country).filter(c=>c!==e.country))];
+  const others=shuffle(countries).slice(0,2);
+  if(others.length===2){const ans=[e.country,...others];const sh=shuffle(ans);
    qs.push([`${e.en}（${e.local}）は、どこの国の行事？`,sh,sh.indexOf(e.country)]);}});
  worldDeck=shuffle(qs);}
 $('#newWorld').onclick=()=>{if(!worldDeck.length)buildWorldDeck();const q=worldDeck.pop();
@@ -1028,8 +1112,8 @@ $('#newOrder').onclick=()=>{if(!orderDeck.length)orderDeck=shuffle(orderSentence
  words.forEach(o=>{const b=document.createElement('button');b.textContent=o.w;
   b.onclick=()=>{if(b.classList.contains('done'))return;
    if(orderTarget[orderPicked.length]===o.w){b.classList.add('done');orderPicked.push(o.w);
-    $('#orderStatus').textContent=orderPicked.join(' ');
-    if(orderPicked.length===orderTarget.length){$('#orderStatus').textContent='Great! '+orderTarget.join(' ');speak(orderTarget.join(' '));}}
+    $('#orderStatus').textContent=orderPicked.join(' ').replace(/ ([.?!])/g,'$1');
+    if(orderPicked.length===orderTarget.length){const done=orderTarget.join(' ').replace(/ ([.?!])/g,'$1');$('#orderStatus').textContent='Great! '+done;speak(done);}}
    else{$('#orderStatus').textContent=wrongPraise()+' 文の最初から考えてみよう。';}};
   $('#orderWords').appendChild(b);});};
 $('#newOrder').click();
@@ -1199,7 +1283,7 @@ $('#sentNext').onclick=()=>{sentQi++;
 <script>
 (function(){
  const btn=document.getElementById('feedbackBtn'),panel=document.getElementById('feedbackPanel');
- const setOpen=open=>{panel.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));};
+ const setOpen=open=>{panel.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));if(open)document.getElementById('feedbackKind').focus();};
  btn.onclick=()=>setOpen(!panel.classList.contains('open'));
  document.getElementById('feedbackClose').onclick=()=>setOpen(false);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))setOpen(false);});
@@ -1241,7 +1325,7 @@ $('#sentNext').onclick=()=>{sentQi++;
     if(kind<0.42){
       const img=document.createElement('img');
       img.src='https://flagcdn.com/w80/'+flags[fi++%flags.length]+'.png';
-      img.alt=''; img.className='bg-flag'; img.loading='lazy';
+      img.alt=''; img.className='bg-flag'; img.loading='lazy'; img.onerror=()=>img.remove();
       const w=34+rnd()*30;
       img.style.cssText='left:'+x+'%;top:'+y+'%;width:'+w+'px;transform:rotate('+(-16+rnd()*32)+'deg)';
       layer.appendChild(img);

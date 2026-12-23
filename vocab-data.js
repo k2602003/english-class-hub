@@ -1,4 +1,6 @@
-// BLUE SKY Elementary 5・6年 単語リスト（カテゴリ別）
+// Blue Sky Elementary 5・6年 単語リスト（カテゴリ別）
+// 2026-12-24 アメリカ英語・訳表記を統一（cool両義、library=図書館、the USA、South Korea、
+// teachers' office、重複語の訳統一など）。
 window.BLUE_SKY_WORDS = [
  {
   "name": "1 あいさつ",
@@ -78,7 +80,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "cool",
-    "かっこいい"
+    "涼しい／かっこいい"
    ],
    [
     "creative",
@@ -142,7 +144,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "great",
-    "とても素晴らしい／元気な"
+    "すごい／元気な"
    ],
    [
     "happy",
@@ -162,7 +164,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "hungry",
-    "おなかが空いた"
+    "おなかがすいた"
    ],
    [
     "interesting",
@@ -218,7 +220,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "sleepy",
-    "眠い"
+    "ねむい"
    ],
    [
     "small",
@@ -275,11 +277,11 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "cold",
-    "寒い"
+    "つめたい／寒い"
    ],
    [
     "hot",
-    "暑い"
+    "熱い／暑い／辛い"
    ],
    [
     "rainy",
@@ -384,12 +386,16 @@ window.BLUE_SKY_WORDS = [
     "金色"
    ],
    [
+    "gray",
+    "灰色"
+   ],
+   [
     "green",
     "緑"
    ],
    [
     "orange",
-    "オレンジ色"
+    "オレンジ色／オレンジ"
    ],
    [
     "pink",
@@ -446,7 +452,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "chicken",
-    "ニワトリ／チキン"
+    "ニワトリ／鶏肉／チキン"
    ],
    [
     "cow",
@@ -639,7 +645,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "chicken",
-    "鶏肉／チキン"
+    "ニワトリ／鶏肉／チキン"
    ],
    [
     "chocolate",
@@ -771,7 +777,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "orange",
-    "オレンジ"
+    "オレンジ色／オレンジ"
    ],
    [
     "pancake",
@@ -1301,7 +1307,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "watch",
-    "腕時計"
+    "見る／腕時計"
    ],
    [
     "wheelchair",
@@ -1737,7 +1743,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "play with my friend(s)",
-    "友達と遊ぶ"
+    "友だちと遊ぶ"
    ],
    [
     "set the table",
@@ -1846,7 +1852,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "English",
-    "英語を話すこと／英語"
+    "英語"
    ],
    [
     "enjoyed",
@@ -2062,7 +2068,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "surfing",
-    "サーフィンをすること"
+    "サーフィン"
    ],
    [
     "swim",
@@ -2070,7 +2076,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "swimming",
-    "水泳／泳ぐこと"
+    "水泳"
    ],
    [
     "teach",
@@ -2090,7 +2096,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "want",
-    "欲しい／〜したい"
+    "ほしい／〜したい"
    ],
    [
     "wash",
@@ -2098,7 +2104,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "watch",
-    "見る／観戦する"
+    "見る／腕時計"
    ],
    [
     "watched",
@@ -2248,7 +2254,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "triangle",
-    "トライアングル"
+    "三角形／トライアングル"
    ],
    [
     "violin",
@@ -2289,7 +2295,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "friend",
-    "友達"
+    "友だち"
    ],
    [
     "girl",
@@ -2402,7 +2408,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "florist",
-    "花屋"
+    "花屋さん"
    ],
    [
     "game creator",
@@ -2720,11 +2726,11 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "gym",
-    "体育館"
+    "体育館／ジム"
    ],
    [
     "library",
-    "図書室"
+    "図書館"
    ],
    [
     "music room",
@@ -2743,7 +2749,7 @@ window.BLUE_SKY_WORDS = [
     "保健室"
    ],
    [
-    "school principal's office",
+    "principal's office",
     "校長室"
    ],
    [
@@ -2861,7 +2867,7 @@ window.BLUE_SKY_WORDS = [
     "ケニア"
    ],
    [
-    "Korea",
+    "South Korea",
     "韓国"
    ],
    [
@@ -2931,11 +2937,11 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "star",
-    "星形"
+    "星／星形"
    ],
    [
     "triangle",
-    "三角形"
+    "三角形／トライアングル"
    ]
   ]
  },
@@ -3113,7 +3119,7 @@ window.BLUE_SKY_WORDS = [
    ],
    [
     "star",
-    "星"
+    "星／星形"
    ],
    [
     "sun",
