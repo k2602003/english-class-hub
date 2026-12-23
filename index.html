@@ -482,15 +482,18 @@ const words={
 const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 // 32: 「P36.37」「WS」のような先生用の書き方を、子どもに分かる言葉で表示する
 function childText(value){let t=String(value??'');
- t=t.replace(/([0-9０-９])WS/g,'$1・WS');
- t=t.replace(/[ＰｐPp]\s*(\d+(?:[.\-・]\d+)*)/g,(m,token)=>{
+ t=t.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+ t=t.replace(/([0-9])[ＷｗWw][ＳｓSs]/g,'$1・WS');
+ t=t.replace(/[ＰｐPp]\.?\s*(\d+(?:[.\-〜～~・,、]\s*\d+)*)/g,(m,token)=>{
   const parts=token.split('.');let pages=parts[0];let rest=parts.slice(1);
-  if(rest.length&&/^\d{2,}$/.test(rest[0])){pages+='・'+rest[0];rest=rest.slice(1);}
-  pages=pages.replace('-','〜');
-  return '教科書'+pages+'ページ'+(rest.length?'（'+rest.join('.')+'）':'');});
- t=t.replace(/\(WS\)/g,'（ワークシート）').replace(/（WS）/g,'（ワークシート）').replace(/\bWS\b/g,'ワークシート');
- t=t.replace(/\((教科書[^()]+ページ(?:（[^）]+）)?)\)/g,'（$1）');
- return t.replace(/教科書教科書/g,'教科書');}
+  if(rest.length&&(rest.length===1||/^\d{2,}$/.test(rest[0]))){pages+='・'+rest[0];rest=rest.slice(1);}
+  pages=pages.replace(/\s/g,'').replace(/[-〜～~]/g,'〜').replace(/[,、]/g,'・');
+  const tail=rest.length?'（'+rest.join('.').replace(/[-〜～~]/g,'〜')+'）':'';
+  return pages+'ページ'+tail;});
+ t=t.replace(/(?<![A-Za-z])[ＷｗWw][ＳｓSs](?![A-Za-z])/g,'ワークシート');
+ t=t.replace(/(?<![A-Za-z])[ＴｔTt][ＢｂBb](?![A-Za-z])/g,'タブレット');
+ t=t.replace(/ページ\.(ワークシート|タブレット)/g,'ページ・$1');
+ return t;}
 // 6, 28: 正解に○、選んだまちがいに×。声かけは前向きに変える
 let wrongPraiseIdx=0;
 function wrongPraise(){const words=['いいところまで来たね！','もう少しだね！','よく考えたね！','次はできるよ！'];return words[wrongPraiseIdx++%words.length];}
