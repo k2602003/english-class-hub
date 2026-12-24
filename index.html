@@ -91,7 +91,7 @@ input[type=range]{width:100%;accent-color:var(--orange);height:34px}
 .examplegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.examplecard{background:#fffbeb;border:1px solid #fde68a;border-radius:18px;padding:14px;line-height:1.65}
 @media(max-width:760px){.unitrow,.percentrow,.rubricgrid,.examplegrid{grid-template-columns:1fr}}
 footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
-@media(max-width:760px){.hero{grid-template-columns:110px 1fr;padding:16px}.hero img{width:110px;height:110px}.biggrid,.grid2,.gamegrid{grid-template-columns:1fr}.modes{grid-template-columns:1fr 1fr}.choices{grid-template-columns:1fr}.bigbtn{min-height:128px}.bigbtn.ttl{font-size:29px}}
+@media(max-width:760px){.hero{grid-template-columns:110px 1fr auto;padding:16px}.hero img{width:110px;height:110px}.biggrid,.grid2,.gamegrid{grid-template-columns:1fr}.modes{grid-template-columns:1fr 1fr}.choices{grid-template-columns:1fr}.bigbtn{min-height:128px}.bigbtn.ttl{font-size:29px}}
 
 /* 2026-12-18 ユニバーサルデザイン調整 */
 .wrap{padding-top:14px}
@@ -163,7 +163,7 @@ footer{background:rgba(255,255,255,.90);border:1px solid rgba(255,255,255,.95);b
 #quizArea .feedback{margin:14px 0 8px}
 @media(max-width:760px){#quizArea{padding:16px 14px 20px}}
 ruby rt{font-size:.55em;font-weight:700}
-@media(max-width:760px){.hero{grid-template-columns:96px 1fr;padding:14px}.hero img{width:96px;height:96px}.grade{min-width:76px}.grade-now{margin-left:0}}
+@media(max-width:760px){.hero{grid-template-columns:96px 1fr auto;padding:14px}.gradebox .chip.grade{min-width:0;padding:6px 10px}.hero img{width:96px;height:96px}.grade{min-width:76px}.grade-now{margin-left:0}}
 
 /* 2026-12-24 UD改善 */
 ruby rt{font-size:max(11px,.62em)}
