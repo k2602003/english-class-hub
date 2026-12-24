@@ -95,7 +95,7 @@ footer{color:var(--muted);text-align:center;line-height:1.7;margin-top:28px}
 
 /* 2026-12-18 ユニバーサルデザイン調整 */
 .wrap{padding-top:14px}
-.hero{grid-template-columns:120px 1fr;gap:18px;padding:14px 18px;border-radius:24px}
+.hero{grid-template-columns:120px 1fr auto;gap:18px;padding:14px 18px;border-radius:24px}
 .hero img{width:120px;height:120px;border-radius:20px}
 .hero h1{font-size:clamp(30px,4.6vw,42px)}
 .hero p{font-size:17px;margin:4px 0}
@@ -213,15 +213,21 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px}
 <p>英語はみんなの未来をきりひらく！</p>
 <div class="speech" id="speechMessage" style="transition:opacity .4s">Hello! 今日はなににチャレンジする？</div>
 </div>
+<div class="gradebox" aria-label="学年を選ぶ" style="display:flex;flex-direction:column;gap:6px;align-items:flex-end"><span style="font-weight:800">学年を選んでね</span><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="chip grade active" data-grade="3">3年生</button>
+<button class="chip grade" data-grade="4">4年生</button>
+<button class="chip grade" data-grade="5">5年生</button>
+<button class="chip grade" data-grade="6">6年生</button>
+</div></div>
 </header>
 
 <div class="stickyhead">
 <div class="gradebar" aria-label="学年を選ぶ">
-<span class="gradebar-label"><strong>学年を選んでね</strong><small>問題や計画が、その学年用に変わるよ</small></span>
-<button class="chip grade active" data-grade="3">3年生</button>
-<button class="chip grade" data-grade="4">4年生</button>
-<button class="chip grade" data-grade="5">5年生</button>
-<button class="chip grade" data-grade="6">6年生</button>
+<div class="quicklinks" style="display:flex;gap:8px;flex:1;min-width:280px">
+<a id="textbookLink" class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://p01.cloud.cho-textbook.jp/" target="_blank" rel="noopener">📖 デジタル教科書</a>
+<a id="typingLink" class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line);display:none" href="https://seipsg.main.jp/schooltyping/?letter=1" target="_blank" rel="noopener">⌨️ タイピング</a>
+<a class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://play.blooket.com/play" target="_blank" rel="noopener">🎮 Blooket</a>
+<a class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://kahoot.it/" target="_blank" rel="noopener">🎯 Kahoot!</a>
+</div>
 <span class="grade-now" id="gradeNow">3年生用を見ているよ</span>
 </div>
 
@@ -234,12 +240,6 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px}
 </nav>
 </div>
 <section id="reflection" class="panel show" role="tabpanel" aria-label="reflection">
-<div class="quicklinks" style="display:flex;gap:8px;margin:0 0 10px">
-<a id="textbookLink" class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://p01.cloud.cho-textbook.jp/" target="_blank" rel="noopener">📖 デジタル教科書</a>
-<a id="typingLink" class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line);display:none" href="https://seipsg.main.jp/schooltyping/?letter=1" target="_blank" rel="noopener">⌨️ タイピング</a>
-<a class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://play.blooket.com/play" target="_blank" rel="noopener">🎮 Blooket</a>
-<a class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://kahoot.it/" target="_blank" rel="noopener">🎯 Kahoot!</a>
-</div>
 <h2>① ふりかえり</h2>
 <p class="lead" id="reflectionLead">学校・学年・出席番号と、今日のUnit・何時間目かを選んでね。今日のめあてが自動で出るよ。名前は入力しないでね。</p>
 <div class="identity">
