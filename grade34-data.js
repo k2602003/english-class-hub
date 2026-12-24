@@ -1,6 +1,6 @@
 // 3・4年 単語データ
 // 2026-12-24 読めない漢字はひらがなに（3年は全て読める表記、4年は5年配当・小学校外をひらがなに）。
-// 英語・訳はvocab-data.jsと統一（library=図書館、teachers' office、the USA、South Korea、Z=ジー等）。
+// 英語・訳はvocab-data.jsと統一（library=図書館、teachers' office、the USA、Korea、Z=ジー等）。
 // 3年: 聞いて話して楽しく（アルファベット・色・形・数1〜20）
 // 4年: 5年生に向けて少しレベルアップ（大文字/小文字・天気・文房具・教室名など）
 window.GRADE_WORDS = {
@@ -25,7 +25,7 @@ window.GRADE_WORDS = {
 // 国旗と国名クイズ（3・4年向け）
 window.FLAG_QUIZ = [
  ['jp','Japan','日本'],['us','the USA','アメリカ'],['ca','Canada','カナダ'],['au','Australia','オーストラリア'],
- ['cn','China','中国'],['kr','South Korea','韓国'],['in','India','インド'],['th','Thailand','タイ'],
+ ['cn','China','中国'],['kr','Korea','韓国'],['in','India','インド'],['th','Thailand','タイ'],
  ['fr','France','フランス'],['de','Germany','ドイツ'],['it','Italy','イタリア'],['es','Spain','スペイン'],
  ['br','Brazil','ブラジル'],['mx','Mexico','メキシコ'],['eg','Egypt','エジプト'],['ke','Kenya','ケニア']
 ];

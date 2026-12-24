@@ -1,5 +1,5 @@
 // Blue Sky Elementary 5・6年 単語リスト（カテゴリ別）
-// 2026-12-24 アメリカ英語・訳表記を統一（cool両義、library=図書館、the USA、South Korea、
+// 2026-12-24 アメリカ英語・訳表記を統一（cool両義、library=図書館、the USA、Korea、
 // teachers' office、重複語の訳統一など）。
 window.BLUE_SKY_WORDS = [
  {
@@ -2867,7 +2867,7 @@ window.BLUE_SKY_WORDS = [
     "ケニア"
    ],
    [
-    "South Korea",
+    "Korea",
     "韓国"
    ],
    [
