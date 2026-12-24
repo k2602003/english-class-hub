@@ -236,6 +236,12 @@ input[type=range]::-moz-range-thumb{width:34px;height:34px}
 <section id="reflection" class="panel show" role="tabpanel" aria-label="reflection">
 <h2>① ふりかえり</h2>
 <p class="lead" id="reflectionLead">学校・学年・出席番号と、今日のUnit・何時間目かを選んでね。今日のめあてが自動で出るよ。名前は入力しないでね。</p>
+<div class="quicklinks" style="display:flex;gap:8px;margin:0 0 10px">
+<a id="textbookLink" class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://p01.cloud.cho-textbook.jp/" target="_blank" rel="noopener">📖 デジタル教科書</a>
+<a id="typingLink" class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line);display:none" href="" target="_blank" rel="noopener">⌨️ タイピング</a>
+<a class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://play.blooket.com/play" target="_blank" rel="noopener">🎮 Blooket</a>
+<a class="secondary" style="flex:1;text-align:center;padding:8px 6px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--line)" href="https://kahoot.it/" target="_blank" rel="noopener">🎯 Kahoot!</a>
+</div>
 <div class="identity">
 <div><label for="schoolSelect">学校名</label><select id="schoolSelect"><option value="">選んでね</option><option>河内小</option><option>落合小</option><option>木山小</option><option>天津小</option></select></div>
 <div><label>学年</label><div class="grade-display"><span id="reflectionGradeText">3年生</span><button type="button" class="secondary" data-scroll-grade>学年を変える</button></div><input type="hidden" id="reflectionGrade" value="3"></div>
@@ -590,7 +596,7 @@ function applyGradeWording(g){const low=g==='3'||g==='4';
 function setGrade(g){grade=g;const gn=$('#gradeNow');if(gn)gn.textContent=`${g}年生用を見ているよ`;$$('.grade').forEach(b=>{const on=b.dataset.grade===g;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
  const rg=$('#reflectionGrade');if(rg)rg.value=g;
  applyGradeWording(g);renderReflectionStage();setTimeout(()=>applyRuby(),0);
- renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const tr=$('#talkRubric');if(tr)tr.style.display=(g==='5'||g==='6')?'':'none';const sb=$('#sentBox');if(sb)sb.style.display=(g==='5'||g==='6')?'':'none';const kq=$('#keirinQuizLink');if(kq)kq.style.display=(g==='5'||g==='6')?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
+ renderPlan(g);updateUnitOptions();updateVocabCategory();newMatch();const na=$('#noteAssist');if(na)na.style.display=(g==='5'||g==='6')?'':'none';const tr=$('#talkRubric');if(tr)tr.style.display=(g==='5'||g==='6')?'':'none';const sb=$('#sentBox');if(sb)sb.style.display=(g==='5'||g==='6')?'':'none';const kq=$('#keirinQuizLink');if(kq)kq.style.display=(g==='5'||g==='6')?'':'none';const tb=$('#textbookLink');if(tb)tb.style.display=(g==='5'||g==='6')?'':'none';const tp=$('#typingLink');if(tp)tp.style.display=((g==='3'||g==='4')&&tp.getAttribute('href'))?'':'none';const kb=$('#keirinBox');if(kb){kb.style.display=(g==='5'||g==='6')?'':'none';$('#keirin5').style.display=g==='5'?'inline-block':'none';$('#keirin6').style.display=g==='6'?'inline-block':'none';}}
 $$('.grade').forEach(b=>b.onclick=()=>{setGrade(b.dataset.grade);saveIdentity();});
 $$('[data-scroll-grade]').forEach(b=>b.onclick=()=>{document.querySelector('.gradebar')?.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>document.querySelector('.grade.active')?.focus(),350);});
 (function(){const bar=document.querySelector('.gradebar'),badge=$('#gradeNow');if(!bar||!badge||!('IntersectionObserver' in window))return;new IntersectionObserver(es=>{badge.classList.toggle('floating',es[0].boundingClientRect.bottom<=0);},{threshold:[0,1]}).observe(bar);})();
