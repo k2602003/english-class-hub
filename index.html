@@ -832,11 +832,9 @@ $('#submitReflection').onclick=async()=>{if(ehSubmitting)return;const btn=$('#su
  
  if(!text){status.textContent='ふりかえりを書いてね。';return;}
  if(!window.REFLECTION_ENDPOINT||!reflectionKey){status.textContent='先生の接続設定待ちだよ。コピーして提出してね。';return;}
- const sentKey=[ehToday(),id.school,id.grade,id.number,$('#unitSelect').value,$('#lessonSelect').value].join('|');
- if(ehStore.get('eh_sent',{})[sentKey]&&ehConfirmKey!==sentKey){ehConfirmKey=sentKey;status.textContent='この授業のふりかえりは、もう送ったよ。書き直して送りたいときは、もう一度「先生に送る」を押してね。';return;}
  ehSubmitting=true;btn.disabled=true;btn.textContent='送信中…';status.textContent='送信中…そのまま待ってね。';
  try{await fetch(window.REFLECTION_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'submit',key:reflectionKey,school:id.school,grade:id.grade,number:id.number,lessonDate:new Date().toISOString().slice(0,10),cando:todayGoal(),rating:+$('#understanding').value,text})});
- status.textContent='送れたか確認しているよ…';setTimeout(()=>{loadHistory();status.textContent='先生に送ったよ。届いたかどうかは、下の「前回までのふりかえり」で確かめてね。評価コメントは、先生が確認してから送るよ。';const sent=ehStore.get('eh_sent',{});sent[sentKey]=1;ehStore.set('eh_sent',sent);ehConfirmKey='';ehSubmitting=false;btn.disabled=false;btn.textContent='先生に送る';},1600);}
+ status.textContent='送れたか確認しているよ…';setTimeout(()=>{loadHistory();status.textContent='先生に送ったよ。届いたかどうかは、下の「前回までのふりかえり」で確かめてね。同じ授業の分をもう一度送ると、新しい内容に書きかわるよ。評価コメントは、先生が確認してから送るよ。';ehSubmitting=false;btn.disabled=false;btn.textContent='先生に送る';},1600);}
  catch{status.textContent='送れなかったよ。コピーして先生に提出してね。';ehSubmitting=false;btn.disabled=false;btn.textContent='先生に送る';}};
 
 
